@@ -20,9 +20,19 @@ HOME_PAGES = {"index.html", "home-preview.html"}
 def render(name, page):
     depth = len(page.relative_to(ROOT).parts) - 1
     root = "../" * depth
-    home = "" if str(page.relative_to(ROOT)) in HOME_PAGES else f"{root}index.html"
+    # Pages with their own enquiry form send "Plan a trip" to it.
+    is_home = str(page.relative_to(ROOT)) in HOME_PAGES
+    values = {
+        "root": root,
+        "home": "#top" if is_home else f"{root}index.html",
+        "contact": "#contact" if is_home else f"{root}contact.html",
+    }
     html = (ROOT / "tools" / "partials" / f"{name}.html").read_text(encoding="utf-8")
-    return html.replace("{{root}}", root).replace("{{home}}", home).strip()
+    for key, value in values.items():
+        html = html.replace("{{" + key + "}}", value)
+    if name == "header":  # mark the current page in the menu
+        html = html.replace(f'<a href="{page.name}">', f'<a href="{page.name}" aria-current="page">')
+    return html.strip()
 
 
 def main():

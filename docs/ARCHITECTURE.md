@@ -7,6 +7,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | Path | Purpose |
 | --- | --- |
 | `home-preview.html` | The redesigned homepage, waiting for review. `index.html` is still the live homepage. |
+| `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages, waiting for review with the homepage. |
 | `assets/css/site.css` | Design system: colours, type, spacing, header, footer, forms and page sections. |
 | `assets/js/site.js` | Menu, WhatsApp forms, enquiry links that fill in the form, and published packages. |
 | `assets/images/` | WebP photos named `<place>-<subject>-<width>.webp`, plus the logo and share image. |
@@ -21,17 +22,17 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 2. Run `python3 tools/sync_partials.py` from the repository root.
 3. Commit the partial and the updated pages together.
 
-In the partials, `{{root}}` becomes the path back to the root folder and `{{home}}` becomes the homepage address.
+In the partials, `{{root}}` becomes the path back to the root folder, `{{home}}` the homepage address, and `{{contact}}` the enquiry form. The script also marks the current page in the menu.
 
 ## Packages
 
-Three packages are written into the homepage so that visitors and search engines always see them. `site.js` then reads published packages from Supabase and lists any others under "More packages", linked to `package-details.html?slug=...`. A package counts as already shown if its slug or title matches a `data-package` value or its heading. If the database is unavailable, the three written packages stay.
+Three packages are written into the homepage and `packages.html` so that visitors and search engines always see them. `site.js` then reads published packages from Supabase and lists any others under "More packages", linked to `package-details.html?slug=...`. A package counts as already shown if its slug or title matches a `data-package` value or its heading. If the database is unavailable, the three written packages stay.
 
 `site.js` uses the publishable Supabase key. Never add a secret or service-role key to this repository.
 
 ## Enquiries
 
-The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form.
+The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form on the same page. From another page, use `contact.html?place=Ooty&type=School+trip`.
 
 ## Colour contrast
 
@@ -39,7 +40,7 @@ Sunset Clay and Mountain Sage are too light for small text on Paper. Use them fo
 
 ## Making the new homepage live
 
-Do this only after the owner approves it.
+Do this only after the owner approves it. The core pages link to `index.html`, so everything goes live together.
 
 1. Copy `home-preview.html` over `index.html`.
 2. Replace the `noindex` line with `<link rel="canonical" href="https://blisspointholidays.co.in/">`.
@@ -51,8 +52,8 @@ All destination photos are from Unsplash under the [Unsplash License](https://un
 
 | Image | Place | Photographer |
 | --- | --- | --- |
-| `vagamon-hills` | Vagamon | [Nandhu Kumar](https://unsplash.com/photos/a-landscape-with-hills-and-trees-TwYX-EQRXQQ) |
-| `vagamon-hills-tall` | Vagamon (tagged Vagamon; location field says Kerala) | [Nandhu Kumar](https://unsplash.com/photos/a-landscape-with-trees-and-hills-SMNA3WChTmo) |
+| `vagamon-hills` | Kerala hills. The photographer tagged this frame Vagamon and a near-identical one Munnar, so pages do not name the place | [Nandhu Kumar](https://unsplash.com/photos/a-landscape-with-hills-and-trees-TwYX-EQRXQQ) |
+| `vagamon-hills-tall` | Kerala hills, same scene as above | [Nandhu Kumar](https://unsplash.com/photos/a-landscape-with-trees-and-hills-SMNA3WChTmo) |
 | `vagamon-slopes` | Vagamon | [Shibupavizha George](https://unsplash.com/photos/green-mountains-under-white-clouds-during-daytime-kCWyMNCdmug) |
 | `vagamon-pines` | Vagamon | [Akash Kannan](https://unsplash.com/photos/brown-tree-trunk-during-daytime-yz-aSwxEMeM) |
 | `vagamon-jeep` | Vagamon | [Nakkeeran Raveendran](https://unsplash.com/photos/a-truck-on-a-dirt-road-EK0hGl96VDM) |
@@ -61,5 +62,12 @@ All destination photos are from Unsplash under the [Unsplash License](https://un
 | `kochi-nets` | Fort Kochi | [Gaurav Kumar](https://unsplash.com/photos/white-and-blue-tent-on-gray-sand-during-daytime-33Z4FsBTiAY) |
 | `varkala-cliff` | Varkala | [Faraz Ghori](https://unsplash.com/photos/a-view-of-the-ocean-from-a-cliff-Un0s8OmOEr0) |
 | `varkala-morning` | Varkala | [Anand S](https://unsplash.com/photos/green-trees-near-body-of-water-during-daytime-CtqSoMZY7c8) |
+| `vagamon-forest-jeep` | Vagamon | [Abhinand Venugopal](https://unsplash.com/photos/a-jeep-driving-through-a-forest-filled-with-trees-ExOg9rTjMgQ) |
+| `vagamon-ridge` | Vagamon | [Avin CP](https://unsplash.com/photos/a-view-of-a-mountain-range-VSsgLjTIjko) |
+| `munnar-road` | Munnar | [Navi](https://unsplash.com/photos/aerial-view-of-green-trees-and-river-vL0F-1-pruk) |
+| `munnar-bend` | Munnar | [Omkar Shedsale](https://unsplash.com/photos/winding-road-through-green-tea-plantations-under-cloudy-sky-3x0Q5OBorNM) |
+| `kochi-walk` | Fort Kochi | [Ankur Khanna](https://unsplash.com/photos/black-metal-poles-Zv1VFG5IJt8) |
+| `kochi-mural` | Fort Kochi | [Sai Sumith](https://unsplash.com/photos/a-building-with-a-mural-on-the-side-of-it-KhpZJF-TofM) |
+| `varkala-palms` | Varkala | [Faraz Ghori](https://unsplash.com/photos/palm-trees-line-the-shoreline-of-a-tropical-beach-05fviXJJM0s) |
 
 Altitudes come from Kerala Tourism: [Munnar](https://www.keralatourism.org/destination/munnar/202), [Vagamon](https://www.keralatourism.org/destination/vagamon-idukki/324/).

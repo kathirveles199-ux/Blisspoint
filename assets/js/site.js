@@ -82,6 +82,48 @@
     if (link.dataset.type) enquiry.elements.type.value = link.dataset.type;
   });
 
+  // The same fill-in from another page: contact.html?place=Ooty&type=School+trip
+  if (enquiry) {
+    const params = new URLSearchParams(location.search);
+    for (const name of ["place", "type"]) {
+      const wanted = (params.get(name) || "").slice(0, 120);
+      const field = enquiry.elements[name];
+      const allowed = field.options ? [...field.options].some(o => o.value === wanted) : true;
+      if (wanted && allowed) field.value = wanted;
+    }
+  }
+
+  /* Destination directory: filter by state and search by name ---------- */
+  const directory = $("[data-directory]");
+  if (directory) {
+    const search = $("#place-search");
+    const buttons = $$("[data-state-filter]");
+    const empty = $("[data-directory-empty]");
+    let state = "";
+    const update = () => {
+      const words = search.value.trim().toLowerCase();
+      let shown = 0;
+      $$("[data-state]", directory).forEach(group => {
+        let inGroup = 0;
+        $$("li", group).forEach(row => {
+          const match = (!state || group.dataset.state === state) && row.textContent.toLowerCase().includes(words);
+          row.hidden = !match;
+          if (match) inGroup++;
+        });
+        group.hidden = !inGroup;
+        shown += inGroup;
+      });
+      empty.hidden = shown > 0;
+    };
+    buttons.forEach(button => button.addEventListener("click", () => {
+      state = button.dataset.stateFilter;
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      update();
+    }));
+    search.addEventListener("input", update);
+    $("[data-directory-tools]").hidden = false;
+  }
+
   /* Packages published from admin.html --------------------------------- */
   // Admin accepts free text for price, so handle both 6999 and "₹ 6,999 / person".
   function formatPrice(price) {
@@ -109,7 +151,7 @@
     }
 
     const text = document.createElement("div");
-    const title = document.createElement("h4");
+    const title = document.createElement("h3");
     title.textContent = pkg.title || pkg.destination || "Tour package";
     const facts = document.createElement("p");
     facts.className = "note";
@@ -139,7 +181,7 @@
     const seen = new Set();
     $$("[data-package]").forEach(el => {
       seen.add(key(el.dataset.package));
-      seen.add(key($("h3", el)?.textContent));
+      seen.add(key($("h3, .shot ~ a", el)?.textContent));
     });
     const rows = [];
     for (const pkg of await response.json()) {
