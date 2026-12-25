@@ -60,7 +60,8 @@ Do this only after the owner approves it. The core pages link to `index.html`, s
 1. Copy `home-preview.html` over `index.html`.
 2. Replace the `noindex` line with `<link rel="canonical" href="https://blisspointholidays.co.in/">`.
 3. Delete `home-preview.html` and `design-preview.html`.
-4. After it is live, submit `https://blisspointholidays.co.in/sitemap.xml` in Google Search Console.
+4. `supabase_publish_packages.js` was used only by the old homepage, so it can go too.
+5. After it is live, submit `https://blisspointholidays.co.in/sitemap.xml` in Google Search Console.
 
 ## Photo sources
 
