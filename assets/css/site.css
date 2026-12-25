@@ -590,19 +590,22 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
   .nav a[aria-current]::after{view-transition-name:menu-mark}
   .from-photo :is(.place-hero,.place-split:first-child .shot,.trip-top .shot,.pair-photo .shot:first-child){view-transition-name:photo}
 
-  html[data-opening]::view-transition-old(root),html[data-opening]::view-transition-new(root){mix-blend-mode:normal;animation-duration:.65s;animation-timing-function:cubic-bezier(.3,.7,.2,1);animation-fill-mode:both}
-  html[data-opening]::view-transition-old(root){animation-name:leave}
-  html[data-opening]::view-transition-new(root){animation-name:var(--opening)}
-  html[data-opening=page]::view-transition-old(root){animation-name:leave-page}
+  /* Short, and made only of shapes and movement the graphics card can draw.
+     head.html ends the opening at once if the visitor clicks or scrolls. */
+  ::view-transition-group(*){animation-duration:var(--open-time);animation-timing-function:var(--open-ease)}
+  html{--open-time:.32s;--open-ease:cubic-bezier(.2,.75,.25,1)}
+  html[data-opening]::view-transition-old(root),html[data-opening]::view-transition-new(root){mix-blend-mode:normal;animation:none}
+  html[data-opening]::view-transition-new(root){animation:var(--opening) var(--open-time) var(--open-ease) both}
+  html[data-opening=page]::view-transition-old(root){animation:leave-page var(--open-time) var(--open-ease) both}
   html.from-photo::view-transition-new(root){animation-name:open-fade}
-  ::view-transition-group(photo){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
   ::view-transition-old(photo),::view-transition-new(photo){width:100%;height:100%;object-fit:cover}
-  ::view-transition-group(menu-mark){animation-duration:.45s}
-  .arrive main{animation:var(--opening) .65s cubic-bezier(.3,.7,.2,1)}
+  /* The header and contact buttons are the same on both pages: show the new ones at once. */
+  ::view-transition-old(site-header),::view-transition-old(quick){display:none}
+  ::view-transition-new(site-header),::view-transition-new(quick){animation:none}
+  .arrive main{animation:var(--opening) var(--open-time) var(--open-ease)}
 }
 /* Shapes use viewport units so that they also fit a long <main>. */
-@keyframes leave{to{filter:brightness(.72)}}
-@keyframes leave-page{to{transform:translateX(-28vw);filter:brightness(.72)}}
+@keyframes leave-page{to{transform:translateX(-28vw)}}
 @keyframes open-fade{from{opacity:0}}
 @keyframes open-horizon{from{clip-path:polygon(0 55vh,100vw 55vh,100vw 55vh,0 55vh)}to{clip-path:polygon(0 0,100vw 0,100vw 120vh,0 120vh)}}
 @keyframes open-doors{from{clip-path:polygon(50vw 0,50vw 0,50vw 120vh,50vw 120vh)}to{clip-path:polygon(0 0,100vw 0,100vw 120vh,0 120vh)}}
@@ -616,18 +619,14 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
 @keyframes open-message{from{clip-path:inset(92vh 6vw -20vh 40vw round 3rem)}to{clip-path:inset(0 0 -20vh 0 round 0)}}
 @keyframes open-page{from{transform:translateX(100vw)}}
 @keyframes open-seats{ /* four columns, one after another */
-  from,to{mask:linear-gradient(#000,#000) 0 0 no-repeat,linear-gradient(#000,#000) 33.333% 0 no-repeat,linear-gradient(#000,#000) 66.667% 0 no-repeat,linear-gradient(#000,#000) 100% 0 no-repeat}
-  0%{mask-size:25.2% 0,25.2% 0,25.2% 0,25.2% 0}
-  35%{mask-size:25.2% 90vh,25.2% 45vh,25.2% 10vh,25.2% 0}
-  70%{mask-size:25.2% 120vh,25.2% 110vh,25.2% 80vh,25.2% 45vh}
-  100%{mask-size:25.2% 120vh,25.2% 120vh,25.2% 120vh,25.2% 120vh}
+  0%{clip-path:polygon(0 0,100vw 0,100vw 0vh,75vw 0vh,75vw 0vh,50vw 0vh,50vw 0vh,25vw 0vh,25vw 0vh,0 0vh)}
+  40%{clip-path:polygon(0 0,100vw 0,100vw 10vh,75vw 10vh,75vw 40vh,50vw 40vh,50vw 75vh,25vw 75vh,25vw 110vh,0 110vh)}
+  100%{clip-path:polygon(0 0,100vw 0,100vw 130vh,75vw 130vh,75vw 130vh,50vw 130vh,50vw 130vh,25vw 130vh,25vw 130vh,0 130vh)}
 }
 @keyframes open-days{ /* three bands: day one, two, three */
-  from,to{mask:linear-gradient(#000,#000) 0 0 no-repeat,linear-gradient(#000,#000) 0 35vh no-repeat,linear-gradient(#000,#000) 0 70vh no-repeat}
-  0%{mask-size:0 35.2vh,0 35.2vh,0 60vh}
-  35%{mask-size:80% 35.2vh,38% 35.2vh,5% 60vh}
-  70%{mask-size:100% 35.2vh,92% 35.2vh,60% 60vh}
-  100%{mask-size:100% 35.2vh,100% 35.2vh,100% 60vh}
+  0%{clip-path:polygon(0 0,0vw 0,0vw 35vh,0vw 35vh,0vw 70vh,0vw 70vh,0vw 130vh,0 130vh)}
+  40%{clip-path:polygon(0 0,95vw 0,95vw 35vh,60vw 35vh,60vw 70vh,25vw 70vh,25vw 130vh,0 130vh)}
+  100%{clip-path:polygon(0 0,100vw 0,100vw 35vh,100vw 35vh,100vw 70vh,100vw 70vh,100vw 130vh,0 130vh)}
 }
 
 /* Click effects -------------------------------------------------------
