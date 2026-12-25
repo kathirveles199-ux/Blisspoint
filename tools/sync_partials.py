@@ -32,6 +32,9 @@ def render(name, page):
         html = html.replace("{{" + key + "}}", value)
     if name == "header":  # mark the current page in the menu
         html = html.replace(f'<a href="{page.name}">', f'<a href="{page.name}" aria-current="page">')
+        if depth:  # packages/vagamon.html belongs to the Packages menu item
+            section = f'<a href="{root}{page.parent.name}.html"'
+            html = html.replace(section + ">", section + ' aria-current="true">')
     return html.strip()
 
 

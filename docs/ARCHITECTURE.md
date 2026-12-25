@@ -8,6 +8,10 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | --- | --- |
 | `home-preview.html` | The redesigned homepage, waiting for review. `index.html` is still the live homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages, waiting for review with the homepage. |
+| `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. |
+| `packages/*.html` | The three written packages, at their original addresses. |
+| `package-details.html` | Shows any package published from admin, by `?slug=`. |
+| `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
 | `assets/css/site.css` | Design system: colours, type, spacing, header, footer, forms and page sections. |
 | `assets/js/site.js` | Menu, WhatsApp forms, enquiry links that fill in the form, and published packages. |
 | `assets/images/` | WebP photos named `<place>-<subject>-<width>.webp`, plus the logo and share image. |
@@ -27,6 +31,8 @@ In the partials, `{{root}}` becomes the path back to the root folder, `{{home}}`
 ## Packages
 
 Three packages are written into the homepage and `packages.html` so that visitors and search engines always see them. `site.js` then reads published packages from Supabase and lists any others under "More packages", linked to `package-details.html?slug=...`. A package counts as already shown if its slug or title matches a `data-package` value or its heading. If the database is unavailable, the three written packages stay.
+
+A price or brochure link saved in admin for one of the three also appears on its own page. Its itinerary and inclusions are written in the HTML, so change those in `packages/<slug>.html`. When you add another hand-written package page, add its slug to `OWN_PAGE` in `site.js`.
 
 `site.js` uses the publishable Supabase key. Never add a secret or service-role key to this repository.
 
@@ -71,3 +77,9 @@ All destination photos are from Unsplash under the [Unsplash License](https://un
 | `varkala-palms` | Varkala | [Faraz Ghori](https://unsplash.com/photos/palm-trees-line-the-shoreline-of-a-tropical-beach-05fviXJJM0s) |
 
 Altitudes come from Kerala Tourism: [Munnar](https://www.keralatourism.org/destination/munnar/202), [Vagamon](https://www.keralatourism.org/destination/vagamon-idukki/324/).
+
+Other travel facts on the destination pages come from:
+
+- Munnar distances: [Mattupetty](https://www.keralatourism.org/munnar/mattupetty-kerala.php) and [Echo Point](https://www.keralatourism.org/destination/echo-point-munnar/17/). Seasons, stations and airports: [Incredible India](https://www.incredibleindia.gov.in/en/kerala/munnar).
+- Varkala: [Kerala Tourism](https://www.keralatourism.org/kerala-article/2013/varkala-budget-travel-destination/472). Fort history: [Anjengo Fort](https://www.keralatourism.org/destination/anjengo-fort/358/).
+- Kochi: [Mattancherry Palace](https://www.keralatourism.org/destination/mattancherry-palace-kochi/178/) (hours, murals) and [Kochi](https://www.keralatourism.org/campaigns/kerala365/kochi-ernakulam-kerala).

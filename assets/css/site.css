@@ -1,6 +1,6 @@
 /* Blisspoint Holidays: shared design system.
    1 Tokens  2 Base  3 Type  4 Controls  5 Header  6 Footer  7 Shared pieces
-   8 Home sections  9 Small screens  Inner pages  10 Reduced motion
+   8 Home sections  9 Small screens  Inner, destination and package pages  10 Reduced motion
    See docs/ARCHITECTURE.md for how pages use this file. */
 
 @font-face{font-family:"DM Serif Display";src:url(../fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -42,6 +42,7 @@ body{margin:0;background:var(--paper);color:var(--text);font:400 var(--step-0)/1
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
 img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
 .dark :focus-visible,.dark:focus-visible{outline-color:var(--gold)}
@@ -403,6 +404,120 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
   .dir-state ul{columns:1}
   .dir-tools .field{width:100%}
   .next .btn{width:100%}
+}
+
+/* Destination pages --------------------------------------------------- */
+.place-hero{position:relative;display:grid;align-items:end;min-height:min(42rem,78svh);color:#fff;background:var(--ocean-deep);isolation:isolate}
+.place-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.place-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(16 46 57/.88),rgb(16 46 57/.45) 45%,rgb(16 46 57/0) 80%)}
+.place-hero>div{padding:8rem var(--gutter) clamp(2rem,4vw,3.5rem);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:1.4rem clamp(2rem,6vw,6rem);align-items:end}
+.place-hero h1,.place-split.dark h1{color:#fff}
+.place-hero p{font-size:var(--step-1);line-height:1.55}
+.place-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--sand)}
+.place-split.dark{background:var(--ocean)}
+.place-split .shot{min-height:min(44rem,80svh);height:100%}
+.place-split.flip .shot{order:2}
+.place-split>div:last-child{align-self:end;padding:clamp(2.5rem,6vw,6rem) var(--gutter) clamp(2.5rem,6vw,6rem) clamp(2rem,6vw,6rem)}
+.place-split.flip>div:last-child{padding:clamp(2.5rem,6vw,6rem) clamp(2rem,6vw,6rem) clamp(2.5rem,6vw,6rem) var(--gutter)}
+.place-split p{margin-top:1.4rem;font-size:var(--step-1);line-height:1.55}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem var(--gap);padding:2.2rem var(--gutter);background:var(--sage-pale)}
+.strip dt{font-weight:700;font-size:var(--step--1);color:var(--text-soft)}
+.strip dd,.page-title{overflow-wrap:anywhere}
+.strip dd{color:var(--ocean);font-weight:600;line-height:1.45}
+.stops{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:3rem clamp(2rem,7vw,7rem);align-items:start}
+.stops.flip{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.stops.flip>figure{order:-1}
+.stops h2{margin-bottom:2rem}
+.stop-list li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.4rem var(--gap);padding:1.4rem 0;border-top:1px solid var(--line)}
+.stop-list li:last-child{border-bottom:1px solid var(--line)}
+.stops figure{position:sticky;top:calc(var(--header) + 2rem)}
+.stops figure .shot{aspect-ratio:4/5}
+.wide-photo{height:clamp(16rem,48vw,40rem)}
+.advice{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2.5rem clamp(2rem,7vw,7rem);background:var(--sand)}
+.advice dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem var(--gap)}
+.advice dt{font:400 1.5rem/1.2 var(--serif);color:var(--ocean);margin-bottom:.4rem}
+.prose p+p{margin-top:1rem}
+.advice .note{margin-top:1.2rem}
+.advice .note a{color:var(--ocean)}
+.trips{display:grid;gap:0}
+.trips h2{margin-bottom:2rem}
+.trip-row{display:grid;grid-template-columns:14rem minmax(0,1fr) auto;gap:1rem clamp(1.5rem,4vw,4rem);align-items:center;padding:1.5rem 0;border-top:1px solid var(--line);text-decoration:none}
+.trip-row:last-of-type{border-bottom:1px solid var(--line)}
+.trip-row .shot{aspect-ratio:3/2}
+.trip-row h3{margin-bottom:.3rem}
+.trip-row:hover h3{text-decoration:underline;text-decoration-color:var(--clay);text-decoration-thickness:2px;text-underline-offset:.18em}
+.trip-row span{font-weight:700;color:var(--ocean)}
+.trips .others{margin-top:2.2rem}
+.trips .others a{color:var(--ocean);text-decoration-color:var(--clay);text-underline-offset:.3em}
+
+.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem var(--gap);margin-top:3rem;border-top:2px solid var(--clay)}
+.hold h2+.lede{margin-top:1.2rem}
+.milestones li{padding-top:1.4rem}
+.milestones b{display:block;font:400 var(--step-3)/1 var(--serif);color:var(--clay);margin-bottom:1rem}
+.milestones h3{margin-bottom:.5rem}
+.milestones+.note{margin-top:2rem}
+.pair-photo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:.5rem}
+.pair-photo .shot{height:clamp(18rem,40vw,36rem)}
+
+/* Package pages ------------------------------------------------------- */
+.trip-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.trip-top>div:first-child{align-self:center;padding:clamp(2.5rem,5vw,5rem) clamp(2rem,5vw,5rem) clamp(2.5rem,5vw,5rem) var(--gutter)}
+.trip-top .shot{min-height:min(40rem,74svh);height:100%}
+.trip-top h1{font-size:clamp(2.75rem,1.6rem + 3.6vw,5rem);line-height:1}
+.trip-top .lede{margin:1.3rem 0 2rem}
+.trip-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:3rem clamp(2rem,7vw,7rem);align-items:start}
+.trip-body h2{margin-bottom:2rem}
+.trip-aside{position:sticky;top:calc(var(--header) + 1.5rem);background:var(--sand);padding:clamp(1.4rem,2.6vw,2.2rem)}
+.trip-aside dl{margin-bottom:1.6rem}
+.trip-aside dl div{padding:.75rem 0;border-bottom:1px solid #d9d3c3}
+.trip-aside dt{font-weight:700;font-size:var(--step--1);color:var(--text-soft)}
+.trip-aside dd{color:var(--ocean);font-weight:600}
+.trip-aside .btn{width:100%}
+.trip-aside .btn+.btn{margin-top:.7rem;color:var(--ocean)}
+.trip-aside .btn-line:hover{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.trip-aside .note{margin-top:1rem}
+.day{padding:0 0 2.6rem}
+.day+.day{padding-top:2.2rem;border-top:2px solid var(--clay)}
+.day h3{font-size:clamp(1.8rem,1.4rem + 1.3vw,2.6rem)}
+.day .from{margin:.3rem 0 1.2rem;color:var(--text-soft)}
+.route{columns:2;column-gap:2rem}
+.route li{break-inside:avoid;position:relative;padding:.42rem 0 .42rem 2rem;font-weight:600;color:var(--ocean)}
+.route li::before{content:"";position:absolute;left:.32rem;top:1.02rem;width:.7rem;height:.7rem;border:2px solid var(--clay);border-radius:50%;background:var(--paper);z-index:1}
+.route li:not(:last-child)::after{content:"";position:absolute;left:.62rem;top:1.4rem;bottom:-1rem;width:1px;background:#b9c5ba}
+.route li.rest{font-weight:400;color:var(--text-soft)}
+.route li.rest::before{width:.42rem;height:.42rem;left:.46rem;top:1.15rem;border:0;background:#8a9a93}
+.day-text{white-space:pre-line}
+.day-photo{aspect-ratio:16/9;margin-bottom:1.6rem}
+.booking h2{margin-bottom:2.5rem}
+.detail-body{padding-top:0}
+.in-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem clamp(2rem,7vw,7rem);background:var(--sage-pale)}
+.in-out h2{font-size:var(--step-2);margin-bottom:1.2rem}
+.in-out .plain-list li{border-color:#b9c5ba}
+.brochure{margin-bottom:3rem}
+.brochure img{width:100%;height:auto}
+.state{min-height:50svh;display:grid;align-content:center;justify-items:start;gap:1.2rem}
+
+@media(max-width:54rem){
+  .place-hero>div,.place-split,.stops,.stops.flip,.advice,.trip-top,.trip-body,.in-out{grid-template-columns:minmax(0,1fr)}
+  .place-hero{min-height:36rem}
+  .milestones,.pair-photo{grid-template-columns:minmax(0,1fr)}
+  .place-split .shot,.trip-top .shot{min-height:0;aspect-ratio:4/3;order:0}
+  .place-split.flip .shot{order:0}
+  .place-split>div:last-child,.place-split.flip>div:last-child,.trip-top>div:first-child{padding:2.5rem var(--gutter)}
+  .trip-top .shot{order:-1}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stops figure,.trip-aside{position:static}
+  .stops figure .shot{aspect-ratio:4/3}
+  .trip-aside{order:-1}
+  .trip-row{grid-template-columns:8rem minmax(0,1fr)}
+  .trip-row>span{grid-column:2}
+}
+@media(max-width:34rem){
+  .advice dl{grid-template-columns:minmax(0,1fr)}
+  .stop-list li{grid-template-columns:minmax(0,1fr)}
+  .route{columns:1}
+  .trip-row{grid-template-columns:6.5rem minmax(0,1fr)}
+  .trip-row .shot{aspect-ratio:1}
 }
 
 /* 10 Reduced motion --------------------------------------------------- */

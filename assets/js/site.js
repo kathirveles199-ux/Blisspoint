@@ -133,11 +133,16 @@
     return /₹|rs|inr/i.test(text) || !/^\d/.test(text) ? text : "₹" + text;
   }
 
+  // Packages with a hand-written page in packages/.
+  const OWN_PAGE = new Set(["vagamon", "vagamon-varkala", "munnar-kochi-wonderla"]);
+
   const key = text => String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
   function packageRow(pkg, root) {
     const link = document.createElement("a");
-    link.href = `${root}package-details.html?slug=${encodeURIComponent(pkg.slug)}`;
+    link.href = OWN_PAGE.has(pkg.slug)
+      ? `${root}packages/${pkg.slug}.html`
+      : `${root}package-details.html?slug=${encodeURIComponent(pkg.slug)}`;
 
     const shot = document.createElement("div");
     shot.className = "shot";
@@ -168,23 +173,26 @@
     return item;
   }
 
-  // The packages written into the page always stay. Published packages are
-  // added below them, so a database outage never empties the section.
-  async function loadPackages(section) {
-    const query = "select=id,title,slug,destination,duration,price,image_url&is_published=eq.true&order=created_at.desc";
+  async function fetchPackages(filter = "", columns = "") {
+    const query = `select=id,title,slug,destination,duration,price,image_url,brochure_url${columns}&is_published=eq.true${filter}&order=created_at.desc`;
     const response = await fetch(`${SUPABASE_URL}/rest/v1/packages?${query}`, {
       headers: { apikey: SUPABASE_KEY },
       signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined
     });
     if (!response.ok) throw new Error(`Packages request failed: ${response.status}`);
+    return response.json();
+  }
 
+  // The packages written into the page always stay. Published packages are
+  // added below them, so a database outage never empties the section.
+  function listPackages(section, packages) {
     const seen = new Set();
     $$("[data-package]").forEach(el => {
       seen.add(key(el.dataset.package));
       seen.add(key($("h3, .shot ~ a", el)?.textContent));
     });
     const rows = [];
-    for (const pkg of await response.json()) {
+    for (const pkg of packages) {
       if (!pkg.slug || seen.has(key(pkg.slug)) || seen.has(key(pkg.title))) continue;
       seen.add(key(pkg.slug));
       rows.push(packageRow(pkg, section.dataset.root || ""));
@@ -194,6 +202,113 @@
     section.hidden = false;
   }
 
+  // A price or brochure saved in admin appears on the matching package page.
+  function fillPackageDetails(packages) {
+    for (const pkg of packages) {
+      const price = formatPrice(pkg.price);
+      if (price) $$(`[data-price-for="${CSS.escape(pkg.slug || "")}"]`).forEach(el => { el.textContent = price; });
+      if (/^https?:\/\//i.test(pkg.brochure_url || "")) {
+        $$(`[data-brochure-for="${CSS.escape(pkg.slug || "")}"]`).forEach(el => { el.href = pkg.brochure_url; el.hidden = false; });
+      }
+    }
+  }
+
   const published = $("[data-published-packages]");
-  if (published) loadPackages(published).catch(error => console.warn(error.message));
+  if (published || $("[data-price-for]")) {
+    fetchPackages().then(packages => {
+      fillPackageDetails(packages);
+      if (published) listPackages(published, packages);
+    }).catch(error => console.warn(error.message));
+  }
+
+  /* One published package: package-details.html?slug=... --------------- */
+  // Admin saves the itinerary as text, a list or an object.
+  function itineraryText(itinerary) {
+    if (!itinerary) return "";
+    if (typeof itinerary !== "object") return String(itinerary);
+    const line = ([name, detail]) => `${name}: ${typeof detail === "object" ? JSON.stringify(detail) : detail}`;
+    if (Array.isArray(itinerary)) {
+      return itinerary.map(item => item && typeof item === "object" ? Object.entries(item).map(line).join("\n") : String(item)).join("\n\n");
+    }
+    return Object.entries(itinerary).map(line).join("\n\n");
+  }
+
+  function showPackage(view, pkg) {
+    const part = name => $(`[data-view="${name}"]`, view);
+    const title = pkg.title || pkg.destination || "Tour package";
+    document.title = `${title} | Blisspoint Holidays`;
+    part("title").textContent = title;
+
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = OWN_PAGE.has(pkg.slug)
+      ? `https://blisspointholidays.co.in/packages/${pkg.slug}.html`
+      : `https://blisspointholidays.co.in/package-details.html?slug=${encodeURIComponent(pkg.slug)}`;
+    document.head.append(canonical);
+
+    if (pkg.description) {
+      part("description").textContent = pkg.description;
+      part("description").hidden = false;
+    }
+    if (/^https?:\/\//i.test(pkg.image_url || "")) {
+      const image = $("img", part("image"));
+      image.onerror = () => { part("image").hidden = true; };
+      image.alt = `${title} itinerary brochure`;
+      image.src = pkg.image_url;
+      part("image").hidden = false;
+    }
+    const itinerary = itineraryText(pkg.itinerary);
+    part("itinerary").textContent = itinerary;
+    part("itinerary-section").hidden = !itinerary;
+    part("no-itinerary").hidden = Boolean(itinerary);
+
+    const facts = [["Destination", pkg.destination], ["Length", pkg.duration], ["Price", formatPrice(pkg.price) || "Ask for your dates"]];
+    part("facts").replaceChildren(...facts.filter(([, fact]) => fact).map(([name, fact]) => {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      const detail = document.createElement("dd");
+      term.textContent = name;
+      detail.textContent = fact;
+      row.append(term, detail);
+      return row;
+    }));
+
+    const message = `Hi BLISSPOINT Holidays! I'm interested in the ${title} package. Please share more details.`;
+    part("whatsapp").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    part("contact").href = `contact.html?place=${encodeURIComponent(title)}`;
+    if (/^https?:\/\//i.test(pkg.brochure_url || "")) {
+      part("brochure").href = pkg.brochure_url;
+      part("brochure").hidden = false;
+    }
+  }
+
+  const packageView = $("[data-package-view]");
+  if (packageView) {
+    const status = $("[data-package-status]");
+    const say = (title, text) => {
+      $("[data-status-title]", status).textContent = title;
+      $("[data-status-text]", status).textContent = text;
+    };
+    const slug = new URLSearchParams(location.search).get("slug");
+    if (!slug) {
+      say("No package was selected", "Choose one from the packages page.");
+    } else {
+      fetchPackages(`&slug=eq.${encodeURIComponent(slug)}`, ",description,itinerary").then(async ([pkg]) => {
+        if (!pkg) {
+          say("This package is not available", "It may have been changed or taken down. Our current packages are one tap away.");
+          return;
+        }
+        showPackage(packageView, pkg);
+        status.hidden = true;
+        packageView.hidden = false;
+        const others = (await fetchPackages()).filter(other => other.slug && other.slug !== pkg.slug).slice(0, 3);
+        const related = $('[data-view="related"]', packageView);
+        $("ul", related).replaceChildren(...others.map(other => packageRow(other, "")));
+        related.hidden = !others.length;
+      }).catch(error => {
+        console.warn(error.message);
+        if (!status.hidden) say("We could not load this package", "Please try again, or message us on WhatsApp for the details.");
+      });
+    }
+  }
 })();
