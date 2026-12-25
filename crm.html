@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://zqpqdlaeifktfdwajaou.supabase.co; form-action 'self'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#173b49">
+<title>Enquiries | Blisspoint Holidays</title>
+<link rel="icon" type="image/png" href="assets/images/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/images/icon-180.png">
+<link rel="stylesheet" href="assets/css/crm.css?v=1">
+<script src="assets/js/vendor/supabase-2.121.0.js" defer></script>
+<script src="assets/js/crm.js?v=1" defer></script>
+</head>
+<body>
+<noscript><p class="gate">This page needs JavaScript.</p></noscript>
+
+<main id="login" class="gate" hidden>
+  <h1>Blisspoint enquiries</h1>
+  <p class="soft">For the Blisspoint team. Sign in with the same account you use for the package admin.</p>
+  <form id="login-form">
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <p class="message error" id="login-message" role="alert" hidden></p>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+</main>
+
+<main id="blocked" class="gate" hidden>
+  <h1 id="blocked-title"></h1>
+  <p class="soft" id="blocked-text"></p>
+  <div class="row"><button class="btn" type="button" id="retry">Try again</button><button class="btn quiet" type="button" data-sign-out>Sign out</button></div>
+</main>
+
+<div id="app" hidden>
+  <header class="bar">
+    <div class="wrap">
+      <h1>Enquiries</h1>
+      <button class="btn on-dark" type="button" data-sign-out>Sign out</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <div class="views" role="group" aria-label="Show">
+        <button type="button" data-view="due">To follow up <span></span></button>
+        <button type="button" data-view="replied">Replied <span></span></button>
+        <button type="button" data-view="waiting">No reply <span></span></button>
+        <button type="button" data-view="open">Open <span></span></button>
+        <button type="button" data-view="past">Past customers <span></span></button>
+        <button type="button" data-view="all">All <span></span></button>
+      </div>
+      <div class="find">
+        <label class="visually-hidden" for="search">Search enquiries</label>
+        <input id="search" type="search" placeholder="Search name, phone or place">
+        <button class="btn" type="button" id="add">Add enquiry</button>
+      </div>
+    </div>
+    <div class="jobs">
+      <button class="text-btn" type="button" id="import-open">Paste in Justdial leads</button>
+      <button class="text-btn" type="button" id="send-open">Send WhatsApp messages</button>
+    </div>
+    <p class="message" id="message" role="status" hidden></p>
+    <ul id="list"></ul>
+    <p class="empty soft" id="empty" hidden></p>
+  </main>
+</div>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="lead-form">
+    <h2 id="editor-title">Add enquiry</h2>
+    <div class="grid">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" maxlength="120" autocomplete="off" required></div>
+      <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" minlength="5" maxlength="30" autocomplete="off" required></div>
+      <div class="field"><label for="organisation">College, school or company</label><input id="organisation" name="organisation" maxlength="160" autocomplete="off"></div>
+      <div class="field"><label for="trip_type">Trip type</label>
+        <select id="trip_type" name="trip_type">
+          <option value="">Not sure yet</option>
+          <option>College tour</option>
+          <option>Industrial visit</option>
+          <option>School trip</option>
+          <option>Corporate outing</option>
+          <option>Family or friends</option>
+        </select></div>
+      <div class="field"><label for="destination">Destination</label><input id="destination" name="destination" maxlength="160" autocomplete="off"></div>
+      <div class="field"><label for="group_size">Group size</label><input id="group_size" name="group_size" type="number" inputmode="numeric" min="1" max="10000"></div>
+      <div class="field"><label for="travel_date">Travel date</label><input id="travel_date" name="travel_date" type="date"></div>
+      <div class="field"><label for="status">Status</label>
+        <select id="status" name="status">
+          <option>New</option><option>Contacted</option><option>Quote sent</option><option>Confirmed</option><option>Travelled</option><option>Lost</option>
+        </select></div>
+      <div class="field"><label for="source">Came from</label>
+        <select id="source" name="source">
+          <option value="">Not noted</option>
+          <option>Justdial</option><option>Website</option><option>WhatsApp</option><option>Phone call</option><option>Referral</option><option>Other</option>
+        </select></div>
+      <div class="field"><label for="next_follow_up">Next follow-up</label><input id="next_follow_up" name="next_follow_up" type="date"></div>
+      <div class="field wide"><label for="notes">Notes</label><textarea id="notes" name="notes" rows="4" maxlength="4000"></textarea></div>
+      <label class="check wide"><input id="offers_ok" name="offers_ok" type="checkbox"> Agreed to receive offers from Blisspoint Holidays on WhatsApp</label>
+    </div>
+    <p class="message error" id="editor-message" role="alert" hidden></p>
+    <div class="row">
+      <button class="btn" type="submit">Save</button>
+      <button class="btn quiet" type="button" id="cancel">Cancel</button>
+      <button class="btn danger" type="button" id="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="send" aria-labelledby="send-title">
+  <h2 id="send-title">Send WhatsApp messages</h2>
+  <p class="soft intro">Write the message once, then open each chat and press Send in WhatsApp.</p>
+  <div class="field"><label for="audience">Send to</label>
+    <select id="audience">
+      <option value="leads">New leads not messaged yet</option>
+      <option value="offers">Customers who agreed to receive offers</option>
+    </select></div>
+  <div class="field spaced"><label for="send-text">Message</label>
+    <textarea id="send-text" rows="6" maxlength="1000" aria-describedby="send-hint"></textarea></div>
+  <p class="soft small" id="send-hint">{name} becomes the person's name. If someone asks you to stop, set them to Lost or untick their offers box.</p>
+  <p class="message error" id="send-message" role="alert" hidden></p>
+  <ul id="send-list"></ul>
+  <p class="soft" id="send-empty" hidden></p>
+  <div class="row"><button class="btn quiet" type="button" id="send-close">Close</button></div>
+</dialog>
+
+<dialog id="import" aria-labelledby="import-title">
+  <h2 id="import-title">Paste in Justdial leads</h2>
+  <p class="soft intro">Copy leads from the Justdial app, an email, an SMS or a spreadsheet and paste them here. Each needs a mobile number. You can correct them before saving.</p>
+  <div class="field"><label for="import-text">Copied leads</label>
+    <textarea id="import-text" rows="6"></textarea></div>
+  <p class="soft" id="import-found" role="status"></p>
+  <ul id="import-list"></ul>
+  <p class="message error" id="import-message" role="alert" hidden></p>
+  <div class="row"><button class="btn" type="button" id="import-save" disabled>Save leads</button><button class="btn quiet" type="button" id="import-close">Cancel</button></div>
+</dialog>
+</body>
+</html>

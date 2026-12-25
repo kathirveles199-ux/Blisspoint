@@ -1,0 +1,97 @@
+/* Enquiry list (crm.html). Kept apart from site.css so that changes to the
+   public pages never affect it. Colours and fonts match the site. */
+@font-face{font-family:"DM Serif Display";src:url(../fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;src:url(../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ocean:#173b49;--ocean-deep:#102e39;--sage-pale:#e6ece5;--paper:#fbfaf6;--text:#263332;--soft:#50605c;--line:#d6dcd2;--control:#7b8a84;--clay:#c97958;--alert:#97401f;--alert-pale:#f8e9e1}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--text);font:400 1rem/1.5 Manrope,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1;color:var(--ocean)}
+h1{font-size:2rem}h2{font-size:1.6rem}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.soft{color:var(--soft)}
+.wrap{max-width:68rem;margin:auto;padding-inline:1.25rem}
+
+.btn{min-height:2.75rem;padding:.55rem 1.15rem;border:1px solid var(--ocean);background:var(--ocean);color:#fff;font-family:inherit;font-size:.95rem;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ocean-deep)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.quiet{background:transparent;color:var(--ocean)}
+.btn.quiet:hover{background:var(--sage-pale)}
+.btn.danger{margin-left:auto;background:transparent;border-color:transparent;color:var(--alert)}
+.btn.danger:hover{background:var(--alert-pale)}
+.btn.on-dark{background:transparent;border-color:#7f979f}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+
+.field label{display:block;margin-bottom:.3rem;font-size:.875rem;font-weight:700}
+input,select,textarea{width:100%;min-height:2.75rem;padding:.55rem .7rem;border:1px solid var(--control);border-radius:0;background:#fff;color:var(--text);font:inherit}
+textarea{resize:vertical}
+
+.gate{max-width:27rem;margin:12vh auto 2rem;padding-inline:1.25rem}
+.gate .soft{margin:.75rem 0 1.5rem}
+.gate .field{margin-bottom:1rem}
+
+.bar{background:var(--ocean)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.9rem}
+.bar h1{color:#fff;font-size:1.7rem}
+
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin:1.5rem 0 1rem}
+.views{display:flex;flex-wrap:wrap;gap:.4rem}
+.views button{min-height:2.75rem;padding:.4rem .85rem;border:1px solid var(--line);background:transparent;color:var(--ocean);font-family:inherit;font-size:.95rem;font-weight:600;line-height:1.2;cursor:pointer}
+.views button:hover{background:var(--sage-pale)}
+.views button[aria-pressed=true]{background:var(--sage-pale);border-color:var(--ocean);font-weight:700}
+.views span{font-variant-numeric:tabular-nums}
+.find{display:flex;gap:.6rem;flex:1 1 20rem;max-width:28rem}
+.find input{min-width:0}
+
+.message{margin:1rem 0;padding:.7rem .9rem;background:var(--sage-pale)}
+.message.error{background:var(--alert-pale);color:var(--alert)}
+.empty{padding:3rem 0;text-align:center}
+
+#list{border-top:1px solid var(--line);margin-bottom:4rem}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 11rem 17.5rem;gap:.4rem 1.25rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.lead h3{font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
+.lead h3 button{padding:0;border:0;background:none;color:var(--ocean);font:inherit;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em;cursor:pointer}
+.lead h3 button:hover{text-decoration-color:var(--clay)}
+.lead p{font-size:.925rem;overflow-wrap:anywhere}
+.status{font-weight:700}
+.late{color:var(--alert);font-weight:700}
+.contact{display:flex;gap:.4rem}
+.contact a,.contact button{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .8rem;border:1px solid var(--line);color:var(--ocean);font-size:.925rem;font-weight:700;text-decoration:none}
+.contact button{background:none;font-family:inherit;cursor:pointer}
+.contact button[aria-pressed=true]{background:var(--sage-pale);border-color:var(--ocean)}
+.contact a:hover,.contact button:hover{background:var(--sage-pale)}
+
+dialog{width:min(44rem,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:1.5rem;border:0;background:var(--paper);color:var(--text);overflow:auto}
+dialog::backdrop{background:#102e39b3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
+.wide{grid-column:1/-1}
+
+.text-btn{min-height:2.75rem;padding:0;border:0;background:none;color:var(--ocean);font:inherit;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:.3em;cursor:pointer}
+.check{display:flex;gap:.6rem;align-items:center;min-height:2.75rem}
+.check input{flex:none;width:1.25rem;height:1.25rem;min-height:0;accent-color:var(--ocean)}
+.jobs{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin-bottom:.75rem}
+.spaced{margin-top:1rem}
+#import-list li{display:grid;grid-template-columns:auto 1fr 1fr;gap:.3rem .75rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+#import-list p{grid-column:2/-1;font-size:.875rem;overflow-wrap:anywhere}
+.intro{margin:.6rem 0 1.25rem}
+.small{margin-top:.4rem;font-size:.875rem}
+#send-list,#import-list{margin-top:1.25rem;border-top:1px solid var(--line)}
+#send-list:empty,#import-list:empty{display:none}
+#send-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+#send-list p{overflow-wrap:anywhere}
+#send-empty,#import-found{margin-top:1.25rem}
+
+@media(max-width:48rem){
+  .find{max-width:none;flex-basis:100%}
+  .lead{grid-template-columns:minmax(0,1fr) auto}
+  .lead .trip,.lead .contact{grid-column:1/-1}
+  .lead .progress{grid-row:1;grid-column:2;text-align:right}
+}
+@media(max-width:34rem){
+  .views{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .grid{grid-template-columns:1fr}
+  dialog{padding:1.15rem}
+}

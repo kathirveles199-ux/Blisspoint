@@ -21,6 +21,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `tools/partials/` | The one copy of the header and footer that you edit. |
 | `tools/sync_partials.py` | Copies the header and footer into every page that has the markers. |
 | `admin.html` | Package manager. Not part of the redesign. |
+| `crm.html` | Private enquiry list for the team. See [CRM.md](CRM.md). |
 
 ## Changing the header or footer
 
