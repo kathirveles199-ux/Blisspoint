@@ -28,6 +28,8 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 2. Run `python3 tools/sync_partials.py` from the repository root.
 3. Commit the partial and the updated pages together.
 
+Run the script after changing `site.css` or `site.js` too. It adds a version to their addresses (`site.css?v=...`), so returning visitors get the new files at once.
+
 In the partials, `{{root}}` becomes the path back to the root folder, `{{home}}` the homepage address, and `{{contact}}` the enquiry form. The script also marks the current page in the menu.
 
 ## Packages

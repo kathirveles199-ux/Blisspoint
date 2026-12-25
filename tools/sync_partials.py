@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Copy the shared header and footer into every page that has the markers.
+"""Copy the shared header and footer into every page that has the markers,
+and version the links to site.css and site.js.
 
 Usage, from the repository root:
     python3 tools/sync_partials.py          update the pages
@@ -9,6 +10,7 @@ A page opts in with these comments:
     <!-- header:start --> ... <!-- header:end -->
     <!-- footer:start --> ... <!-- footer:end -->
 """
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -39,6 +41,18 @@ def render(name, page):
     return html.strip()
 
 
+def version_assets(html):
+    """Add a content hash to the stylesheet and script addresses.
+
+    Browsers keep these files for a while. A new address after each change
+    stops them from showing a new page with an old stylesheet.
+    """
+    for asset in ("assets/css/site.css", "assets/js/site.js"):
+        digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:8]
+        html = re.sub(rf'({re.escape(asset)})(\?v=\w+)?"', rf'\1?v={digest}"', html)
+    return html
+
+
 def main():
     check = "--check" in sys.argv
     stale = []
@@ -50,6 +64,8 @@ def main():
             pattern = rf"(<!-- {name}:start -->).*?(<!-- {name}:end -->)"
             block = render(name, page)
             new = re.sub(pattern, lambda m: f"{m[1]}\n{block}\n{m[2]}", new, flags=re.S)
+        if "<!-- header:start -->" in new:
+            new = version_assets(new)
         if new != old:
             stale.append(page.relative_to(ROOT))
             if not check:
