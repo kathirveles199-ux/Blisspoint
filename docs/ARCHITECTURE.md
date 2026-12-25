@@ -1,0 +1,91 @@
+# Website architecture
+
+Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is no build step on the server and no framework.
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Homepage. |
+| `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
+| `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. |
+| `packages/*.html` | The three written packages, at their original addresses. |
+| `package-details.html` | Shows any package published from admin, by `?slug=`. |
+| `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
+| `404.html` | Shown by GitHub Pages for any address that does not exist. Its links start at `/`. |
+| `sitemap.xml`, `robots.txt` | Search engine files. |
+| `assets/css/site.css` | Design system: colours, type, spacing, header, footer, forms and page sections. |
+| `assets/js/site.js` | Menu, WhatsApp forms, enquiry links that fill in the form, and published packages. |
+| `assets/images/` | WebP photos named `<place>-<subject>-<width>.webp`, plus the logo and share image. |
+| `assets/fonts/` | DM Serif Display and Manrope with their open licences. |
+| `tools/partials/` | The one copy of the header and footer that you edit. |
+| `tools/sync_partials.py` | Copies the header and footer into every page that has the markers. |
+| `admin.html` | Package manager. Not part of the redesign. |
+
+## Changing the header or footer
+
+1. Edit `tools/partials/header.html` or `tools/partials/footer.html`.
+2. Run `python3 tools/sync_partials.py` from the repository root.
+3. Commit the partial and the updated pages together.
+
+In the partials, `{{root}}` becomes the path back to the root folder, `{{home}}` the homepage address, and `{{contact}}` the enquiry form. The script also marks the current page in the menu.
+
+## Packages
+
+Three packages are written into the homepage and `packages.html` so that visitors and search engines always see them. `site.js` then reads published packages from Supabase and lists any others under "More packages", linked to `package-details.html?slug=...`. A package counts as already shown if its slug or title matches a `data-package` value or its heading. If the database is unavailable, the three written packages stay.
+
+A price or brochure link saved in admin for one of the three also appears on its own page. Its itinerary and inclusions are written in the HTML, so change those in `packages/<slug>.html`. When you add another hand-written package page, add its slug to `OWN_PAGE` in `site.js`.
+
+`site.js` uses the publishable Supabase key. Never add a secret or service-role key to this repository.
+
+## Enquiries
+
+The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form on the same page. From another page, use `contact.html?place=Ooty&type=School+trip`.
+
+## Search
+
+- When you add or remove a page, update `sitemap.xml`. When a page changes in a way that matters to readers, update its `lastmod`.
+- Leave out the old duplicate addresses, `package-details.html` and anything marked `noindex`.
+- `package-details.html` names its own canonical address when a package loads, and marks itself `noindex` when there is no such package.
+- Each destination and package page has its own share image, `assets/images/og-*.jpg` (1200 by 630).
+
+## Colour contrast
+
+Sunset Clay and Mountain Sage are too light for small text on Paper. Use them for rules and accents. For large clay type use `--clay-deep`, which passes 3:1 on Paper and Sand.
+
+## After the launch
+
+- Submit `https://blisspointholidays.co.in/sitemap.xml` in Google Search Console.
+- `supabase_publish_packages.js` was used only by the old homepage. Nothing loads it now.
+
+## Photo sources
+
+All destination photos are from Unsplash under the [Unsplash License](https://unsplash.com/license), which allows commercial use. Each location was checked against the photographer's own location tag. Replace them with Blisspoint's own trip photos when available.
+
+| Image | Place | Photographer |
+| --- | --- | --- |
+| `vagamon-hills` | Kerala hills. The photographer tagged this frame Vagamon and a near-identical one Munnar, so pages do not name the place | [Nandhu Kumar](https://unsplash.com/photos/a-landscape-with-hills-and-trees-TwYX-EQRXQQ) |
+| `vagamon-hills-tall` | Kerala hills, same scene as above | [Nandhu Kumar](https://unsplash.com/photos/a-landscape-with-trees-and-hills-SMNA3WChTmo) |
+| `vagamon-slopes` | Vagamon | [Shibupavizha George](https://unsplash.com/photos/green-mountains-under-white-clouds-during-daytime-kCWyMNCdmug) |
+| `vagamon-pines` | Vagamon | [Akash Kannan](https://unsplash.com/photos/brown-tree-trunk-during-daytime-yz-aSwxEMeM) |
+| `vagamon-jeep` | Vagamon | [Nakkeeran Raveendran](https://unsplash.com/photos/a-truck-on-a-dirt-road-EK0hGl96VDM) |
+| `munnar-tea` | Munnar | [Gigin Krishnan](https://unsplash.com/photos/a-lush-green-hillside-with-a-stream-running-through-it-qHj0sGMZJF0) |
+| `munnar-lake` | Munnar | [Anjith Paul](https://unsplash.com/photos/misty-mountains-and-a-calm-lake-at-sunrise-biC4hql1lWU) |
+| `kochi-nets` | Fort Kochi | [Gaurav Kumar](https://unsplash.com/photos/white-and-blue-tent-on-gray-sand-during-daytime-33Z4FsBTiAY) |
+| `varkala-cliff` | Varkala | [Faraz Ghori](https://unsplash.com/photos/a-view-of-the-ocean-from-a-cliff-Un0s8OmOEr0) |
+| `varkala-morning` | Varkala | [Anand S](https://unsplash.com/photos/green-trees-near-body-of-water-during-daytime-CtqSoMZY7c8) |
+| `vagamon-forest-jeep` | Vagamon | [Abhinand Venugopal](https://unsplash.com/photos/a-jeep-driving-through-a-forest-filled-with-trees-ExOg9rTjMgQ) |
+| `vagamon-ridge` | Vagamon | [Avin CP](https://unsplash.com/photos/a-view-of-a-mountain-range-VSsgLjTIjko) |
+| `munnar-road` | Munnar | [Navi](https://unsplash.com/photos/aerial-view-of-green-trees-and-river-vL0F-1-pruk) |
+| `munnar-bend` | Munnar | [Omkar Shedsale](https://unsplash.com/photos/winding-road-through-green-tea-plantations-under-cloudy-sky-3x0Q5OBorNM) |
+| `kochi-walk` | Fort Kochi | [Ankur Khanna](https://unsplash.com/photos/black-metal-poles-Zv1VFG5IJt8) |
+| `kochi-mural` | Fort Kochi | [Sai Sumith](https://unsplash.com/photos/a-building-with-a-mural-on-the-side-of-it-KhpZJF-TofM) |
+| `varkala-palms` | Varkala | [Faraz Ghori](https://unsplash.com/photos/palm-trees-line-the-shoreline-of-a-tropical-beach-05fviXJJM0s) |
+
+Altitudes come from Kerala Tourism: [Munnar](https://www.keralatourism.org/destination/munnar/202), [Vagamon](https://www.keralatourism.org/destination/vagamon-idukki/324/).
+
+Other travel facts on the destination pages come from:
+
+- Munnar distances: [Mattupetty](https://www.keralatourism.org/munnar/mattupetty-kerala.php) and [Echo Point](https://www.keralatourism.org/destination/echo-point-munnar/17/). Seasons, stations and airports: [Incredible India](https://www.incredibleindia.gov.in/en/kerala/munnar).
+- Varkala: [Kerala Tourism](https://www.keralatourism.org/kerala-article/2013/varkala-budget-travel-destination/472). Fort history: [Anjengo Fort](https://www.keralatourism.org/destination/anjengo-fort/358/).
+- Kochi: [Mattancherry Palace](https://www.keralatourism.org/destination/mattancherry-palace-kochi/178/) (hours, murals) and [Kochi](https://www.keralatourism.org/campaigns/kerala365/kochi-ernakulam-kerala).

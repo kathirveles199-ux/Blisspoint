@@ -1,0 +1,330 @@
+/* Blisspoint Holidays: shared behaviour for every public page.
+   Each block runs only if the page contains the element it needs. */
+(() => {
+  "use strict";
+
+  const WHATSAPP = "917639968597";
+  // Publishable key: safe in the browser because the database's row-level
+  // security rules decide what it can read. Never put a secret key here.
+  const SUPABASE_URL = "https://zqpqdlaeifktfdwajaou.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_jKd0t6fRhdHPgzYM_C2BQg_1Ij39Gph";
+
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+  /* Menu ------------------------------------------------------------- */
+  const menuBtn = $(".menu-btn");
+  const nav = $("#site-nav");
+  if (menuBtn && nav) {
+    const setOpen = open => {
+      nav.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "Close" : "Menu";
+    };
+    menuBtn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    nav.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); menuBtn.focus(); }
+    });
+  }
+
+  $$("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
+
+  /* WhatsApp forms ---------------------------------------------------- */
+  // Opens WhatsApp with the message ready. The link stays on the page in
+  // case the browser blocks the new window.
+  function sendToWhatsApp(form, message) {
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener");
+    const link = document.createElement("a");
+    link.className = "link";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open WhatsApp";
+    $(".form-status", form).replaceChildren(
+      "Your message is ready. Press Send in WhatsApp to reach us. If WhatsApp did not open: ", link);
+  }
+
+  const value = (form, name) => (form.elements[name]?.value || "").trim();
+
+  const enquiry = $("#enquiry-form");
+  enquiry?.addEventListener("submit", e => {
+    e.preventDefault();
+    const lines = [
+      `Hi BLISSPOINT Holidays! I'm ${value(enquiry, "name")}.`,
+      `I'd like to plan: ${value(enquiry, "place") || "A South India trip"}`,
+      `Trip type: ${value(enquiry, "type")}`,
+      `Group size: ${value(enquiry, "group")}`,
+      value(enquiry, "dates") && `Travel dates: ${value(enquiry, "dates")}`,
+      "Please share details."
+    ];
+    sendToWhatsApp(enquiry, lines.filter(Boolean).join("\n"));
+  });
+
+  const feedback = $("#feedback-form");
+  feedback?.addEventListener("submit", e => {
+    e.preventDefault();
+    sendToWhatsApp(feedback, [
+      "Hi BLISSPOINT Holidays! I'd like to share my trip feedback.", "",
+      `Name: ${value(feedback, "name")}`,
+      `Destination: ${value(feedback, "place") || "Not specified"}`,
+      `Rating: ${value(feedback, "rating")}`,
+      `Feedback: ${value(feedback, "text")}`
+    ].join("\n"));
+  });
+
+  // Links such as <a href="#contact" data-place="Ooty"> fill in the form.
+  document.addEventListener("click", e => {
+    const link = e.target.closest("[data-place],[data-type]");
+    if (!link || !enquiry) return;
+    if (link.dataset.place) enquiry.elements.place.value = link.dataset.place;
+    if (link.dataset.type) enquiry.elements.type.value = link.dataset.type;
+  });
+
+  // The same fill-in from another page: contact.html?place=Ooty&type=School+trip
+  if (enquiry) {
+    const params = new URLSearchParams(location.search);
+    for (const name of ["place", "type"]) {
+      const wanted = (params.get(name) || "").slice(0, 120);
+      const field = enquiry.elements[name];
+      const allowed = field.options ? [...field.options].some(o => o.value === wanted) : true;
+      if (wanted && allowed) field.value = wanted;
+    }
+  }
+
+  /* Destination directory: filter by state and search by name ---------- */
+  const directory = $("[data-directory]");
+  if (directory) {
+    const search = $("#place-search");
+    const buttons = $$("[data-state-filter]");
+    const empty = $("[data-directory-empty]");
+    let state = "";
+    const update = () => {
+      const words = search.value.trim().toLowerCase();
+      let shown = 0;
+      $$("[data-state]", directory).forEach(group => {
+        let inGroup = 0;
+        $$("li", group).forEach(row => {
+          const match = (!state || group.dataset.state === state) && row.textContent.toLowerCase().includes(words);
+          row.hidden = !match;
+          if (match) inGroup++;
+        });
+        group.hidden = !inGroup;
+        shown += inGroup;
+      });
+      empty.hidden = shown > 0;
+    };
+    buttons.forEach(button => button.addEventListener("click", () => {
+      state = button.dataset.stateFilter;
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      update();
+    }));
+    search.addEventListener("input", update);
+    $("[data-directory-tools]").hidden = false;
+  }
+
+  /* Packages published from admin.html --------------------------------- */
+  // Admin accepts free text for price, so handle both 6999 and "₹ 6,999 / person".
+  function formatPrice(price) {
+    const text = String(price ?? "").trim();
+    if (!text) return "";
+    if (/^\d+(\.\d+)?$/.test(text)) return "₹" + Number(text).toLocaleString("en-IN");
+    return /₹|rs|inr/i.test(text) || !/^\d/.test(text) ? text : "₹" + text;
+  }
+
+  // Packages with a hand-written page in packages/.
+  const OWN_PAGE = new Set(["vagamon", "vagamon-varkala", "munnar-kochi-wonderla"]);
+
+  const key = text => String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+  function packageRow(pkg, root) {
+    const link = document.createElement("a");
+    link.href = OWN_PAGE.has(pkg.slug)
+      ? `${root}packages/${pkg.slug}.html`
+      : `${root}package-details.html?slug=${encodeURIComponent(pkg.slug)}`;
+
+    const shot = document.createElement("div");
+    shot.className = "shot";
+    if (/^https?:\/\//i.test(pkg.image_url || "")) {
+      const img = new Image(280, 210);
+      img.loading = "lazy";
+      img.alt = "";
+      img.onerror = () => img.remove();
+      img.src = pkg.image_url;
+      shot.append(img);
+    }
+
+    const text = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = pkg.title || pkg.destination || "Tour package";
+    const facts = document.createElement("p");
+    facts.className = "note";
+    facts.textContent = [pkg.destination, pkg.duration].filter(Boolean).join(", ");
+    text.append(title, facts);
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = formatPrice(pkg.price) || "Ask for price";
+
+    link.append(shot, text, price);
+    const item = document.createElement("li");
+    item.append(link);
+    return item;
+  }
+
+  async function fetchPackages(filter = "", columns = "") {
+    const query = `select=id,title,slug,destination,duration,price,image_url,brochure_url${columns}&is_published=eq.true${filter}&order=created_at.desc`;
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/packages?${query}`, {
+      headers: { apikey: SUPABASE_KEY },
+      signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined
+    });
+    if (!response.ok) throw new Error(`Packages request failed: ${response.status}`);
+    return response.json();
+  }
+
+  // The packages written into the page always stay. Published packages are
+  // added below them, so a database outage never empties the section.
+  function listPackages(section, packages) {
+    const seen = new Set();
+    $$("[data-package]").forEach(el => {
+      seen.add(key(el.dataset.package));
+      seen.add(key($("h3, .shot ~ a", el)?.textContent));
+    });
+    const rows = [];
+    for (const pkg of packages) {
+      if (!pkg.slug || seen.has(key(pkg.slug)) || seen.has(key(pkg.title))) continue;
+      seen.add(key(pkg.slug));
+      rows.push(packageRow(pkg, section.dataset.root || ""));
+    }
+    if (!rows.length) return;
+    $("ul", section).replaceChildren(...rows);
+    section.hidden = false;
+  }
+
+  function brochureLink(url) {
+    const link = document.createElement("a");
+    link.className = "link";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open the brochure (PDF)";
+    return link;
+  }
+
+  // A price or brochure saved in admin appears on the matching package page.
+  function fillPackageDetails(packages) {
+    for (const pkg of packages) {
+      const price = formatPrice(pkg.price);
+      if (price) $$(`[data-price-for="${CSS.escape(pkg.slug || "")}"]`).forEach(el => { el.textContent = price; });
+      if (/^https?:\/\//i.test(pkg.brochure_url || "")) {
+        $$(`[data-brochure-for="${CSS.escape(pkg.slug || "")}"]`).forEach(el => { el.replaceChildren(brochureLink(pkg.brochure_url)); el.hidden = false; });
+      }
+    }
+  }
+
+  const published = $("[data-published-packages]");
+  if (published || $("[data-price-for]")) {
+    fetchPackages().then(packages => {
+      fillPackageDetails(packages);
+      if (published) listPackages(published, packages);
+    }).catch(error => console.warn(error.message));
+  }
+
+  /* One published package: package-details.html?slug=... --------------- */
+  // Admin saves the itinerary as text, a list or an object.
+  function itineraryText(itinerary) {
+    if (!itinerary) return "";
+    if (typeof itinerary !== "object") return String(itinerary);
+    const line = ([name, detail]) => `${name}: ${typeof detail === "object" ? JSON.stringify(detail) : detail}`;
+    if (Array.isArray(itinerary)) {
+      return itinerary.map(item => item && typeof item === "object" ? Object.entries(item).map(line).join("\n") : String(item)).join("\n\n");
+    }
+    return Object.entries(itinerary).map(line).join("\n\n");
+  }
+
+  function showPackage(view, pkg) {
+    const part = name => $(`[data-view="${name}"]`, view);
+    const title = pkg.title || pkg.destination || "Tour package";
+    document.title = `${title} | Blisspoint Holidays`;
+    part("title").textContent = title;
+
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = OWN_PAGE.has(pkg.slug)
+      ? `https://blisspointholidays.co.in/packages/${pkg.slug}.html`
+      : `https://blisspointholidays.co.in/package-details.html?slug=${encodeURIComponent(pkg.slug)}`;
+    document.head.append(canonical);
+
+    if (pkg.description) {
+      part("description").textContent = pkg.description;
+      part("description").hidden = false;
+    }
+    if (/^https?:\/\//i.test(pkg.image_url || "")) {
+      const image = $("img", part("image"));
+      image.onerror = () => { part("image").hidden = true; };
+      image.alt = `${title} itinerary brochure`;
+      image.src = pkg.image_url;
+      part("image").hidden = false;
+    }
+    const itinerary = itineraryText(pkg.itinerary);
+    part("itinerary").textContent = itinerary;
+    part("itinerary-section").hidden = !itinerary;
+    part("no-itinerary").hidden = Boolean(itinerary);
+
+    const facts = [["Destination", pkg.destination], ["Length", pkg.duration], ["Price", formatPrice(pkg.price) || "Ask for your dates"]];
+    part("facts").replaceChildren(...facts.filter(([, fact]) => fact).map(([name, fact]) => {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      const detail = document.createElement("dd");
+      term.textContent = name;
+      detail.textContent = fact;
+      row.append(term, detail);
+      return row;
+    }));
+
+    const message = `Hi BLISSPOINT Holidays! I'm interested in the ${title} package. Please share more details.`;
+    part("whatsapp").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    part("contact").href = `contact.html?place=${encodeURIComponent(title)}`;
+    if (/^https?:\/\//i.test(pkg.brochure_url || "")) {
+      part("brochure").replaceChildren(brochureLink(pkg.brochure_url));
+      part("brochure").hidden = false;
+    }
+  }
+
+  const packageView = $("[data-package-view]");
+  if (packageView) {
+    const status = $("[data-package-status]");
+    const say = (title, text, gone = false) => {
+      if (gone) { // keep empty package addresses out of search results
+        const robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex";
+        document.head.append(robots);
+      }
+      $("[data-status-title]", status).textContent = title;
+      $("[data-status-text]", status).textContent = text;
+    };
+    const slug = new URLSearchParams(location.search).get("slug");
+    if (!slug) {
+      say("No package was selected", "Choose one from the packages page.", true);
+    } else {
+      fetchPackages(`&slug=eq.${encodeURIComponent(slug)}`, ",description,itinerary").then(async ([pkg]) => {
+        if (!pkg) {
+          say("This package is not available", "It may have been changed or taken down. Our current packages are one tap away.", true);
+          return;
+        }
+        showPackage(packageView, pkg);
+        status.hidden = true;
+        packageView.hidden = false;
+        const others = (await fetchPackages()).filter(other => other.slug && other.slug !== pkg.slug).slice(0, 3);
+        const related = $('[data-view="related"]', packageView);
+        $("ul", related).replaceChildren(...others.map(other => packageRow(other, "")));
+        related.hidden = !others.length;
+      }).catch(error => {
+        console.warn(error.message);
+        if (!status.hidden) say("We could not load this package", "Please try again, or message us on WhatsApp for the details.");
+      });
+    }
+  }
+})();
