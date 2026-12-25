@@ -202,13 +202,23 @@
     section.hidden = false;
   }
 
+  function brochureLink(url) {
+    const link = document.createElement("a");
+    link.className = "link";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open the brochure (PDF)";
+    return link;
+  }
+
   // A price or brochure saved in admin appears on the matching package page.
   function fillPackageDetails(packages) {
     for (const pkg of packages) {
       const price = formatPrice(pkg.price);
       if (price) $$(`[data-price-for="${CSS.escape(pkg.slug || "")}"]`).forEach(el => { el.textContent = price; });
       if (/^https?:\/\//i.test(pkg.brochure_url || "")) {
-        $$(`[data-brochure-for="${CSS.escape(pkg.slug || "")}"]`).forEach(el => { el.href = pkg.brochure_url; el.hidden = false; });
+        $$(`[data-brochure-for="${CSS.escape(pkg.slug || "")}"]`).forEach(el => { el.replaceChildren(brochureLink(pkg.brochure_url)); el.hidden = false; });
       }
     }
   }
@@ -277,7 +287,7 @@
     part("whatsapp").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
     part("contact").href = `contact.html?place=${encodeURIComponent(title)}`;
     if (/^https?:\/\//i.test(pkg.brochure_url || "")) {
-      part("brochure").href = pkg.brochure_url;
+      part("brochure").replaceChildren(brochureLink(pkg.brochure_url));
       part("brochure").hidden = false;
     }
   }
@@ -285,17 +295,23 @@
   const packageView = $("[data-package-view]");
   if (packageView) {
     const status = $("[data-package-status]");
-    const say = (title, text) => {
+    const say = (title, text, gone = false) => {
+      if (gone) { // keep empty package addresses out of search results
+        const robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex";
+        document.head.append(robots);
+      }
       $("[data-status-title]", status).textContent = title;
       $("[data-status-text]", status).textContent = text;
     };
     const slug = new URLSearchParams(location.search).get("slug");
     if (!slug) {
-      say("No package was selected", "Choose one from the packages page.");
+      say("No package was selected", "Choose one from the packages page.", true);
     } else {
       fetchPackages(`&slug=eq.${encodeURIComponent(slug)}`, ",description,itinerary").then(async ([pkg]) => {
         if (!pkg) {
-          say("This package is not available", "It may have been changed or taken down. Our current packages are one tap away.");
+          say("This package is not available", "It may have been changed or taken down. Our current packages are one tap away.", true);
           return;
         }
         showPackage(packageView, pkg);

@@ -19,7 +19,8 @@ HOME_PAGES = {"index.html", "home-preview.html"}
 
 def render(name, page):
     depth = len(page.relative_to(ROOT).parts) - 1
-    root = "../" * depth
+    # GitHub Pages serves 404.html at any address, so its links start at "/".
+    root = "/" if page.name == "404.html" else "../" * depth
     # Pages with their own enquiry form send "Plan a trip" to it.
     is_home = str(page.relative_to(ROOT)) in HOME_PAGES
     values = {

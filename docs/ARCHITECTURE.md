@@ -12,6 +12,8 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
+| `404.html` | Shown by GitHub Pages for any address that does not exist. Its links start at `/`. |
+| `sitemap.xml`, `robots.txt` | Search engine files. |
 | `assets/css/site.css` | Design system: colours, type, spacing, header, footer, forms and page sections. |
 | `assets/js/site.js` | Menu, WhatsApp forms, enquiry links that fill in the form, and published packages. |
 | `assets/images/` | WebP photos named `<place>-<subject>-<width>.webp`, plus the logo and share image. |
@@ -40,9 +42,16 @@ A price or brochure link saved in admin for one of the three also appears on its
 
 The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form on the same page. From another page, use `contact.html?place=Ooty&type=School+trip`.
 
+## Search
+
+- When you add or remove a page, update `sitemap.xml`. When a page changes in a way that matters to readers, update its `lastmod`.
+- Leave out the old duplicate addresses, `package-details.html` and anything marked `noindex`.
+- `package-details.html` names its own canonical address when a package loads, and marks itself `noindex` when there is no such package.
+- Each destination and package page has its own share image, `assets/images/og-*.jpg` (1200 by 630).
+
 ## Colour contrast
 
-Sunset Clay and Mountain Sage are too light for small text on Paper. Use them for large type, rules and accents.
+Sunset Clay and Mountain Sage are too light for small text on Paper. Use them for rules and accents. For large clay type use `--clay-deep`, which passes 3:1 on Paper and Sand.
 
 ## Making the new homepage live
 
@@ -51,6 +60,7 @@ Do this only after the owner approves it. The core pages link to `index.html`, s
 1. Copy `home-preview.html` over `index.html`.
 2. Replace the `noindex` line with `<link rel="canonical" href="https://blisspointholidays.co.in/">`.
 3. Delete `home-preview.html` and `design-preview.html`.
+4. After it is live, submit `https://blisspointholidays.co.in/sitemap.xml` in Google Search Console.
 
 ## Photo sources
 
