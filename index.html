@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-opening="horizon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Group and Family Tours in South India | Blisspoint Holidays</title>
-<meta name="description" content="Blisspoint Holidays plans college, school, corporate and family group tours across Kerala, Tamil Nadu and Karnataka. See itineraries and enquire on WhatsApp.">
+<title>Group and Family Tours from Madurai | Blisspoint Holidays</title>
+<meta name="description" content="Blisspoint Holidays plans college, school, corporate and family group tours from Madurai to Kerala, Tamil Nadu and Karnataka. See itineraries and enquire.">
 <link rel="canonical" href="https://blisspointholidays.co.in/">
 <meta name="theme-color" content="#173b49">
 <link rel="icon" type="image/png" href="assets/images/icon-48.png" sizes="48x48">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blisspoint Holidays">
 <meta property="og:title" content="Blisspoint Holidays: misty hills to ocean air">
-<meta property="og:description" content="College, school, corporate and family group tours across South India.">
+<meta property="og:description" content="College, school, corporate and family group tours from Madurai across South India.">
 <meta property="og:url" content="https://blisspointholidays.co.in/">
 <meta property="og:image" content="https://blisspointholidays.co.in/assets/images/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,31 @@
 <meta property="og:image:alt" content="Morning mist over tea slopes in the Kerala hills">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=1a49fc2c">
+<link rel="stylesheet" href="assets/css/site.css?v=59648da2">
+<!-- head:start -->
+<link rel="expect" href="#main" blocking="render">
+<script>
+// How this page opens. Runs before the first paint; see "Page openings" in docs/ARCHITECTURE.md.
+(() => {
+  const root = document.documentElement;
+  let from = "";
+  try { from = sessionStorage.getItem("arrive") || ""; sessionStorage.removeItem("arrive"); } catch {}
+  if (from === "photo") root.classList.add("from-photo");
+  const openWithoutTransition = () => {
+    root.classList.remove("from-photo");
+    if (from && !location.hash) root.classList.add("arrive");
+  };
+  if (!("onpagereveal" in window)) return openWithoutTransition();
+  addEventListener("pagereveal", e => {
+    if (e.viewTransition) e.viewTransition.finished.finally(() => root.classList.remove("from-photo"));
+    else openWithoutTransition();
+  }, { once: true });
+})();
+</script>
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin.html*","/crm.html*"]}}]},"eagerness":"moderate"}]}
+</script>
+<!-- head:end -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,6 +67,12 @@
       "image": "https://blisspointholidays.co.in/assets/images/og-home.jpg",
       "telephone": "+917639968597",
       "email": "blisspointholidays@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madurai",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN"
+      },
       "sameAs": ["https://www.instagram.com/blisspoint_holidays"]
     }
   ]
@@ -79,7 +109,7 @@
     <div class="hero-in">
       <h1>Misty hills to ocean air</h1>
       <div class="hero-foot">
-        <p>Group journeys through South India for colleges, schools, companies and families, planned with you from the first message.</p>
+        <p>Group journeys from Madurai across South India for colleges, schools, companies and families, planned with you from the first message.</p>
         <div class="actions">
           <a class="btn btn-gold" href="#contact">Plan a group trip</a>
           <a class="btn btn-line" href="#packages">See the itineraries</a>
@@ -91,7 +121,7 @@
   <section class="band intro">
     <p class="say">Some trips are about the place. Ours are also about who is on the bus: a department, a classroom, a team, three generations of one family.</p>
     <div class="aside">
-      <p>Organised group enquiries generally start at 12 people. Bring us a destination, a date or only a rough idea, and we will shape the route around your group.</p>
+      <p>We are based in Madurai, and group enquiries generally start at 12 people. Bring us a destination, a date or only a rough idea, and we will shape the route around your group.</p>
       <a class="link" href="about.html">More about Blisspoint</a>
     </div>
   </section>
@@ -161,7 +191,7 @@
     <ul class="group-list">
       <li>
         <h3>College tours</h3>
-        <p>Department trips, educational visits, student excursions and group holidays.</p>
+        <p>Department trips, industrial visits, student excursions and group holidays. <a href="college-tours.html">Read the college guide</a>.</p>
         <p><strong>Good to have ready</strong>Student and staff numbers, exam-free dates, and any visit your department needs.</p>
         <a class="link" href="#contact" data-type="College tour">Plan a college tour</a>
       </li>
@@ -315,6 +345,7 @@
           <select id="eq-type" name="type">
             <option>Not sure yet</option>
             <option>College tour</option>
+            <option>Industrial visit</option>
             <option>School trip</option>
             <option>Corporate outing</option>
             <option>Family or friends</option>
@@ -347,6 +378,7 @@
       <ul>
         <li><a href="destinations.html">Destinations</a></li>
         <li><a href="group-tours.html">Group tours</a></li>
+        <li><a href="college-tours.html">College tours</a></li>
         <li><a href="packages.html">Tour packages</a></li>
         <li><a href="experiences.html">Experiences</a></li>
         <li><a href="about.html">About Blisspoint</a></li>
@@ -359,7 +391,7 @@
       <a href="https://wa.me/917639968597" target="_blank" rel="noopener noreferrer">WhatsApp</a><br>
       <a href="mailto:blisspointholidays@gmail.com">blisspointholidays@gmail.com</a><br>
       <a href="https://www.instagram.com/blisspoint_holidays" target="_blank" rel="noopener noreferrer">Instagram</a><br>
-      Rasipuram and Madurai
+      Based in Madurai, and also in Rasipuram
     </address>
   </div>
   <div class="foot-end">
@@ -385,7 +417,7 @@
   </a>
   <a class="q-plan" href="#contact">Plan a trip</a>
 </nav>
-<script src="assets/js/site.js?v=3ef7f5ce" defer></script>
+<script src="assets/js/site.js?v=3fee6eb5" defer></script>
 <!-- footer:end -->
 </body>
 </html>

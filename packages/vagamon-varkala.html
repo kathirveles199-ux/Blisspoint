@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-opening="road">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +20,31 @@
 <meta property="og:image:alt" content="Morning light over the beach and cliffs at Varkala">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=1a49fc2c">
+<link rel="stylesheet" href="../assets/css/site.css?v=59648da2">
+<!-- head:start -->
+<link rel="expect" href="#main" blocking="render">
+<script>
+// How this page opens. Runs before the first paint; see "Page openings" in docs/ARCHITECTURE.md.
+(() => {
+  const root = document.documentElement;
+  let from = "";
+  try { from = sessionStorage.getItem("arrive") || ""; sessionStorage.removeItem("arrive"); } catch {}
+  if (from === "photo") root.classList.add("from-photo");
+  const openWithoutTransition = () => {
+    root.classList.remove("from-photo");
+    if (from && !location.hash) root.classList.add("arrive");
+  };
+  if (!("onpagereveal" in window)) return openWithoutTransition();
+  addEventListener("pagereveal", e => {
+    if (e.viewTransition) e.viewTransition.finished.finally(() => root.classList.remove("from-photo"));
+    else openWithoutTransition();
+  }, { once: true });
+})();
+</script>
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin.html*","/crm.html*"]}}]},"eagerness":"moderate"}]}
+</script>
+<!-- head:end -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -238,6 +262,7 @@
       <ul>
         <li><a href="../destinations.html">Destinations</a></li>
         <li><a href="../group-tours.html">Group tours</a></li>
+        <li><a href="../college-tours.html">College tours</a></li>
         <li><a href="../packages.html">Tour packages</a></li>
         <li><a href="../experiences.html">Experiences</a></li>
         <li><a href="../about.html">About Blisspoint</a></li>
@@ -250,7 +275,7 @@
       <a href="https://wa.me/917639968597" target="_blank" rel="noopener noreferrer">WhatsApp</a><br>
       <a href="mailto:blisspointholidays@gmail.com">blisspointholidays@gmail.com</a><br>
       <a href="https://www.instagram.com/blisspoint_holidays" target="_blank" rel="noopener noreferrer">Instagram</a><br>
-      Rasipuram and Madurai
+      Based in Madurai, and also in Rasipuram
     </address>
   </div>
   <div class="foot-end">
@@ -276,7 +301,7 @@
   </a>
   <a class="q-plan" href="../contact.html">Plan a trip</a>
 </nav>
-<script src="../assets/js/site.js?v=3ef7f5ce" defer></script>
+<script src="../assets/js/site.js?v=3fee6eb5" defer></script>
 <!-- footer:end -->
 </body>
 </html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the shared header and footer into every page that has the markers,
+"""Copy the shared head block, header and footer into every page that has the markers,
 and version the links to site.css and site.js.
 
 Usage, from the repository root:
@@ -7,6 +7,7 @@ Usage, from the repository root:
     python3 tools/sync_partials.py --check  only report pages that are out of date
 
 A page opts in with these comments:
+    <!-- head:start --> ... <!-- head:end -->
     <!-- header:start --> ... <!-- header:end -->
     <!-- footer:start --> ... <!-- footer:end -->
 """
@@ -17,6 +18,32 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME_PAGES = {"index.html"}
+# Pages, besides the homepage, with their own enquiry form.
+FORM_PAGES = {"college-tours.html"}
+# Pages that sit under a menu item without being in its folder.
+MENU_PARENT = {"college-tours.html": "group-tours.html"}
+
+# How each page opens (see "Page openings" in site.css). Pages in a folder share one.
+OPENINGS = {
+    "index.html": "horizon",
+    "destinations.html": "ridge",
+    "group-tours.html": "seats",
+    "college-tours.html": "page",
+    "packages.html": "days",
+    "experiences.html": "lens",
+    "about.html": "doors",
+    "contact.html": "message",
+    "package-details.html": "road",
+    "destinations/": "slope",
+    "packages/": "road",
+}
+
+
+def set_opening(html, page):
+    address = page.relative_to(ROOT).as_posix()
+    opening = OPENINGS.get(address) or OPENINGS.get(address.split("/")[0] + "/")
+    attribute = f' data-opening="{opening}"' if opening else ""
+    return re.sub(r'<html lang="en-IN"[^>]*>', f'<html lang="en-IN"{attribute}>', html, count=1)
 
 
 def render(name, page):
@@ -24,17 +51,21 @@ def render(name, page):
     # GitHub Pages serves 404.html at any address, so its links start at "/".
     root = "/" if page.name == "404.html" else "../" * depth
     # Pages with their own enquiry form send "Plan a trip" to it.
-    is_home = str(page.relative_to(ROOT)) in HOME_PAGES
+    address = str(page.relative_to(ROOT))
+    is_home = address in HOME_PAGES
     values = {
         "root": root,
         "home": "#top" if is_home else f"{root}index.html",
-        "contact": "#contact" if is_home else f"{root}contact.html",
+        "contact": "#contact" if is_home or address in FORM_PAGES else f"{root}contact.html",
     }
     html = (ROOT / "tools" / "partials" / f"{name}.html").read_text(encoding="utf-8")
     for key, value in values.items():
         html = html.replace("{{" + key + "}}", value)
     if name == "header":  # mark the current page in the menu
         html = html.replace(f'<a href="{page.name}">', f'<a href="{page.name}" aria-current="page">')
+        if address in MENU_PARENT:
+            parent = f'<a href="{root}{MENU_PARENT[address]}"'
+            html = html.replace(parent + ">", parent + ' aria-current="true">')
         if depth:  # packages/vagamon.html belongs to the Packages menu item
             section = f'<a href="{root}{page.parent.name}.html"'
             html = html.replace(section + ">", section + ' aria-current="true">')
@@ -60,12 +91,12 @@ def main():
         if "partials" in page.parts:
             continue
         old = new = page.read_text(encoding="utf-8")
-        for name in ("header", "footer"):
+        for name in ("head", "header", "footer"):
             pattern = rf"(<!-- {name}:start -->).*?(<!-- {name}:end -->)"
             block = render(name, page)
             new = re.sub(pattern, lambda m: f"{m[1]}\n{block}\n{m[2]}", new, flags=re.S)
         if "<!-- header:start -->" in new:
-            new = version_assets(new)
+            new = set_opening(version_assets(new), page)
         if new != old:
             stale.append(page.relative_to(ROOT))
             if not check:

@@ -8,6 +8,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | --- | --- |
 | `index.html` | Homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
+| `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
 | `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
@@ -18,10 +19,18 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `assets/js/site.js` | Menu, WhatsApp forms, enquiry links that fill in the form, and published packages. |
 | `assets/images/` | WebP photos named `<place>-<subject>-<width>.webp`, plus the logo and share image. |
 | `assets/fonts/` | DM Serif Display and Manrope with their open licences. |
-| `tools/partials/` | The one copy of the header and footer that you edit. |
+| `tools/partials/` | The one copy of the shared head block, header and footer that you edit. |
 | `tools/sync_partials.py` | Copies the header and footer into every page that has the markers. |
 | `admin.html` | Package manager. Not part of the redesign. |
 | `crm.html` | Private enquiry list for the team. See [CRM.md](CRM.md). |
+
+## Page openings and click effects
+
+- Each page opens in its own way: the Destinations page rises as a ridge, Packages arrives as three days, Experiences opens like a lens. The name is `data-opening` on `<html>`. Set it in `OPENINGS` in `tools/sync_partials.py` and draw it in "Page openings" in `site.css`.
+- They use the browser's own cross-page view transitions, so links stay normal links and nothing waits for an animation. Browsers without that feature play the same opening on `<main>`, chosen by the small script in `tools/partials/head.html`.
+- From a photo card to a destination or package page, the photo grows into the new page.
+- `site.js` adds `pressed` to a clicked item. Its effect is in "Click effects" in `site.css`.
+- None of this runs for visitors who ask their device for reduced motion.
 
 ## Changing the header or footer
 
