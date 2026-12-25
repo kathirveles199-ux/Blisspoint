@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the shared header and footer into every page that has the markers,
+"""Copy the shared head block, header and footer into every page that has the markers,
 and version the links to site.css and site.js.
 
 Usage, from the repository root:
@@ -7,6 +7,7 @@ Usage, from the repository root:
     python3 tools/sync_partials.py --check  only report pages that are out of date
 
 A page opts in with these comments:
+    <!-- head:start --> ... <!-- head:end -->
     <!-- header:start --> ... <!-- header:end -->
     <!-- footer:start --> ... <!-- footer:end -->
 """
@@ -21,6 +22,28 @@ HOME_PAGES = {"index.html"}
 FORM_PAGES = {"college-tours.html"}
 # Pages that sit under a menu item without being in its folder.
 MENU_PARENT = {"college-tours.html": "group-tours.html"}
+
+# How each page opens (see "Page openings" in site.css). Pages in a folder share one.
+OPENINGS = {
+    "index.html": "horizon",
+    "destinations.html": "ridge",
+    "group-tours.html": "seats",
+    "college-tours.html": "page",
+    "packages.html": "days",
+    "experiences.html": "lens",
+    "about.html": "doors",
+    "contact.html": "message",
+    "package-details.html": "road",
+    "destinations/": "slope",
+    "packages/": "road",
+}
+
+
+def set_opening(html, page):
+    address = page.relative_to(ROOT).as_posix()
+    opening = OPENINGS.get(address) or OPENINGS.get(address.split("/")[0] + "/")
+    attribute = f' data-opening="{opening}"' if opening else ""
+    return re.sub(r'<html lang="en-IN"[^>]*>', f'<html lang="en-IN"{attribute}>', html, count=1)
 
 
 def render(name, page):
@@ -68,12 +91,12 @@ def main():
         if "partials" in page.parts:
             continue
         old = new = page.read_text(encoding="utf-8")
-        for name in ("header", "footer"):
+        for name in ("head", "header", "footer"):
             pattern = rf"(<!-- {name}:start -->).*?(<!-- {name}:end -->)"
             block = render(name, page)
             new = re.sub(pattern, lambda m: f"{m[1]}\n{block}\n{m[2]}", new, flags=re.S)
         if "<!-- header:start -->" in new:
-            new = version_assets(new)
+            new = set_opening(version_assets(new), page)
         if new != old:
             stale.append(page.relative_to(ROOT))
             if not check:

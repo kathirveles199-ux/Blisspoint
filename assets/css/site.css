@@ -1,6 +1,6 @@
 /* Blisspoint Holidays: shared design system.
    1 Tokens  2 Base  3 Type  4 Controls  5 Header  6 Footer  7 Shared pieces
-   8 Home sections  9 Small screens  Inner, destination, package and college pages  10 Reduced motion
+   8 Home sections  9 Small screens  Inner, destination, package and college pages, Page openings, Click effects  10 Reduced motion
    See docs/ARCHITECTURE.md for how pages use this file. */
 
 @font-face{font-family:"DM Serif Display";src:url(../fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -88,8 +88,7 @@ h3{font-size:var(--step-2);line-height:1.12}
 .logo{flex:none;margin-right:auto}
 .logo img{width:auto;height:4.1rem}
 .nav{display:flex;align-items:center;gap:clamp(1rem,1.9vw,2rem)}
-.nav a{padding:.6rem 0;font-weight:600;font-size:.9875rem;color:var(--ocean);text-decoration:none;white-space:nowrap;background:linear-gradient(var(--clay),var(--clay)) 0 85%/0 2px no-repeat;transition:background-size .25s}
-.nav a:hover,.nav a[aria-current]{background-size:100% 2px}
+.nav a{padding:.6rem 0;font-weight:600;font-size:.9875rem;color:var(--ocean);text-decoration:none;white-space:nowrap}
 .nav .nav-phone{display:none}
 .site-header .btn{min-height:2.9rem;padding:.6rem 1.25rem}
 .menu-btn{display:none;min-width:2.9rem;min-height:2.9rem;padding:0 .9rem;border:1px solid var(--ocean);background:none;color:var(--ocean);font:700 1rem/1 var(--sans);cursor:pointer}
@@ -233,7 +232,7 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
   .menu-btn{display:block}
   .nav{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;padding:.5rem var(--gutter) 1.5rem;background:var(--paper);border-bottom:1px solid var(--line);max-height:calc(100svh - var(--header));overflow:auto}
   .nav.open{display:flex}
-  .nav a{padding:.95rem 0;border-bottom:1px solid var(--line);font-size:1.125rem;background:none}
+  .nav a{padding:.95rem 0;border-bottom:1px solid var(--line);font-size:1.125rem}
   .nav .nav-phone{display:block;border:0}
   .group-list li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .group-list h3{grid-column:1/-1}
@@ -566,6 +565,119 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
   .duties-text{grid-template-columns:minmax(0,1fr)}
   .campus-top .btn{width:100%}
 }
+
+/* Page openings -------------------------------------------------------
+   Each page opens in its own way. data-opening on <html> names it, and
+   tools/sync_partials.py sets it. Browsers with cross-page view transitions
+   move from the old page to the new one; in others the new page's <main>
+   plays the same opening. Neither delays the click. */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  html{--opening:none}
+  html[data-opening=horizon]{--opening:open-horizon}
+  html[data-opening=ridge]{--opening:open-ridge}
+  html[data-opening=seats]{--opening:open-seats}
+  html[data-opening=page]{--opening:open-page}
+  html[data-opening=days]{--opening:open-days}
+  html[data-opening=lens]{--opening:open-lens}
+  html[data-opening=doors]{--opening:open-doors}
+  html[data-opening=message]{--opening:open-message}
+  html[data-opening=slope]{--opening:open-slope}
+  html[data-opening=road]{--opening:open-road}
+
+  .site-header{view-transition-name:site-header}
+  .quick{view-transition-name:quick}
+  .nav a[aria-current]::after{view-transition-name:menu-mark}
+  .from-photo :is(.place-hero,.place-split:first-child .shot,.trip-top .shot,.pair-photo .shot:first-child){view-transition-name:photo}
+
+  html[data-opening]::view-transition-old(root),html[data-opening]::view-transition-new(root){mix-blend-mode:normal;animation-duration:.65s;animation-timing-function:cubic-bezier(.3,.7,.2,1);animation-fill-mode:both}
+  html[data-opening]::view-transition-old(root){animation-name:leave}
+  html[data-opening]::view-transition-new(root){animation-name:var(--opening)}
+  html[data-opening=page]::view-transition-old(root){animation-name:leave-page}
+  html.from-photo::view-transition-new(root){animation-name:open-fade}
+  ::view-transition-group(photo){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+  ::view-transition-old(photo),::view-transition-new(photo){width:100%;height:100%;object-fit:cover}
+  ::view-transition-group(menu-mark){animation-duration:.45s}
+  .arrive main{animation:var(--opening) .65s cubic-bezier(.3,.7,.2,1)}
+}
+/* Shapes use viewport units so that they also fit a long <main>. */
+@keyframes leave{to{filter:brightness(.72)}}
+@keyframes leave-page{to{transform:translateX(-28vw);filter:brightness(.72)}}
+@keyframes open-fade{from{opacity:0}}
+@keyframes open-horizon{from{clip-path:polygon(0 55vh,100vw 55vh,100vw 55vh,0 55vh)}to{clip-path:polygon(0 0,100vw 0,100vw 120vh,0 120vh)}}
+@keyframes open-doors{from{clip-path:polygon(50vw 0,50vw 0,50vw 120vh,50vw 120vh)}to{clip-path:polygon(0 0,100vw 0,100vw 120vh,0 120vh)}}
+@keyframes open-ridge{
+  from{clip-path:polygon(0 128vh,18vw 108vh,34vw 122vh,52vw 100vh,70vw 119vh,86vw 106vh,100vw 124vh,100vw 130vh,0 130vh)}
+  to{clip-path:polygon(0 -2vh,18vw -22vh,34vw -8vh,52vw -30vh,70vw -11vh,86vw -24vh,100vw -6vh,100vw 130vh,0 130vh)}
+}
+@keyframes open-slope{from{clip-path:polygon(0 0,0 0,-60vw 120vh,-60vw 120vh)}to{clip-path:polygon(0 0,160vw 0,100vw 120vh,-60vw 120vh)}}
+@keyframes open-road{from{clip-path:polygon(100vw 0,160vw 0,160vw 120vh,160vw 120vh)}to{clip-path:polygon(-60vw 0,160vw 0,160vw 120vh,0 120vh)}}
+@keyframes open-lens{from{clip-path:circle(0 at 50vw 42vh)}to{clip-path:circle(120vmax at 50vw 42vh)}}
+@keyframes open-message{from{clip-path:inset(92vh 6vw -20vh 40vw round 3rem)}to{clip-path:inset(0 0 -20vh 0 round 0)}}
+@keyframes open-page{from{transform:translateX(100vw)}}
+@keyframes open-seats{ /* four columns, one after another */
+  from,to{mask:linear-gradient(#000,#000) 0 0 no-repeat,linear-gradient(#000,#000) 33.333% 0 no-repeat,linear-gradient(#000,#000) 66.667% 0 no-repeat,linear-gradient(#000,#000) 100% 0 no-repeat}
+  0%{mask-size:25.2% 0,25.2% 0,25.2% 0,25.2% 0}
+  35%{mask-size:25.2% 90vh,25.2% 45vh,25.2% 10vh,25.2% 0}
+  70%{mask-size:25.2% 120vh,25.2% 110vh,25.2% 80vh,25.2% 45vh}
+  100%{mask-size:25.2% 120vh,25.2% 120vh,25.2% 120vh,25.2% 120vh}
+}
+@keyframes open-days{ /* three bands: day one, two, three */
+  from,to{mask:linear-gradient(#000,#000) 0 0 no-repeat,linear-gradient(#000,#000) 0 35vh no-repeat,linear-gradient(#000,#000) 0 70vh no-repeat}
+  0%{mask-size:0 35.2vh,0 35.2vh,0 60vh}
+  35%{mask-size:80% 35.2vh,38% 35.2vh,5% 60vh}
+  70%{mask-size:100% 35.2vh,92% 35.2vh,60% 60vh}
+  100%{mask-size:100% 35.2vh,100% 35.2vh,100% 60vh}
+}
+
+/* Click effects -------------------------------------------------------
+   The mark under each menu item is drawn from the way its page opens. */
+.nav a{position:relative}
+.nav a:not(.nav-phone)::after{content:"";position:absolute;inset:auto 0 0;height:.55rem;background:var(--clay-deep);-webkit-mask:var(--mark) 0 0/100% 100% no-repeat;mask:var(--mark) 0 0/100% 100% no-repeat;clip-path:inset(-2px 100% -2px 0);transition:clip-path .35s cubic-bezier(.3,.7,.2,1)}
+.nav a:hover::after,.nav a:focus-visible::after,.nav a[aria-current]::after{clip-path:inset(-2px 0)}
+.nav a[href$="destinations.html"]{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 9 20 3 34 7 55 1 74 7 88 4 99 9' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.nav a[href$="group-tours.html"]{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5H19M28 5H46M54 5H72M81 5H99' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.nav a[href$="packages.html"]{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 9H33V5H66V1H99' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.nav a[href$="experiences.html"]{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 9Q50-6 99 9' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.nav a[href$="about.html"]{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 1V9M1 5H40M60 5H99M99 1V9' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.nav a.pressed::after{animation:mark-draw .45s cubic-bezier(.3,.7,.2,1)}
+@keyframes mark-draw{from{clip-path:inset(-2px 100% -2px 0);transform:scaleY(2.2)}to{clip-path:inset(-2px 0)}}
+
+.btn,.states button{position:relative;isolation:isolate;overflow:hidden}
+.btn::after,.states button::after{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:40rem;height:40rem;margin:-20rem 0 0 -20rem;border-radius:50%;background:var(--clay);opacity:0;pointer-events:none}
+.btn-gold::after{background:#fff}
+.btn.pressed::after,.states button.pressed::after{animation:ink .6s ease-out}
+@keyframes ink{from{transform:scale(0);opacity:.75}to{transform:scale(1);opacity:0}}
+
+.link.pressed{animation:underline-swell .45s ease-out}
+@keyframes underline-swell{40%{text-decoration-thickness:.45em;text-underline-offset:.05em}}
+.trip-row.pressed h3{animation:step-on .45s ease-out}
+@keyframes step-on{50%{transform:translateX(.9rem)}}
+.place.pressed .shot{animation:lean-in .45s ease-out}
+@keyframes lean-in{50%{transform:scale(.97)}}
+
+.q-call.pressed svg{animation:ring .55s ease-in-out}
+.q-mail.pressed svg{animation:post .5s ease-in-out}
+.q-insta.pressed svg{animation:snap .4s ease-out}
+.q-wa.pressed svg{animation:pop .5s ease-out}
+@keyframes ring{20%,60%{transform:rotate(-18deg)}40%,80%{transform:rotate(18deg)}}
+@keyframes post{45%{transform:translate(.5rem,-.6rem) rotate(-8deg);opacity:.3}46%{transform:translate(-.5rem,.6rem);opacity:.3}}
+@keyframes snap{30%{transform:scale(.6)}60%{transform:scale(1.15)}}
+@keyframes pop{0%{transform:scale(.4)}55%{transform:scale(1.25)}}
+
+.filled{animation:filled 1.6s .5s ease-out both}
+@keyframes filled{0%,100%{box-shadow:0 0 0 0 transparent}25%,60%{box-shadow:0 0 0 4px var(--gold)}}
+
+@media(max-width:68rem){
+  .nav a:not(.nav-phone)::after{inset:auto 0 1.25rem auto;width:3.6rem;height:.8rem;clip-path:inset(-2px 0)}
+  @media(prefers-reduced-motion:no-preference){.nav.open a{animation:menu-in .35s cubic-bezier(.3,.7,.2,1) backwards}}
+  .nav.open a:nth-child(2){animation-delay:.04s}
+  .nav.open a:nth-child(3){animation-delay:.08s}
+  .nav.open a:nth-child(4){animation-delay:.12s}
+  .nav.open a:nth-child(5){animation-delay:.16s}
+  .nav.open a:nth-child(6){animation-delay:.2s}
+}
+@keyframes menu-in{from{opacity:0;transform:translateX(1.5rem)}}
 
 /* 10 Reduced motion --------------------------------------------------- */
 @media(prefers-reduced-motion:reduce){

@@ -10,7 +10,31 @@
 <link rel="icon" type="image/png" href="/assets/images/icon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/images/icon-180.png">
 <link rel="preload" href="/assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=25b27ea0">
+<link rel="stylesheet" href="/assets/css/site.css?v=59648da2">
+<!-- head:start -->
+<link rel="expect" href="#main" blocking="render">
+<script>
+// How this page opens. Runs before the first paint; see "Page openings" in docs/ARCHITECTURE.md.
+(() => {
+  const root = document.documentElement;
+  let from = "";
+  try { from = sessionStorage.getItem("arrive") || ""; sessionStorage.removeItem("arrive"); } catch {}
+  if (from === "photo") root.classList.add("from-photo");
+  const openWithoutTransition = () => {
+    root.classList.remove("from-photo");
+    if (from && !location.hash) root.classList.add("arrive");
+  };
+  if (!("onpagereveal" in window)) return openWithoutTransition();
+  addEventListener("pagereveal", e => {
+    if (e.viewTransition) e.viewTransition.finished.finally(() => root.classList.remove("from-photo"));
+    else openWithoutTransition();
+  }, { once: true });
+})();
+</script>
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin.html*","/crm.html*"]}}]},"eagerness":"moderate"}]}
+</script>
+<!-- head:end -->
 </head>
 <body>
 <!-- header:start -->
@@ -90,7 +114,7 @@
   </a>
   <a class="q-plan" href="/contact.html">Plan a trip</a>
 </nav>
-<script src="/assets/js/site.js?v=7311200e" defer></script>
+<script src="/assets/js/site.js?v=3fee6eb5" defer></script>
 <!-- footer:end -->
 </body>
 </html>

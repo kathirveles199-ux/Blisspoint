@@ -1,0 +1,22 @@
+<link rel="expect" href="#main" blocking="render">
+<script>
+// How this page opens. Runs before the first paint; see "Page openings" in docs/ARCHITECTURE.md.
+(() => {
+  const root = document.documentElement;
+  let from = "";
+  try { from = sessionStorage.getItem("arrive") || ""; sessionStorage.removeItem("arrive"); } catch {}
+  if (from === "photo") root.classList.add("from-photo");
+  const openWithoutTransition = () => {
+    root.classList.remove("from-photo");
+    if (from && !location.hash) root.classList.add("arrive");
+  };
+  if (!("onpagereveal" in window)) return openWithoutTransition();
+  addEventListener("pagereveal", e => {
+    if (e.viewTransition) e.viewTransition.finished.finally(() => root.classList.remove("from-photo"));
+    else openWithoutTransition();
+  }, { once: true });
+})();
+</script>
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin.html*","/crm.html*"]}}]},"eagerness":"moderate"}]}
+</script>

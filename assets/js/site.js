@@ -22,11 +22,50 @@
       menuBtn.textContent = open ? "Close" : "Menu";
     };
     menuBtn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
-    nav.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+    // The menu stays open while another page loads, and closes for links on this page.
+    nav.addEventListener("click", e => { if (e.target.closest('a[href^="#"]')) setOpen(false); });
+    addEventListener("pageshow", e => { if (e.persisted) setOpen(false); });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); menuBtn.focus(); }
     });
   }
+
+  /* Clicks and page openings ------------------------------------------ */
+  // The effects themselves are in site.css. This marks what was pressed and where.
+  const PRESSABLE = ".btn, .link, .nav a, .quick a, .states button, .trip-row, .place";
+  const press = (el, x, y) => {
+    const box = el.getBoundingClientRect();
+    el.style.setProperty("--x", `${x ? x - box.left : box.width / 2}px`);
+    el.style.setProperty("--y", `${y ? y - box.top : box.height / 2}px`);
+    el.classList.remove("pressed");
+    void el.offsetWidth; // restart the effect on a quick second press
+    el.classList.add("pressed");
+    clearTimeout(el.pressTimer);
+    el.pressTimer = setTimeout(() => el.classList.remove("pressed"), 700);
+  };
+  document.addEventListener("click", e => {
+    const el = e.target.closest(PRESSABLE);
+    if (el) press(el, e.clientX, e.clientY);
+
+    const link = e.target.closest("a[href]");
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || link.target) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname) return;
+
+    // From a photo card to its own page, the photo grows into the new page.
+    document.documentElement.classList.remove("from-photo");
+    let from = "link";
+    if (/\/(destinations|packages)\/[^/]+$/.test(url.pathname)) {
+      const photo = $(".shot", link) || $(".shot", link.closest(".pack, .spot, th") || link);
+      if (photo) { photo.style.viewTransitionName = "photo"; from = "photo"; }
+    }
+    try { sessionStorage.setItem("arrive", from); } catch {}
+  });
+  addEventListener("pageshow", e => {
+    if (!e.persisted) return;
+    $$(".shot").forEach(shot => { shot.style.viewTransitionName = ""; });
+    try { sessionStorage.removeItem("arrive"); } catch {}
+  });
 
   $$("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
 
@@ -79,8 +118,14 @@
   document.addEventListener("click", e => {
     const link = e.target.closest("[data-place],[data-type]");
     if (!link || !enquiry) return;
-    if (link.dataset.place) enquiry.elements.place.value = link.dataset.place;
-    if (link.dataset.type) enquiry.elements.type.value = link.dataset.type;
+    for (const name of ["place", "type"]) {
+      if (!link.dataset[name]) continue;
+      const field = enquiry.elements[name];
+      field.value = link.dataset[name];
+      field.classList.remove("filled");
+      void field.offsetWidth;
+      field.classList.add("filled"); // shows what the link filled in
+    }
   });
 
   // The same fill-in from another page: contact.html?place=Ooty&type=School+trip
