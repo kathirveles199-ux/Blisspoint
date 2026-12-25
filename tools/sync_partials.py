@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOME_PAGES = {"index.html", "home-preview.html"}
+HOME_PAGES = {"index.html"}
 
 
 def render(name, page):

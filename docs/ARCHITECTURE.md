@@ -6,8 +6,8 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 
 | Path | Purpose |
 | --- | --- |
-| `home-preview.html` | The redesigned homepage, waiting for review. `index.html` is still the live homepage. |
-| `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages, waiting for review with the homepage. |
+| `index.html` | Homepage. |
+| `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
 | `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
@@ -53,15 +53,10 @@ The forms build a message and open WhatsApp. Nothing is stored on the website. A
 
 Sunset Clay and Mountain Sage are too light for small text on Paper. Use them for rules and accents. For large clay type use `--clay-deep`, which passes 3:1 on Paper and Sand.
 
-## Making the new homepage live
+## After the launch
 
-Do this only after the owner approves it. The core pages link to `index.html`, so everything goes live together.
-
-1. Copy `home-preview.html` over `index.html`.
-2. Replace the `noindex` line with `<link rel="canonical" href="https://blisspointholidays.co.in/">`.
-3. Delete `home-preview.html` and `design-preview.html`.
-4. `supabase_publish_packages.js` was used only by the old homepage, so it can go too.
-5. After it is live, submit `https://blisspointholidays.co.in/sitemap.xml` in Google Search Console.
+- Submit `https://blisspointholidays.co.in/sitemap.xml` in Google Search Console.
+- `supabase_publish_packages.js` was used only by the old homepage. Nothing loads it now.
 
 ## Photo sources
 
