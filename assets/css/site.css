@@ -109,9 +109,15 @@ h3{font-size:var(--step-2);line-height:1.12}
 /* 7 Shared pieces ----------------------------------------------------- */
 .band{padding:var(--band) var(--gutter)}
 .quick{position:fixed;right:1.25rem;bottom:1.25rem;z-index:25;display:flex}
-.quick a{display:grid;place-items:center;min-height:3rem;padding:.6rem 1.2rem;background:#1c6650;color:#fff;font-weight:700;text-decoration:none}
+.quick a{display:grid;place-items:center;width:3rem;height:3rem;background:var(--ocean);color:#fff;font-weight:700;text-decoration:none}
 .quick a:hover{background:var(--ocean-deep)}
-.quick .only-small{display:none}
+.quick svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quick .q-mail{background:var(--text-soft)}
+.quick .q-insta{background:var(--clay-deep)}
+.quick .q-wa{background:#1c6650}
+.quick .q-mail:hover,.quick .q-insta:hover,.quick .q-wa:hover{background:var(--ocean-deep)}
+.quick .q-plan{display:none}
+@media(min-width:90rem){.quick{flex-direction:column}} /* the side margin is wide enough for a column */
 .shot{position:relative;overflow:hidden;background:var(--sage-pale)}
 .shot picture{display:contents}
 .shot img{width:100%;height:100%;object-fit:cover}
@@ -238,9 +244,9 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
   .logo img{height:3.5rem}
   .site-header .btn{display:none}
   .quick{inset:auto 0 0}
-  .quick a{flex:1;min-height:3.4rem;padding:.4rem}
-  .quick .only-small{display:grid;background:var(--ocean)}
-  .quick .only-small+.only-small{background:var(--gold);color:var(--ocean-deep)}
+  .quick a{flex:0 0 3.4rem;height:3.4rem}
+  .quick .q-plan{display:grid;flex:1;background:var(--gold);color:var(--ocean-deep)}
+  .quick .q-plan:hover{color:#fff}
   .hero{min-height:calc(100svh - var(--header) - 3.4rem);max-height:52rem}
   .hero-foot p{font-size:1.0625rem}
   .hero .actions,.hero .btn{width:100%}
