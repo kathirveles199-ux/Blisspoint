@@ -1,0 +1,23 @@
+# The homepage, and addresses typed without .html (GitHub Pages accepted these too).
+/ /index.html 200
+/about /about.html 301
+/admin /admin.html 301
+/blisspoint_holidays_homepage /blisspoint_holidays_homepage.html 301
+/college-tours /college-tours.html 301
+/contact /contact.html 301
+/crm /crm.html 301
+/destinations /destinations.html 301
+/destinations/kochi /destinations/kochi.html 301
+/destinations/munnar /destinations/munnar.html 301
+/destinations/vagamon /destinations/vagamon.html 301
+/destinations/varkala /destinations/varkala.html 301
+/experiences /experiences.html 301
+/group-tours /group-tours.html 301
+/munnar-kochi-wonderla /munnar-kochi-wonderla.html 301
+/package-details /package-details.html 301
+/packages /packages.html 301
+/packages/munnar-kochi-wonderla /packages/munnar-kochi-wonderla.html 301
+/packages/vagamon-varkala /packages/vagamon-varkala.html 301
+/packages/vagamon /packages/vagamon.html 301
+/vagamon-varkala /vagamon-varkala.html 301
+/vagamon /vagamon.html 301
