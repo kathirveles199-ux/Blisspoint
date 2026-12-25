@@ -20,29 +20,51 @@
 <meta property="og:image:alt" content="Cloud in the valleys below a green ridge near Vagamon">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=59648da2">
+<link rel="stylesheet" href="../assets/css/site.css?v=a8a07dbc">
 <!-- head:start -->
 <link rel="expect" href="#main" blocking="render">
 <script>
 // How this page opens. Runs before the first paint; see "Page openings" in docs/ARCHITECTURE.md.
 (() => {
   const root = document.documentElement;
-  let from = "";
-  try { from = sessionStorage.getItem("arrive") || ""; sessionStorage.removeItem("arrive"); } catch {}
-  if (from === "photo") root.classList.add("from-photo");
-  const openWithoutTransition = () => {
-    root.classList.remove("from-photo");
+  // Read when the page is shown, not before: it may have been prepared before the click.
+  const cameFrom = () => {
+    try {
+      const from = sessionStorage.getItem("arrive");
+      sessionStorage.removeItem("arrive");
+      return from;
+    } catch {}
+  };
+  const openWithoutTransition = from => {
     if (from && !location.hash) root.classList.add("arrive");
   };
-  if (!("onpagereveal" in window)) return openWithoutTransition();
+  if (!("onpagereveal" in window)) return openWithoutTransition(cameFrom());
   addEventListener("pagereveal", e => {
-    if (e.viewTransition) e.viewTransition.finished.finally(() => root.classList.remove("from-photo"));
-    else openWithoutTransition();
+    const from = cameFrom();
+    const opening = e.viewTransition;
+    if (!opening) return openWithoutTransition(from);
+    if (from === "photo") root.classList.add("from-photo");
+    // The browser ignores clicks while a page opens. A press ends the opening
+    // at once, and the click then goes to whatever is under the pointer.
+    const skip = () => opening.skipTransition();
+    const passOn = click => {
+      if (click.target !== root) return;
+      document.elementFromPoint(click.clientX, click.clientY)?.closest("a, button, summary, label, input, select")?.click();
+    };
+    addEventListener("pointerdown", skip);
+    addEventListener("wheel", skip, { passive: true });
+    addEventListener("click", passOn);
+    opening.finished.finally(() => {
+      root.classList.remove("from-photo");
+      removeEventListener("pointerdown", skip);
+      removeEventListener("wheel", skip);
+      setTimeout(() => removeEventListener("click", passOn), 400);
+    });
   }, { once: true });
 })();
 </script>
 <script type="speculationrules">
-{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin.html*","/crm.html*"]}}]},"eagerness":"moderate"}]}
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin.html*","/crm.html*"]}}]},"eagerness":"moderate"}]}
 </script>
 <!-- head:end -->
 <script type="application/ld+json">

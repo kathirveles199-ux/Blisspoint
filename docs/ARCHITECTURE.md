@@ -30,6 +30,9 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 - They use the browser's own cross-page view transitions, so links stay normal links and nothing waits for an animation. Browsers without that feature play the same opening on `<main>`, chosen by the small script in `tools/partials/head.html`.
 - From a photo card to a destination or package page, the photo grows into the new page.
 - `site.js` adds `pressed` to a clicked item. Its effect is in "Click effects" in `site.css`.
+- Keep openings short (`--open-time`) and use only `clip-path`, `transform` and `opacity`. The first version took 0.65s with masks and filters, and visitors felt the site was slow, because browsers ignore clicks on a page while it opens.
+- The script in `head.html` ends the opening as soon as someone clicks or scrolls, and passes that click on.
+- In Chrome and Edge, a page is prepared while the pointer rests on its link (`speculationrules` in `head.html`), so it opens almost at once.
 - None of this runs for visitors who ask their device for reduced motion.
 
 ## Changing the header or footer
