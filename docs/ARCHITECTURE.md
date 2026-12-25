@@ -8,6 +8,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | --- | --- |
 | `index.html` | Homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
+| `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
 | `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |

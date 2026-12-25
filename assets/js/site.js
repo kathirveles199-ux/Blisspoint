@@ -53,8 +53,9 @@
     e.preventDefault();
     const lines = [
       `Hi BLISSPOINT Holidays! I'm ${value(enquiry, "name")}.`,
-      `I'd like to plan: ${value(enquiry, "place") || "A South India trip"}`,
+      `I'd like to plan: ${value(enquiry, "place") || (value(enquiry, "type").startsWith("Industrial") ? "Not decided yet" : "A South India trip")}`,
       `Trip type: ${value(enquiry, "type")}`,
+      value(enquiry, "college") && `College and department: ${value(enquiry, "college")}`,
       `Group size: ${value(enquiry, "group")}`,
       value(enquiry, "dates") && `Travel dates: ${value(enquiry, "dates")}`,
       "Please share details."
