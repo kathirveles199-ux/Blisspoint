@@ -1,0 +1,65 @@
+# Website architecture
+
+Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is no build step on the server and no framework.
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `home-preview.html` | The redesigned homepage, waiting for review. `index.html` is still the live homepage. |
+| `assets/css/site.css` | Design system: colours, type, spacing, header, footer, forms and page sections. |
+| `assets/js/site.js` | Menu, WhatsApp forms, enquiry links that fill in the form, and published packages. |
+| `assets/images/` | WebP photos named `<place>-<subject>-<width>.webp`, plus the logo and share image. |
+| `assets/fonts/` | DM Serif Display and Manrope with their open licences. |
+| `tools/partials/` | The one copy of the header and footer that you edit. |
+| `tools/sync_partials.py` | Copies the header and footer into every page that has the markers. |
+| `admin.html` | Package manager. Not part of the redesign. |
+
+## Changing the header or footer
+
+1. Edit `tools/partials/header.html` or `tools/partials/footer.html`.
+2. Run `python3 tools/sync_partials.py` from the repository root.
+3. Commit the partial and the updated pages together.
+
+In the partials, `{{root}}` becomes the path back to the root folder and `{{home}}` becomes the homepage address.
+
+## Packages
+
+Three packages are written into the homepage so that visitors and search engines always see them. `site.js` then reads published packages from Supabase and lists any others under "More packages", linked to `package-details.html?slug=...`. A package counts as already shown if its slug or title matches a `data-package` value or its heading. If the database is unavailable, the three written packages stay.
+
+`site.js` uses the publishable Supabase key. Never add a secret or service-role key to this repository.
+
+## Enquiries
+
+The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form.
+
+## Colour contrast
+
+Sunset Clay and Mountain Sage are too light for small text on Paper. Use them for large type, rules and accents.
+
+## Making the new homepage live
+
+Do this only after the owner approves it.
+
+1. Copy `home-preview.html` over `index.html`.
+2. Replace the `noindex` line with `<link rel="canonical" href="https://blisspointholidays.co.in/">`.
+3. Delete `home-preview.html` and `design-preview.html`.
+
+## Photo sources
+
+All destination photos are from Unsplash under the [Unsplash License](https://unsplash.com/license), which allows commercial use. Each location was checked against the photographer's own location tag. Replace them with Blisspoint's own trip photos when available.
+
+| Image | Place | Photographer |
+| --- | --- | --- |
+| `vagamon-hills` | Vagamon | [Nandhu Kumar](https://unsplash.com/photos/a-landscape-with-hills-and-trees-TwYX-EQRXQQ) |
+| `vagamon-hills-tall` | Vagamon (tagged Vagamon; location field says Kerala) | [Nandhu Kumar](https://unsplash.com/photos/a-landscape-with-trees-and-hills-SMNA3WChTmo) |
+| `vagamon-slopes` | Vagamon | [Shibupavizha George](https://unsplash.com/photos/green-mountains-under-white-clouds-during-daytime-kCWyMNCdmug) |
+| `vagamon-pines` | Vagamon | [Akash Kannan](https://unsplash.com/photos/brown-tree-trunk-during-daytime-yz-aSwxEMeM) |
+| `vagamon-jeep` | Vagamon | [Nakkeeran Raveendran](https://unsplash.com/photos/a-truck-on-a-dirt-road-EK0hGl96VDM) |
+| `munnar-tea` | Munnar | [Gigin Krishnan](https://unsplash.com/photos/a-lush-green-hillside-with-a-stream-running-through-it-qHj0sGMZJF0) |
+| `munnar-lake` | Munnar | [Anjith Paul](https://unsplash.com/photos/misty-mountains-and-a-calm-lake-at-sunrise-biC4hql1lWU) |
+| `kochi-nets` | Fort Kochi | [Gaurav Kumar](https://unsplash.com/photos/white-and-blue-tent-on-gray-sand-during-daytime-33Z4FsBTiAY) |
+| `varkala-cliff` | Varkala | [Faraz Ghori](https://unsplash.com/photos/a-view-of-the-ocean-from-a-cliff-Un0s8OmOEr0) |
+| `varkala-morning` | Varkala | [Anand S](https://unsplash.com/photos/green-trees-near-body-of-water-during-daytime-CtqSoMZY7c8) |
+
+Altitudes come from Kerala Tourism: [Munnar](https://www.keralatourism.org/destination/munnar/202), [Vagamon](https://www.keralatourism.org/destination/vagamon-idukki/324/).
