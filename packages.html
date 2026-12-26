@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Morning mist over tea slopes in the Kerala hills">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=619122cb">
+<link rel="stylesheet" href="assets/css/site.css?v=0b14c60e">
 <!-- head:start -->
 <link rel="expect" href="#main" blocking="render">
 <script>
@@ -138,6 +138,74 @@
 
 <main id="main">
 
+  <section class="search-band dark">
+<!-- search:start -->
+<form class="trip-search" action="packages.html" method="get" role="search" aria-label="Find a trip">
+  <div class="field"><label for="ts-from">From</label>
+    <select id="ts-from" name="from">
+      <option>Madurai</option>
+      <option>Coimbatore</option>
+    </select></div>
+  <div class="field"><label for="ts-to">To</label>
+    <select id="ts-to" name="to" required>
+      <option value="">Select</option>
+      <option>Not decided yet</option>
+      <optgroup label="Kerala">
+        <option data-guide="destinations/munnar.html">Munnar</option>
+        <option data-guide="destinations/vagamon-kerala-history-nature-travel-guide.html">Vagamon</option>
+        <option data-guide="destinations/kochi.html">Kochi</option>
+        <option data-guide="destinations/varkala.html">Varkala</option>
+        <option>Alleppey</option>
+        <option>Kanthalloor</option>
+        <option>Marayoor</option>
+        <option>Wayanad</option>
+      </optgroup>
+      <optgroup label="Tamil Nadu">
+        <option>Kanyakumari</option>
+        <option>Kodaikanal</option>
+        <option>Kolli Hills</option>
+        <option>Ooty</option>
+        <option>Valparai</option>
+        <option>Yercaud</option>
+      </optgroup>
+      <optgroup label="Karnataka">
+        <option>Bangalore</option>
+        <option>Chikkamagaluru</option>
+        <option>Coorg</option>
+        <option>Dandeli</option>
+        <option>Gokarna</option>
+        <option>Murudeshwar</option>
+        <option>Mysore</option>
+        <option>Udupi</option>
+      </optgroup>
+    </select></div>
+  <div class="field"><label for="ts-date">Travel date</label><input id="ts-date" name="date" type="date"></div>
+  <div class="field"><label for="ts-group">Group size</label>
+    <select id="ts-group" name="group">
+      <option>Not sure yet</option>
+      <option>Fewer than 12</option>
+      <option>12 to 25</option>
+      <option>26 to 50</option>
+      <option>More than 50</option>
+    </select></div>
+  <button class="btn btn-gold" type="submit">Find trips</button>
+</form>
+<!-- search:end -->
+  </section>
+
+  <section class="band trip-results" data-trip-results hidden>
+    <div>
+      <h2 data-trip="title"></h2>
+      <p class="facts" data-trip="facts"></p>
+      <p class="lede" data-trip="text"></p>
+      <div class="actions">
+        <a class="btn" data-trip="enquire" href="contact.html">Ask about this trip</a>
+        <a class="link" data-trip="guide" hidden></a>
+      </div>
+    </div>
+    <div class="new-packs"><ul></ul></div>
+  </section>
+
   <section class="band">
     <div class="hold">
       <h1 class="page-title">Three routes, side by side</h1>
@@ -147,9 +215,9 @@
     <div class="compare-wrap" tabindex="0" role="region" aria-label="Package comparison">
       <table class="compare">
         <thead><tr><td></td>
-          <th scope="col" data-package="vagamon"><div class="shot"><img src="assets/images/vagamon-jeep-1200.webp" srcset="assets/images/vagamon-jeep-640.webp 640w, assets/images/vagamon-jeep-1200.webp 1200w" sizes="(max-width:54rem) 16rem, 24rem" width="1200" height="795" alt="White jeep on a red earth track in Vagamon" loading="lazy" decoding="async"></div><a href="packages/vagamon.html">Vagamon Adventure</a></th>
-          <th scope="col" data-package="vagamon-varkala"><div class="shot"><img src="assets/images/varkala-cliff-1200.webp" srcset="assets/images/varkala-cliff-640.webp 640w, assets/images/varkala-cliff-1200.webp 1200w" sizes="(max-width:54rem) 16rem, 24rem" width="1200" height="800" alt="Waves below the red cliffs of Varkala" loading="lazy" decoding="async"></div><a href="packages/vagamon-varkala.html">Vagamon to Varkala</a></th>
-          <th scope="col" data-package="munnar-kochi-wonderla"><div class="shot"><img src="assets/images/munnar-lake-1200.webp" srcset="assets/images/munnar-lake-640.webp 640w, assets/images/munnar-lake-1200.webp 1200w" sizes="(max-width:54rem) 16rem, 24rem" width="1200" height="798" alt="Sunrise over a lake in Munnar" loading="lazy" decoding="async"></div><a href="packages/munnar-kochi-wonderla.html">Munnar, Kochi and Wonderla</a></th>
+          <th scope="col" data-package="vagamon" data-covers="Vagamon" data-length="2 days"><div class="shot"><img src="assets/images/vagamon-jeep-1200.webp" srcset="assets/images/vagamon-jeep-640.webp 640w, assets/images/vagamon-jeep-1200.webp 1200w" sizes="(max-width:54rem) 16rem, 24rem" width="1200" height="795" alt="White jeep on a red earth track in Vagamon" loading="lazy" decoding="async"></div><a href="packages/vagamon.html">Vagamon Adventure</a></th>
+          <th scope="col" data-package="vagamon-varkala" data-covers="Vagamon, Varkala" data-length="3 days, 2 nights"><div class="shot"><img src="assets/images/varkala-cliff-1200.webp" srcset="assets/images/varkala-cliff-640.webp 640w, assets/images/varkala-cliff-1200.webp 1200w" sizes="(max-width:54rem) 16rem, 24rem" width="1200" height="800" alt="Waves below the red cliffs of Varkala" loading="lazy" decoding="async"></div><a href="packages/vagamon-varkala.html">Vagamon to Varkala</a></th>
+          <th scope="col" data-package="munnar-kochi-wonderla" data-covers="Munnar, Kochi" data-length="3 days, 2 nights"><div class="shot"><img src="assets/images/munnar-lake-1200.webp" srcset="assets/images/munnar-lake-640.webp 640w, assets/images/munnar-lake-1200.webp 1200w" sizes="(max-width:54rem) 16rem, 24rem" width="1200" height="798" alt="Sunrise over a lake in Munnar" loading="lazy" decoding="async"></div><a href="packages/munnar-kochi-wonderla.html">Munnar, Kochi and Wonderla</a></th>
         </tr></thead>
         <tbody>
           <tr><th scope="row">Length</th><td>2 days</td><td>3 days, 2 nights</td><td>3 days, 2 nights</td></tr>
@@ -212,7 +280,8 @@
       <a href="https://wa.me/917639968597" target="_blank" rel="noopener noreferrer">WhatsApp</a><br>
       <a href="mailto:blisspointholidays@gmail.com">blisspointholidays@gmail.com</a><br>
       <a href="https://www.instagram.com/blisspoint_holidays" target="_blank" rel="noopener noreferrer">Instagram</a><br>
-      Based in Madurai, and also in Rasipuram
+      Based in Madurai, and also in Rasipuram<br>
+      Trips from Madurai and Coimbatore
     </address>
   </div>
   <div class="foot-end">
@@ -238,7 +307,7 @@
   </a>
   <a class="q-plan" href="contact.html">Plan a trip</a>
 </nav>
-<script src="assets/js/site.js?v=8c79eabe" defer></script>
+<script src="assets/js/site.js?v=007fc3a7" defer></script>
 <!-- footer:end -->
 </body>
 </html>
