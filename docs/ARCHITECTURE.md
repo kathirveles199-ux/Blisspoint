@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `index.html` | Homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
 | `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
-| `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. Vagamon is the first long guide, `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
+| `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. Vagamon and Munnar are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
@@ -59,6 +59,10 @@ The long guides use the styles under "Destination guides" in `site.css`, and two
 
 - `data-seasons` with `data-months` on each season marks the one we are in now.
 - `data-published-packages data-about="Vagamon"` lists packages published in admin whose title or destination names the place. It stays hidden when there are none. Packages already linked on the page with `data-package` are not repeated.
+
+Each guide has an itinerary and a Google map. The itinerary repeats the matching page in `packages/`, so change both together. Label any other day as a sample. The map is a plain Google embed without a key. It loads only when a visitor scrolls near it, so it does not slow the page.
+
+Munnar facts come from Kerala Tourism ([place and history](https://www.keralatourism.org/munnar/), [Eravikulam](https://www.keralatourism.org/munnar/eravikulam-national-park.php), [distances and hours](https://keralatourism.org/ebrochures/munnar-mesmerisingly-yours/59/2)), [Munnar Grama Panchayat](https://munnarpanchayat.lsgkerala.gov.in/en/node/20), [Incredible India](https://www.incredibleindia.gov.in/en/kerala/munnar/csi-church), and Wikipedia for the [railway](https://en.wikipedia.org/wiki/Kundala_Valley_Railway), [Mount Carmel](https://en.wikipedia.org/wiki/Mount_Carmel_Church,_Munnar) and [monthly weather averages](https://en.wikipedia.org/wiki/Munnar). The 1880 tea date is from [Teabox](https://www.teabox.com/blogs/tea-101/history-of-munnar-tea). Road distances are from Savaari and Rome2Rio.
 
 Vagamon facts come from Kerala Tourism ([place](https://www.keralatourism.org/destination/vagamon-idukki/324/), [history](https://www.keralatourism.org/periyar/history-vagamon.php), [Murugan hill](https://www.keralatourism.org/destination/muruganmala-a-spiritual-retreat-in-vagamon-idukki/717/)). The 1958 founding of the ashram is from [Wikipedia](https://en.wikipedia.org/wiki/Kurisumala_Ashram).
 
@@ -110,6 +114,7 @@ All destination photos are from Unsplash under the [Unsplash License](https://un
 | `vagamon-ridge` | Vagamon | [Avin CP](https://unsplash.com/photos/a-view-of-a-mountain-range-VSsgLjTIjko) |
 | `munnar-road` | Munnar | [Navi](https://unsplash.com/photos/aerial-view-of-green-trees-and-river-vL0F-1-pruk) |
 | `munnar-bend` | Munnar | [Omkar Shedsale](https://unsplash.com/photos/winding-road-through-green-tea-plantations-under-cloudy-sky-3x0Q5OBorNM) |
+| `munnar-tahr` | Eravikulam National Park | [Nandhu Kumar](https://unsplash.com/photos/goat-on-gray-road-beside-grass-oguTHIRSyHQ) |
 | `kochi-walk` | Fort Kochi | [Ankur Khanna](https://unsplash.com/photos/black-metal-poles-Zv1VFG5IJt8) |
 | `kochi-mural` | Fort Kochi | [Sai Sumith](https://unsplash.com/photos/a-building-with-a-mural-on-the-side-of-it-KhpZJF-TofM) |
 | `varkala-palms` | Varkala | [Faraz Ghori](https://unsplash.com/photos/palm-trees-line-the-shoreline-of-a-tropical-beach-05fviXJJM0s) |
