@@ -648,7 +648,8 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
 .plan-name,.plan-inc{grid-column:1/-1}
 .plan-name h3{font-size:var(--step-2);margin-bottom:.6rem}
 .plan-name p{max-width:42rem}
-.plan-inc b{color:var(--ocean)}
+.plan-inc b,.plan-length b{color:var(--ocean)}
+.plan-name .plan-length{margin-bottom:.5rem}
 .plan-price{margin-top:-1.4rem}
 .plan-price b{font-size:var(--step-1,1.25rem)}
 .plan-name a{color:var(--ocean);text-decoration-color:var(--clay);text-underline-offset:.3em}
