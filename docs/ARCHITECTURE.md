@@ -64,9 +64,17 @@ Vagamon facts come from Kerala Tourism ([place](https://www.keralatourism.org/de
 
 ## Enquiries
 
-The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form on the same page. From another page, use `contact.html?place=Ooty&type=School+trip`.
+The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form on the same page. From another page, use `contact.html?place=Ooty&type=School+trip`. `from`, `group` and `dates` work the same way.
 
-## Search
+## Trip search
+
+The From and To search is on the homepage and `packages.html`. Its one copy is `tools/partials/search.html`: edit it there and run the sync script. The form opens `packages.html?from=...&to=...`, where `site.js` lists the matching itineraries and links to the enquiry form with the choices filled in. It does not check seats or dates.
+
+- When you add a destination, add it to the To list. When it has its own page, put the address in `data-guide`.
+- A written package matches through `data-covers` on its heading in the `packages.html` table. A package published in admin matches when its title or destination names the place.
+- A new starting city goes in the From list and in "Starting from" on the enquiry forms (`index.html`, `contact.html`, `college-tours.html`).
+
+## Search engines
 
 - When you add or remove a page, update `sitemap.xml`. When a page changes in a way that matters to readers, update its `lastmod`.
 - Leave out the old duplicate addresses, `package-details.html` and anything marked `noindex`.

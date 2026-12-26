@@ -1,0 +1,50 @@
+<form class="trip-search" action="{{root}}packages.html" method="get" role="search" aria-label="Find a trip">
+  <div class="field"><label for="ts-from">From</label>
+    <select id="ts-from" name="from">
+      <option>Madurai</option>
+      <option>Coimbatore</option>
+    </select></div>
+  <div class="field"><label for="ts-to">To</label>
+    <select id="ts-to" name="to" required>
+      <option value="">Select</option>
+      <option>Not decided yet</option>
+      <optgroup label="Kerala">
+        <option data-guide="destinations/munnar.html">Munnar</option>
+        <option data-guide="destinations/vagamon-kerala-history-nature-travel-guide.html">Vagamon</option>
+        <option data-guide="destinations/kochi.html">Kochi</option>
+        <option data-guide="destinations/varkala.html">Varkala</option>
+        <option>Alleppey</option>
+        <option>Kanthalloor</option>
+        <option>Marayoor</option>
+        <option>Wayanad</option>
+      </optgroup>
+      <optgroup label="Tamil Nadu">
+        <option>Kanyakumari</option>
+        <option>Kodaikanal</option>
+        <option>Kolli Hills</option>
+        <option>Ooty</option>
+        <option>Valparai</option>
+        <option>Yercaud</option>
+      </optgroup>
+      <optgroup label="Karnataka">
+        <option>Bangalore</option>
+        <option>Chikkamagaluru</option>
+        <option>Coorg</option>
+        <option>Dandeli</option>
+        <option>Gokarna</option>
+        <option>Murudeshwar</option>
+        <option>Mysore</option>
+        <option>Udupi</option>
+      </optgroup>
+    </select></div>
+  <div class="field"><label for="ts-date">Travel date</label><input id="ts-date" name="date" type="date"></div>
+  <div class="field"><label for="ts-group">Group size</label>
+    <select id="ts-group" name="group">
+      <option>Not sure yet</option>
+      <option>Fewer than 12</option>
+      <option>12 to 25</option>
+      <option>26 to 50</option>
+      <option>More than 50</option>
+    </select></div>
+  <button class="btn btn-gold" type="submit">Find trips</button>
+</form>
