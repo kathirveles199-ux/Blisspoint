@@ -625,6 +625,9 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
 .guide-ground .shot{aspect-ratio:4/5}
 .guide-ground h3{font:700 1.0625rem/1.4 var(--sans);margin-top:1.6rem}
 .guide-ground .plain-list{margin:.8rem 0 1.6rem}
+.guide-second .lede+.prose{margin-top:1.2rem}
+.guide-second .stop-list{margin:.4rem 0 1.4rem}
+.guide-second .stop-list h3{margin-top:0}
 .beliefs .beliefs-head{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:end}
 .beliefs .beliefs-head h2{grid-column:auto}
 .beliefs .faith{font-weight:700;color:var(--ocean);margin-bottom:.9rem;padding-bottom:.9rem;border-bottom:2px solid var(--clay)}
@@ -677,6 +680,8 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
 .guide-plan .day,.guide-plan .day+.day{padding:1.4rem 0 0;border-top:2px solid var(--clay)}
 .guide-plan .day h4{margin:0;font:400 clamp(1.4rem,1.2rem + .7vw,1.8rem)/1.2 var(--serif);color:var(--ocean)}
 .plan.three .route{columns:1}
+.plan-shot{aspect-ratio:3/2;overflow:hidden}
+.plan-shot img{display:block;object-position:50% 90%;width:100%;height:100%;object-fit:cover}
 .plan-foot{align-items:center;padding-top:1.8rem;border-top:1px solid var(--line)}
 .plan-foot a:not(.btn){color:var(--ocean);text-decoration-color:var(--clay);text-underline-offset:.3em}
 .plan-foot .btn{justify-self:start}
