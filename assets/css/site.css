@@ -616,10 +616,28 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
 .trips .new-packs{margin-top:3rem}
 .trips .new-packs h2{margin-bottom:0}
 .excludes .list-title{font:700 1.0625rem/1.4 var(--sans);margin:1.4rem 0 .8rem}
+.excludes p+.plain-list{margin-top:1.4rem}
+.excludes .plain-list+.note{margin-top:1.4rem}
 .guide-end{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2rem clamp(2rem,7vw,7rem)}
 .guide-end .note{margin-top:1.6rem}
+.seasons.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.guide-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.5rem,4vw,4rem) clamp(2rem,5vw,5rem);align-items:start}
+.plan-head,.plan-foot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:end}
+.guide-plan .day,.guide-plan .day+.day{padding:1.6rem 0 0;border-top:2px solid var(--clay)}
+.plan-foot{align-items:center;padding-top:1.8rem;border-top:1px solid var(--line)}
+.plan-foot a:not(.btn){color:var(--ocean);text-decoration-color:var(--clay);text-underline-offset:.3em}
+.plan-foot .btn{justify-self:start}
+.guide-map{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--sage-pale)}
+.guide-map iframe{display:block;width:100%;height:100%;min-height:36rem;border:0;background:#dfe7dd}
+.guide-map>div{align-self:center;padding:clamp(3rem,5vw,5rem) var(--gutter) clamp(3rem,5vw,5rem) clamp(2rem,5vw,5rem)}
+.guide-map h2{font-size:var(--step-2);margin-bottom:1.2rem}
+.guide-map dl div{padding:1rem 0;border-top:1px solid #b9c5ba}
+.guide-map dt{font-weight:700;color:var(--ocean)}
+.guide-map dd a{display:block;width:fit-content;padding:.4rem 0;color:var(--ocean);font-weight:700;text-decoration-color:var(--clay);text-underline-offset:.3em}
 @media(max-width:54rem){
-  .guide-hero>div,.guide-intro,.beliefs .beliefs-head,.guide-nature .n-wide,.n-wild,.guide-places,.guide-end,.seasons{grid-template-columns:minmax(0,1fr)}
+  .guide-hero>div,.guide-plan,.plan-head,.plan-foot,.guide-map,.seasons.four,.guide-intro,.beliefs .beliefs-head,.guide-nature .n-wide,.n-wild,.guide-places,.guide-end,.seasons{grid-template-columns:minmax(0,1fr)}
+  .guide-map iframe{min-height:0;height:22rem}
+  .guide-map>div{padding-left:var(--gutter)}
   .guide-nature>*{grid-column:1/-1!important;margin-top:0}
   .guide-ground .shot,.n-tall .shot{aspect-ratio:4/3}
   .contents ol{columns:2;column-gap:var(--gap)}
