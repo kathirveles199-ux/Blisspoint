@@ -92,7 +92,11 @@ Sunset Clay and Mountain Sage are too light for small text on Paper. Use them fo
 
 ## Photo sources
 
-All destination photos are from Unsplash under the [Unsplash License](https://unsplash.com/license), which allows commercial use. Each location was checked against the photographer's own location tag. Replace them with Blisspoint's own trip photos when available.
+The `trip-*` images and `assets/video/` are Blisspoint's own, sent by Kathirvel on 2026-12-26. `trip-munnar-lights` is cropped because the original shows recognisable people. The video has its sound removed.
+
+Keep clips on this site short (under about 2 MB, H.264, no sound) and use the `.clip` block in `experiences.html`: it downloads nothing until someone presses play. Put longer videos on YouTube.
+
+All other destination photos are from Unsplash under the [Unsplash License](https://unsplash.com/license), which allows commercial use. Each location was checked against the photographer's own location tag. Replace them with Blisspoint's own trip photos when available.
 
 | Image | Place | Photographer |
 | --- | --- | --- |

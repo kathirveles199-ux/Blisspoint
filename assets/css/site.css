@@ -394,6 +394,22 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
 .e-old{grid-column:2/8}.e-old .shot{aspect-ratio:4/3}
 .e-night{grid-column:8/-1;margin-top:clamp(0rem,5vw,5rem)}.e-night .shot{aspect-ratio:1}
 
+.roll{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.75rem) var(--gap);align-items:start;background:var(--sand)}
+.roll h2{grid-column:1/-1}
+.roll figcaption{padding:.7rem 0 0;font-size:var(--step--1);line-height:1.5;color:var(--text)}
+.r-clip{grid-column:1/5;grid-row:2/4}.r-clip .shot{aspect-ratio:9/16}
+.r-falls{grid-column:5/9;grid-row:2/4}.r-falls .shot{aspect-ratio:9/16}.r-falls img{object-position:30% 50%}
+.r-lights{grid-column:9/-1}.r-lights .shot{aspect-ratio:4/3}
+.r-coffee{grid-column:9/-1}.r-coffee .shot{aspect-ratio:6/5}
+.r-hills{grid-column:3/-1}.r-hills .shot{aspect-ratio:2/1}.r-hills img{object-position:50% 10%}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.clip button{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.6rem;width:100%;border:0;background:rgb(16 46 57/.28);color:#fff;font:700 1rem/1.2 var(--sans);cursor:pointer}
+.clip button[hidden]{display:none}
+.clip button svg{box-sizing:content-box;padding:1.1rem;border-radius:50%;background:var(--ocean-deep)}
+.clip button span{padding:.3rem .7rem;background:var(--ocean-deep)}
+.clip button:hover svg{background:var(--clay-deep)}
+.clip button:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+
 /* Contact */
 .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem clamp(2rem,7vw,7rem);align-items:start}
 .contact .lede{margin:1.2rem 0 2rem}
@@ -417,6 +433,10 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
   .essay figure:nth-of-type(odd){margin-right:12%}
   .essay figure:nth-of-type(even){margin-left:12%}
   .spot .shot,.spot div:last-child,.spot:nth-child(even) .shot,.spot:nth-child(even) div:last-child{grid-column:1/-1;order:0;padding:0}
+  .r-clip,.r-hills{grid-column:1/-1;grid-row:auto}
+  .r-falls{grid-column:1/7;grid-row:3/5}.r-falls .shot{aspect-ratio:5/8}
+  .r-lights,.r-coffee{grid-column:7/-1}
+  .r-hills .shot{aspect-ratio:3/2}
   .case .shot,.after .shot{min-height:0;aspect-ratio:4/3}
   .case-text,.after>div:last-child{padding-left:var(--gutter)}
   .ask dl{grid-template-columns:minmax(0,1fr)}
