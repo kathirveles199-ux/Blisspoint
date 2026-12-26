@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the shared head block, header and footer into every page that has the markers,
+"""Copy the shared head block, header, trip search and footer into every page that has the markers,
 and version the links to site.css and site.js.
 
 Usage, from the repository root:
@@ -9,6 +9,7 @@ Usage, from the repository root:
 A page opts in with these comments:
     <!-- head:start --> ... <!-- head:end -->
     <!-- header:start --> ... <!-- header:end -->
+    <!-- search:start --> ... <!-- search:end -->
     <!-- footer:start --> ... <!-- footer:end -->
 """
 import hashlib
@@ -91,7 +92,7 @@ def main():
         if "partials" in page.parts:
             continue
         old = new = page.read_text(encoding="utf-8")
-        for name in ("head", "header", "footer"):
+        for name in ("head", "header", "search", "footer"):
             pattern = rf"(<!-- {name}:start -->).*?(<!-- {name}:end -->)"
             block = render(name, page)
             new = re.sub(pattern, lambda m: f"{m[1]}\n{block}\n{m[2]}", new, flags=re.S)

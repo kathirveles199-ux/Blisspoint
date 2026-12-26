@@ -93,6 +93,7 @@
     const lines = [
       `Hi BLISSPOINT Holidays! I'm ${value(enquiry, "name")}.`,
       `I'd like to plan: ${value(enquiry, "place") || (value(enquiry, "type").startsWith("Industrial") ? "Not decided yet" : "A South India trip")}`,
+      value(enquiry, "from") && `Starting from: ${value(enquiry, "from")}`,
       `Trip type: ${value(enquiry, "type")}`,
       value(enquiry, "college") && `College and department: ${value(enquiry, "college")}`,
       `Group size: ${value(enquiry, "group")}`,
@@ -128,10 +129,10 @@
     }
   });
 
-  // The same fill-in from another page: contact.html?place=Ooty&type=School+trip
+  // The same fill-in from another page: contact.html?place=Ooty&type=School+trip&from=Madurai
   if (enquiry) {
     const params = new URLSearchParams(location.search);
-    for (const name of ["place", "type"]) {
+    for (const name of ["place", "type", "from", "group", "dates"]) {
       const wanted = (params.get(name) || "").slice(0, 120);
       const field = enquiry.elements[name];
       const allowed = field.options ? [...field.options].some(o => o.value === wanted) : true;
@@ -230,6 +231,75 @@
     return item;
   }
 
+  /* Trip search: packages.html?from=Madurai&to=Munnar&date=2027-03-12&group=12+to+25 */
+  const tripSearch = $(".trip-search");
+  if (tripSearch) {
+    const now = new Date();
+    const pad = number => String(number).padStart(2, "0");
+    tripSearch.elements.date.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
+
+  // Shows the itineraries that go to the chosen place, and passes the
+  // choice on to the enquiry form.
+  function showTrip(results, published = []) {
+    const params = new URLSearchParams(location.search);
+    const fields = tripSearch.elements;
+    for (const name of ["from", "to", "date", "group"]) {
+      const wanted = params.get(name) || "";
+      const known = fields[name].options ? [...fields[name].options].some(o => o.value === wanted) : true;
+      if (wanted && known) fields[name].value = wanted;
+    }
+    if (!params.get("to") || !fields.to.value) return;
+
+    const from = fields.from.value;
+    const undecided = fields.to.value === "Not decided yet";
+    const place = undecided ? "" : fields.to.value;
+    const group = fields.group.selectedIndex ? fields.group.value : "";
+    const date = fields.date.value && new Date(`${fields.date.value}T00:00`)
+      .toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+    const part = name => $(`[data-trip="${name}"]`, results);
+
+    const written = $$("th[data-package]")
+      .filter(el => undecided || el.dataset.covers.split(", ").includes(place))
+      .map(el => {
+        const { package: slug, covers, length } = el.dataset;
+        const row = packageRow({ slug, title: $("a", el).textContent, destination: covers, duration: length }, "");
+        $(".shot", row).append($("img", el).cloneNode());
+        $(".price", row).dataset.priceFor = slug;
+        return row;
+      });
+    const shown = new Set($$("th[data-package]").flatMap(el => [key(el.dataset.package), key($("a", el).textContent)]));
+    const others = published
+      .filter(pkg => pkg.slug && !shown.has(key(pkg.slug)) && !shown.has(key(pkg.title)))
+      .filter(pkg => undecided || `${pkg.title} ${pkg.destination}`.toLowerCase().includes(place.toLowerCase()))
+      .map(pkg => packageRow(pkg, ""));
+    const rows = [...written, ...others];
+
+    part("title").textContent = undecided ? `Trips from ${from}` : `${from} to ${place}`;
+    part("facts").textContent = [date, group && `${group} people`].filter(Boolean).join(", ");
+    part("facts").hidden = !part("facts").textContent;
+    part("text").textContent = !rows.length
+      ? `We plan ${place} trips around your group. Send us your details and we will work out the route, stay and price from ${from} with you.`
+      : `${rows.length === 1 ? "This itinerary is" : "These itineraries are"} a starting point. We confirm the pick-up in ${from}, timings and final price with you.`;
+    const enquiryParams = new URLSearchParams({ from });
+    if (place) enquiryParams.set("place", place);
+    if (group) enquiryParams.set("group", group);
+    if (date) enquiryParams.set("dates", date);
+    part("enquire").href = `contact.html?${enquiryParams}`;
+    const guide = fields.to.selectedOptions[0].dataset.guide;
+    part("guide").hidden = !guide;
+    if (guide) {
+      part("guide").href = guide;
+      part("guide").textContent = `Read about ${place}`;
+    }
+    $("ul", results).replaceChildren(...rows);
+    $(".new-packs", results).hidden = !rows.length;
+    results.hidden = false;
+  }
+
+  const tripResults = $("[data-trip-results]");
+  if (tripResults) showTrip(tripResults);
+
   async function fetchPackages(filter = "", columns = "") {
     const query = `select=id,title,slug,destination,duration,price,image_url,brochure_url${columns}&is_published=eq.true${filter}&order=created_at.desc`;
     const response = await fetch(`${SUPABASE_URL}/rest/v1/packages?${query}`, {
@@ -286,6 +356,7 @@
   const published = $("[data-published-packages]");
   if (published || $("[data-price-for]")) {
     fetchPackages().then(packages => {
+      if (tripResults) showTrip(tripResults, packages);
       fillPackageDetails(packages);
       if (published) listPackages(published, packages);
     }).catch(error => console.warn(error.message));
