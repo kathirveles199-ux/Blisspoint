@@ -395,10 +395,11 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
 .e-night{grid-column:8/-1;margin-top:clamp(0rem,5vw,5rem)}.e-night .shot{aspect-ratio:1}
 
 .roll{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.75rem) var(--gap);align-items:start;background:var(--sand)}
-.roll h2{grid-column:1/-1}
+.roll h2,.roll .lede{grid-column:1/-1}
+.roll .lede{margin:0 0 .5rem}
 .roll figcaption{padding:.7rem 0 0;font-size:var(--step--1);line-height:1.5;color:var(--text)}
-.r-clip{grid-column:1/5;grid-row:2/4}.r-clip .shot{aspect-ratio:9/16}
-.r-falls{grid-column:5/9;grid-row:2/4}.r-falls .shot{aspect-ratio:9/16}.r-falls img{object-position:30% 50%}
+.r-clip{grid-column:1/5;grid-row:3/5}.r-clip .shot{aspect-ratio:9/16}
+.r-falls{grid-column:5/9;grid-row:3/5}.r-falls .shot{aspect-ratio:9/16}.r-falls img{object-position:30% 50%}
 .r-lights{grid-column:9/-1}.r-lights .shot{aspect-ratio:4/3}
 .r-coffee{grid-column:9/-1}.r-coffee .shot{aspect-ratio:6/5}
 .r-hills{grid-column:3/-1}.r-hills .shot{aspect-ratio:2/1}.r-hills img{object-position:50% 10%}
@@ -434,7 +435,7 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
   .essay figure:nth-of-type(even){margin-left:12%}
   .spot .shot,.spot div:last-child,.spot:nth-child(even) .shot,.spot:nth-child(even) div:last-child{grid-column:1/-1;order:0;padding:0}
   .r-clip,.r-hills{grid-column:1/-1;grid-row:auto}
-  .r-falls{grid-column:1/7;grid-row:3/5}.r-falls .shot{aspect-ratio:5/8}
+  .r-falls{grid-column:1/7;grid-row:4/6}.r-falls .shot{aspect-ratio:5/8}
   .r-lights,.r-coffee{grid-column:7/-1}
   .r-hills .shot{aspect-ratio:3/2}
   .case .shot,.after .shot{min-height:0;aspect-ratio:4/3}
