@@ -1,0 +1,12 @@
+{
+  // Cloudflare hosting. See "Hosting" in docs/ARCHITECTURE.md.
+  "$schema": "https://www.unpkg.com/wrangler/config-schema.json",
+  "name": "blisspoint",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    // Keep every address exactly as it is, ending in .html.
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}

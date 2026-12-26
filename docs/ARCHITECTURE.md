@@ -1,6 +1,20 @@
 # Website architecture
 
-Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is no build step on the server and no framework.
+Plain HTML, CSS and JavaScript, published from `main`. There is no build step on the server and no framework.
+
+## Hosting
+
+The site can be served by GitHub Pages or by Cloudflare Workers static assets. GitHub's free plan only publishes public repositories, and making the repository private takes a GitHub Pages site offline. Cloudflare must be serving the domain before the repository becomes private.
+
+| File | Purpose |
+| --- | --- |
+| `wrangler.jsonc` | Cloudflare settings. `html_handling` is `none` so that addresses keep their `.html` ending, as Google has them. |
+| `_redirects` | Serves the homepage at `/` and sends addresses typed without `.html` to the real page. Add a line when you add a page. |
+| `_headers` | How long browsers keep files in `assets/`. |
+| `.assetsignore` | Files that visitors must not be able to open, such as `docs/`. Add any new private file or folder here. |
+| `CNAME` | Used only by GitHub Pages. |
+
+To try it on your computer, run `npx wrangler dev`. The homepage is `/`, and a wrong address must show `404.html`.
 
 ## Files
 
@@ -13,7 +27,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
-| `404.html` | Shown by GitHub Pages for any address that does not exist. Its links start at `/`. |
+| `404.html` | Shown for any address that does not exist. Its links start at `/`. |
 | `sitemap.xml`, `robots.txt` | Search engine files. |
 | `assets/css/site.css` | Design system: colours, type, spacing, header, footer, forms and page sections. |
 | `assets/js/site.js` | Menu, WhatsApp forms, enquiry links that fill in the form, and published packages. |
