@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `index.html` | Homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
 | `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
-| `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. Vagamon and Munnar are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
+| `destinations/*.html` | Vagamon, Munnar, Kodaikanal, Varkala and Kochi. Vagamon, Munnar and Kodaikanal are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
@@ -63,6 +63,8 @@ The long guides use the styles under "Destination guides" in `site.css`, and two
 Each guide has an itinerary and a Google map. The itinerary repeats the matching page in `packages/`, so change both together. Label any other day as a sample. The map is a plain Google embed without a key. It loads only when a visitor scrolls near it, so it does not slow the page.
 
 Munnar facts come from Kerala Tourism ([place and history](https://www.keralatourism.org/munnar/), [Eravikulam](https://www.keralatourism.org/munnar/eravikulam-national-park.php), [distances and hours](https://keralatourism.org/ebrochures/munnar-mesmerisingly-yours/59/2)), [Munnar Grama Panchayat](https://munnarpanchayat.lsgkerala.gov.in/en/node/20), [Incredible India](https://www.incredibleindia.gov.in/en/kerala/munnar/csi-church), and Wikipedia for the [railway](https://en.wikipedia.org/wiki/Kundala_Valley_Railway), [Mount Carmel](https://en.wikipedia.org/wiki/Mount_Carmel_Church,_Munnar) and [monthly weather averages](https://en.wikipedia.org/wiki/Munnar). The 1880 tea date is from [Teabox](https://www.teabox.com/blogs/tea-101/history-of-munnar-tea). Road distances are from Savaari and Rome2Rio.
+
+Kodaikanal facts come from [Tamil Nadu Tourism](https://tamilnadutourism.tn.gov.in/destinations/kodaikanal), [Kodaikanal Municipality](https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/), the [Indian Institute of Astrophysics](https://www.iiap.res.in/centers/kso/astronomy-museum) and Wikipedia for [history, distances and monthly weather averages](https://en.wikipedia.org/wiki/Kodaikanal). The 2018 kurinji bloom is from [Onmanorama](https://onmanorama.com/travel/travel-news/2018/07/31/neelakurinji-blooms-kodaikanal-hills.html). Road distances are from Savaari and Trawell. The bus length limit, e-pass and online tickets are new rules that change often: check them every few months.
 
 Vagamon facts come from Kerala Tourism ([place](https://www.keralatourism.org/destination/vagamon-idukki/324/), [history](https://www.keralatourism.org/periyar/history-vagamon.php), [Murugan hill](https://www.keralatourism.org/destination/muruganmala-a-spiritual-retreat-in-vagamon-idukki/717/)). The 1958 founding of the ashram is from [Wikipedia](https://en.wikipedia.org/wiki/Kurisumala_Ashram).
 
@@ -119,6 +121,11 @@ All other destination photos are from Unsplash under the [Unsplash License](http
 | `munnar-road` | Munnar | [Navi](https://unsplash.com/photos/aerial-view-of-green-trees-and-river-vL0F-1-pruk) |
 | `munnar-bend` | Munnar | [Omkar Shedsale](https://unsplash.com/photos/winding-road-through-green-tea-plantations-under-cloudy-sky-3x0Q5OBorNM) |
 | `munnar-tahr` | Eravikulam National Park | [Nandhu Kumar](https://unsplash.com/photos/goat-on-gray-road-beside-grass-oguTHIRSyHQ) |
+| `kodaikanal-rocks` | Pillar Rocks, Kodaikanal | [Priya Singh](https://unsplash.com/photos/a-mountain-covered-in-fog-and-clouds-cNNIIduVCLs) |
+| `kodaikanal-lake` | Kodaikanal Lake | [Manish Tulaskar](https://unsplash.com/photos/green-trees-near-body-of-water-during-daytime-dCTlo6ayPeA) |
+| `kodaikanal-village` | Poombarai, Kodaikanal | [Abhishek Prasad](https://unsplash.com/photos/aerial-view-of-city-under-cloudy-sky-during-daytime-jxPFAa8_9o0) |
+| `kodaikanal-falls` | Kodaikanal. The tag does not name the waterfall, so the page does not either | [Poornesh Shiva](https://unsplash.com/photos/a-waterfall-in-a-forest-RyFTyjXGXBo) |
+| `kodaikanal-mist` | Kodaikanal | [Balaji Malliswamy](https://unsplash.com/photos/a-forest-filled-with-lots-of-tall-trees-KDIBZFIw-wQ) |
 | `kochi-walk` | Fort Kochi | [Ankur Khanna](https://unsplash.com/photos/black-metal-poles-Zv1VFG5IJt8) |
 | `kochi-mural` | Fort Kochi | [Sai Sumith](https://unsplash.com/photos/a-building-with-a-mural-on-the-side-of-it-KhpZJF-TofM) |
 | `varkala-palms` | Varkala | [Faraz Ghori](https://unsplash.com/photos/palm-trees-line-the-shoreline-of-a-tropical-beach-05fviXJJM0s) |
