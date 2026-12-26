@@ -423,6 +423,19 @@
     }
   }
 
+  // Trip clips: nothing downloads until someone presses play.
+  document.querySelectorAll("[data-play]").forEach(button => {
+    const video = button.previousElementSibling;
+    video.controls = false;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      button.hidden = true;
+      video.controls = true;
+      video.focus();
+      video.play().catch(error => console.warn(error.message));
+    });
+  });
+
   const packageView = $("[data-package-view]");
   if (packageView) {
     const status = $("[data-package-status]");
