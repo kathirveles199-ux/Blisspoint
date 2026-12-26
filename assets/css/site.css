@@ -681,7 +681,7 @@ figcaption{padding-top:.6rem;font-size:var(--step--1);line-height:1.45;color:var
 .guide-plan .day h4{margin:0;font:400 clamp(1.4rem,1.2rem + .7vw,1.8rem)/1.2 var(--serif);color:var(--ocean)}
 .plan.three .route{columns:1}
 .plan-shot{aspect-ratio:3/2;overflow:hidden}
-.plan-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.plan-shot img{display:block;object-position:50% 90%;width:100%;height:100%;object-fit:cover}
 .plan-foot{align-items:center;padding-top:1.8rem;border-top:1px solid var(--line)}
 .plan-foot a:not(.btn){color:var(--ocean);text-decoration-color:var(--clay);text-underline-offset:.3em}
 .plan-foot .btn{justify-self:start}
