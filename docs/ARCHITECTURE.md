@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `index.html` | Homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
 | `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
-| `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. |
+| `destinations/*.html` | Vagamon, Munnar, Varkala and Kochi. Vagamon is the first long guide, `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
@@ -52,6 +52,15 @@ Three packages are written into the homepage and `packages.html` so that visitor
 A price or brochure link saved in admin for one of the three also appears on its own page. Its itinerary and inclusions are written in the HTML, so change those in `packages/<slug>.html`. When you add another hand-written package page, add its slug to `OWN_PAGE` in `site.js`.
 
 `site.js` uses the publishable Supabase key. Never add a secret or service-role key to this repository.
+
+## Destination guides
+
+The long guides use the styles under "Destination guides" in `site.css`, and two live parts from `site.js`:
+
+- `data-seasons` with `data-months` on each season marks the one we are in now.
+- `data-published-packages data-about="Vagamon"` lists packages published in admin whose title or destination names the place. It stays hidden when there are none. Packages already linked on the page with `data-package` are not repeated.
+
+Vagamon facts come from Kerala Tourism ([place](https://www.keralatourism.org/destination/vagamon-idukki/324/), [history](https://www.keralatourism.org/periyar/history-vagamon.php), [Murugan hill](https://www.keralatourism.org/destination/muruganmala-a-spiritual-retreat-in-vagamon-idukki/717/)). The 1958 founding of the ashram is from [Wikipedia](https://en.wikipedia.org/wiki/Kurisumala_Ashram).
 
 ## Enquiries
 

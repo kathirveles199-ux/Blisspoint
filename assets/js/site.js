@@ -170,6 +170,17 @@
     $("[data-directory-tools]").hidden = false;
   }
 
+  /* Destination guides: mark the season we are in ---------------------- */
+  const month = String(new Date().getMonth() + 1);
+  const season = $$("[data-seasons] [data-months]").find(el => el.dataset.months.split(" ").includes(month));
+  if (season) {
+    const now = document.createElement("b");
+    now.className = "now";
+    now.textContent = "The season now";
+    season.classList.add("is-now");
+    season.prepend(now);
+  }
+
   /* Packages published from admin.html --------------------------------- */
   // Admin accepts free text for price, so handle both 6999 and "₹ 6,999 / person".
   function formatPrice(price) {
@@ -232,6 +243,9 @@
   // The packages written into the page always stay. Published packages are
   // added below them, so a database outage never empties the section.
   function listPackages(section, packages) {
+    // A destination page lists only the packages that go there.
+    const about = (section.dataset.about || "").toLowerCase();
+    if (about) packages = packages.filter(pkg => `${pkg.title} ${pkg.destination}`.toLowerCase().includes(about));
     const seen = new Set();
     $$("[data-package]").forEach(el => {
       seen.add(key(el.dataset.package));
