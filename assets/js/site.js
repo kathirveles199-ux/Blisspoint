@@ -115,6 +115,15 @@
     ].join("\n"));
   });
 
+  // Trip pages link to experiences.html?trip=Vagamon#feedback: open the form and name the trip.
+  if (feedback && location.hash === "#feedback") {
+    const box = feedback.closest("details");
+    box.open = true;
+    box.scrollIntoView();
+    const trip = new URLSearchParams(location.search).get("trip");
+    if (trip) feedback.elements.place.value = trip.slice(0, 100);
+  }
+
   // Links such as <a href="#contact" data-place="Ooty"> fill in the form.
   document.addEventListener("click", e => {
     const link = e.target.closest("[data-place],[data-type]");
