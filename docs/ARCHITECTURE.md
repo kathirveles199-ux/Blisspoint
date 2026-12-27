@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `index.html` | Homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
 | `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
-| `destinations/*.html` | Vagamon, Munnar, Kodaikanal, Ooty, Kanyakumari, Wayanad, Varkala and Kochi. All except Varkala and Kochi are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
+| `destinations/*.html` | Vagamon, Munnar, Kodaikanal, Ooty, Kanyakumari, Wayanad, Alleppey, Varkala and Kochi. All except Varkala and Kochi are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
@@ -73,6 +73,8 @@ Ooty facts come from the [Nilgiris district](https://nilgiris.nic.in/?p=22791), 
 Kanyakumari facts come from [Kanniyakumari district](https://kanniyakumari.nic.in/?p=48509) and its pages on the [glass bridge](https://kanniyakumari.nic.in/glass-bridge/) and the [palace](https://kanniyakumari.nic.in/tourist-place/padmanabapuram-palace/), [Nagercoil Corporation](https://www.tnurbantree.tn.gov.in/nagercoil/places-of-interest/), [Vivekananda Kendra](https://vrmvk.org/vivekananda-rock-memorial) and Wikipedia for the [town and monthly weather averages](https://en.wikipedia.org/wiki/Kanyakumari), [Suchindram](https://en.wikipedia.org/wiki/Thanumalayan_Temple) and [Vattakottai](https://en.wikipedia.org/wiki/Vattakottai_Fort). Sources disagree on the height of the Suchindram Hanuman and on ferry prices, so the page gives neither.
 
 Wayanad facts come from [Kerala Tourism](https://www.keralatourism.org/faq/how-far-wayanad-from-kozhikode-and-what-are-the-attractions), Onmanorama on the [Edakkal rules](https://www.onmanorama.com/travel/kerala/2026/01/03/daily-limit-kerala-edakkal-caves-rules.html) and the [ghat road](https://www.onmanorama.com/news/kerala/2026/12/26/thamarassery-ghat-road-traffic-disrupts-wayanad-tourism.html), and Wikipedia for the [district](https://en.wikipedia.org/wiki/Wayanad_district), [Kalpetta and its monthly weather averages](https://en.wikipedia.org/wiki/Kalpetta), [Edakkal](https://en.wikipedia.org/wiki/Edakkal_caves), [Banasura Sagar](https://en.wikipedia.org/wiki/Banasura_Sagar_Dam), the [Pazhassi Raja](https://en.wikipedia.org/wiki/Pazhassi_Raja), [Thirunelli](https://en.wikipedia.org/wiki/Thirunelli_Temple) and the [Jain temple](https://en.wikipedia.org/wiki/Sultan_Bathery_Jain_Temple). Daily limits at Chembra, Soochipara, Kuruva and Muthanga change often and sources disagree, so the page gives no numbers for them.
+
+Alleppey facts come from [Alappuzha district](https://alappuzha.nic.in/?p=2809), [Incredible India](https://www.incredibleindia.gov.in/en/kerala/alappuzha/krishnapuram-palace), Onmanorama on the [houseboat waste order](https://www.onmanorama.com/news/kerala/2026/04/21/houseboat-waste-inspections-lake.html), the [lighthouse ticket page](https://discoveralleppey.com/alappuzha-lighthouse-tickets/) and Wikipedia for the [town and monthly weather averages](https://en.wikipedia.org/wiki/Alappuzha), [Kuttanad](https://en.wikipedia.org/wiki/Kuttanad), [Vembanad](https://en.wikipedia.org/wiki/Vembanad), the [Nehru Trophy](https://en.wikipedia.org/wiki/Nehru_Trophy_Boat_Race), the [lighthouse](https://en.wikipedia.org/wiki/Alappuzha_Lighthouse) and [Ambalappuzha](https://en.wikipedia.org/wiki/Ambalappuzha_Sree_Krishna_Swamy_Temple).
 
 Vagamon facts come from Kerala Tourism ([place](https://www.keralatourism.org/destination/vagamon-idukki/324/), [history](https://www.keralatourism.org/periyar/history-vagamon.php), [Murugan hill](https://www.keralatourism.org/destination/muruganmala-a-spiritual-retreat-in-vagamon-idukki/717/)). The 1958 founding of the ashram is from [Wikipedia](https://en.wikipedia.org/wiki/Kurisumala_Ashram).
 
@@ -151,6 +153,11 @@ All other destination photos are from Unsplash under the [Unsplash License](http
 | `wayanad-tea` | Wayanad | [Melech Charly](https://unsplash.com/photos/nO7dcpGmdIw) |
 | `wayanad-banasura` | Banasura Sagar Dam, Wayanad | [Firosnv](https://unsplash.com/photos/luMDvpazO_Y) |
 | `wayanad-chembra` | Chembra Peak, Wayanad | [Asim Z Kodappana](https://unsplash.com/photos/FuMYt72YAfg) |
+| `alleppey-houseboat` | Alappuzha | [Abhishek Prasad](https://unsplash.com/photos/houseboat-on-alappuzha-backwaters-ii0oWs5abCo) |
+| `alleppey-palms` | Alappuzha | [Sarthak Veggalam](https://unsplash.com/photos/a-body-of-water-with-trees-and-grass-around-it-YwiMfbiKFmY) |
+| `alleppey-sunset` | Kerala backwaters, tagged Alappuzha | [Jay Shah](https://unsplash.com/photos/silhouette-of-boat-on-sea-during-sunset-VFEiYkZs3bc) |
+| `alleppey-canal` | Alleppey | [Swastik Arora](https://unsplash.com/photos/two-boats-are-in-the-middle-of-a-river-surrounded-by-palm-trees-6R_k1QF1LCw) |
+| `alleppey-shikara` | Alleppey | [Kunal Kalra](https://unsplash.com/photos/boat-on-water-near-green-trees-during-daytime-W6nTFusoEzE) |
 | `kochi-walk` | Fort Kochi | [Ankur Khanna](https://unsplash.com/photos/black-metal-poles-Zv1VFG5IJt8) |
 | `kochi-mural` | Fort Kochi | [Sai Sumith](https://unsplash.com/photos/a-building-with-a-mural-on-the-side-of-it-KhpZJF-TofM) |
 | `varkala-palms` | Varkala | [Faraz Ghori](https://unsplash.com/photos/palm-trees-line-the-shoreline-of-a-tropical-beach-05fviXJJM0s) |
