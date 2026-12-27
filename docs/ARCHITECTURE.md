@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
 | `destinations/*.html` | Vagamon, Munnar, Kodaikanal, Ooty, Kanyakumari, Wayanad, Varkala and Kochi. All except Varkala and Kochi are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
 | `packages/*.html` | The three written packages, at their original addresses. |
+| `trips/*.html` | One page for each trip Blisspoint has run, listed on `experiences.html#trips`. See [Trip pages](#trip-pages). |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
 | `404.html` | Shown by GitHub Pages for any address that does not exist. Its links start at `/`. |
@@ -75,6 +76,23 @@ Kanyakumari facts come from [Kanniyakumari district](https://kanniyakumari.nic.i
 Wayanad facts come from [Kerala Tourism](https://www.keralatourism.org/faq/how-far-wayanad-from-kozhikode-and-what-are-the-attractions), Onmanorama on the [Edakkal rules](https://www.onmanorama.com/travel/kerala/2026/01/03/daily-limit-kerala-edakkal-caves-rules.html) and the [ghat road](https://www.onmanorama.com/news/kerala/2026/12/26/thamarassery-ghat-road-traffic-disrupts-wayanad-tourism.html), and Wikipedia for the [district](https://en.wikipedia.org/wiki/Wayanad_district), [Kalpetta and its monthly weather averages](https://en.wikipedia.org/wiki/Kalpetta), [Edakkal](https://en.wikipedia.org/wiki/Edakkal_caves), [Banasura Sagar](https://en.wikipedia.org/wiki/Banasura_Sagar_Dam), the [Pazhassi Raja](https://en.wikipedia.org/wiki/Pazhassi_Raja), [Thirunelli](https://en.wikipedia.org/wiki/Thirunelli_Temple) and the [Jain temple](https://en.wikipedia.org/wiki/Sultan_Bathery_Jain_Temple). Daily limits at Chembra, Soochipara, Kuruva and Muthanga change often and sources disagree, so the page gives no numbers for them.
 
 Vagamon facts come from Kerala Tourism ([place](https://www.keralatourism.org/destination/vagamon-idukki/324/), [history](https://www.keralatourism.org/periyar/history-vagamon.php), [Murugan hill](https://www.keralatourism.org/destination/muruganmala-a-spiritual-retreat-in-vagamon-idukki/717/)). The 1958 founding of the ashram is from [Wikipedia](https://en.wikipedia.org/wiki/Kurisumala_Ashram).
+
+## Trip pages
+
+Each trip that Blisspoint runs gets a page in `trips/`, so that new clients can see real work. State only what Kathirvel confirmed or a guest wrote.
+
+To add a trip:
+
+1. Collect the month, group size and type, places, the plan, own photos or a short clip, and a review if there is one. Name a school, college or company only when it has agreed, and show faces only with permission.
+2. Copy `trips/wonderla-vagamon-school-trip.html` (a trip with photos) or `trips/munnar-marayoor-trip.html` (a trip told by a review). Change the title, description, address, breadcrumb and share image.
+3. Add a row to "Trips we have run" on `experiences.html`, newest first, and to "More trips we have run" on the other trip pages.
+4. Add the page to `sitemap.xml` and run `python3 tools/sync_partials.py`.
+
+A stock photo on a trip page needs a caption that says it shows the place, not the group. A page with only a few facts keeps `noindex` and stays out of the sitemap until it has photos or a review: `trips/vagamon-student-trip.html` is one.
+
+"Share your experience" links to `experiences.html?trip=...#feedback`, which opens the form with the trip filled in.
+
+The two-day plan on the school trip page repeats the one in the Vagamon guide, so change both together. The ManthraSri review is also on the homepage and `experiences.html`.
 
 ## Enquiries
 
