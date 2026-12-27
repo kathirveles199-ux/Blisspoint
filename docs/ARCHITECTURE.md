@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `index.html` | Homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
 | `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
-| `destinations/*.html` | Vagamon, Munnar, Kodaikanal, Ooty, Varkala and Kochi. Vagamon, Munnar, Kodaikanal and Ooty are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
+| `destinations/*.html` | Vagamon, Munnar, Kodaikanal, Ooty, Kanyakumari, Varkala and Kochi. All except Varkala and Kochi are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
@@ -66,7 +66,11 @@ Munnar facts come from Kerala Tourism ([place and history](https://www.keralatou
 
 Kodaikanal facts come from [Tamil Nadu Tourism](https://tamilnadutourism.tn.gov.in/destinations/kodaikanal), [Kodaikanal Municipality](https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/), the [Indian Institute of Astrophysics](https://www.iiap.res.in/centers/kso/astronomy-museum) and Wikipedia for [history, distances and monthly weather averages](https://en.wikipedia.org/wiki/Kodaikanal). The 2018 kurinji bloom is from [Onmanorama](https://onmanorama.com/travel/travel-news/2018/07/31/neelakurinji-blooms-kodaikanal-hills.html). Road distances are from Savaari and Trawell. The bus length limit, e-pass and online tickets are new rules that change often: check them every few months.
 
+The Ooty guide also covers Coonoor, in its own section (`ooty.html#coonoor`). Coonoor facts come from the district’s pages on [Sim’s Park](https://nilgiris.nic.in/?p=22938) and [Dolphin’s Nose](https://nilgiris.nic.in/tourist-place/dolphins-nose-coonoor/) and from [Wikipedia](https://en.wikipedia.org/wiki/Coonoor). The guide’s “Bus routes now” note describes December 2026. Check it again when the Mettupalayam road reopens fully.
+
 Ooty facts come from the [Nilgiris district](https://nilgiris.nic.in/?p=22791), [Udhagamandalam Municipality](https://www.tnurbantree.tn.gov.in/uthagamandalam/places-of-interest/), [Tamil Nadu Tourism](https://tamilnadutourism.tn.gov.in/destinations/the-nilgiris-district) and Wikipedia for [history and monthly weather averages](https://en.wikipedia.org/wiki/Ooty), the [railway](https://en.wikipedia.org/wiki/Nilgiri_Mountain_Railway), the [Todas](https://en.wikipedia.org/wiki/Toda_people) and [Coonoor](https://en.wikipedia.org/wiki/Coonoor). Sources give different years for the Botanical Garden, so the page says the 1840s. The "Bus routes now" note describes December 2026 after the October landslides: update it when the Coonoor road fully reopens. The extra trains end on 1 March 2027.
+
+Kanyakumari facts come from [Kanniyakumari district](https://kanniyakumari.nic.in/?p=48509) and its pages on the [glass bridge](https://kanniyakumari.nic.in/glass-bridge/) and the [palace](https://kanniyakumari.nic.in/tourist-place/padmanabapuram-palace/), [Nagercoil Corporation](https://www.tnurbantree.tn.gov.in/nagercoil/places-of-interest/), [Vivekananda Kendra](https://vrmvk.org/vivekananda-rock-memorial) and Wikipedia for the [town and monthly weather averages](https://en.wikipedia.org/wiki/Kanyakumari), [Suchindram](https://en.wikipedia.org/wiki/Thanumalayan_Temple) and [Vattakottai](https://en.wikipedia.org/wiki/Vattakottai_Fort). Sources disagree on the height of the Suchindram Hanuman and on ferry prices, so the page gives neither.
 
 Vagamon facts come from Kerala Tourism ([place](https://www.keralatourism.org/destination/vagamon-idukki/324/), [history](https://www.keralatourism.org/periyar/history-vagamon.php), [Murugan hill](https://www.keralatourism.org/destination/muruganmala-a-spiritual-retreat-in-vagamon-idukki/717/)). The 1958 founding of the ashram is from [Wikipedia](https://en.wikipedia.org/wiki/Kurisumala_Ashram).
 
@@ -128,11 +132,18 @@ All other destination photos are from Unsplash under the [Unsplash License](http
 | `kodaikanal-village` | Poombarai, Kodaikanal | [Abhishek Prasad](https://unsplash.com/photos/aerial-view-of-city-under-cloudy-sky-during-daytime-jxPFAa8_9o0) |
 | `kodaikanal-falls` | Kodaikanal. The tag does not name the waterfall, so the page does not either | [Poornesh Shiva](https://unsplash.com/photos/a-waterfall-in-a-forest-RyFTyjXGXBo) |
 | `kodaikanal-mist` | Kodaikanal | [Balaji Malliswamy](https://unsplash.com/photos/a-forest-filled-with-lots-of-tall-trees-KDIBZFIw-wQ) |
+| `coonoor-tea` | Coonoor | [Vinod Parambeth](https://unsplash.com/photos/green-grass-field-with-trees-and-mountains-in-the-distance-FgT8P_XINfE) |
+| `coonoor-hills` | Coonoor | [Abhishek Bikkad](https://unsplash.com/photos/lush-green-tea-plantations-on-rolling-hills-with-mountains-eHYTYeQeGSM) |
 | `ooty-hills` | Ooty | [mugi jo](https://unsplash.com/photos/a-lush-green-hillside-with-a-lake-in-the-distance-6qUltw7SjzM) |
 | `ooty-town` | Ooty | [Harshal More](https://unsplash.com/photos/a-scenic-view-of-a-small-town-on-a-hill-8dS_mTPZ38w) |
 | `ooty-tea` | Ooty | [Sahal Fidhu Sajeeb](https://unsplash.com/photos/a-lush-green-hillside-covered-in-trees-and-bushes-y1Gr_A-Fmrc) |
 | `ooty-train` | Ooty | [Arpan Sharma](https://unsplash.com/photos/a-train-traveling-through-a-lush-green-countryside-nwXKR4isc_k) |
 | `ooty-pykara` | Pykara Waterfalls, Ooty | [Vivek Doshi](https://unsplash.com/photos/green-trees-near-flowing-body-of-water-MAym4w3aaTg) |
+| `kanyakumari-bridge` | Kanyakumari | [Kiran Jerome](https://unsplash.com/photos/monumental-structures-on-islands-connected-by-bridge-tqBWMqTYw3Q) |
+| `kanyakumari-coast` | Kanyakumari | [Chandratop Chakraborty](https://unsplash.com/photos/the-sun-is-setting-over-the-ocean-on-the-beach--8AoSzoffP0) |
+| `kanyakumari-sunrise` | Kanyakumari | [Raimond Klavins](https://unsplash.com/photos/silhouette-of-building-on-rock-formation-near-body-of-water-during-sunset-dtMxmra_jao) |
+| `kanyakumari-ferry` | Kanyakumari | [Muhil Mohan](https://unsplash.com/photos/a-small-boat-traveling-across-a-large-body-of-water-8szCgCzNERk) |
+| `kanyakumari-boats` | Kanyakumari | [Raimond Klavins](https://unsplash.com/photos/blue-and-white-boat-on-sea-dock-during-daytime-2DXkfBWWYRo) |
 | `kochi-walk` | Fort Kochi | [Ankur Khanna](https://unsplash.com/photos/black-metal-poles-Zv1VFG5IJt8) |
 | `kochi-mural` | Fort Kochi | [Sai Sumith](https://unsplash.com/photos/a-building-with-a-mural-on-the-side-of-it-KhpZJF-TofM) |
 | `varkala-palms` | Varkala | [Faraz Ghori](https://unsplash.com/photos/palm-trees-line-the-shoreline-of-a-tropical-beach-05fviXJJM0s) |
