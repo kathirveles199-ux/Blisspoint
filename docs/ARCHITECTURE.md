@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `index.html` | Homepage. |
 | `about.html`, `group-tours.html`, `destinations.html`, `packages.html`, `experiences.html`, `contact.html` | Core pages. |
 | `college-tours.html` | College tours and industrial visits, with its own enquiry form. |
-| `destinations/*.html` | Vagamon, Munnar, Kodaikanal, Ooty, Kanyakumari, Varkala and Kochi. All except Varkala and Kochi are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
+| `destinations/*.html` | Vagamon, Munnar, Kodaikanal, Ooty, Kanyakumari, Wayanad, Varkala and Kochi. All except Varkala and Kochi are long guides. Vagamon's address is `vagamon-kerala-history-nature-travel-guide.html`. `destinations/vagamon.html` is its old address and sends visitors to it. Keep it. |
 | `packages/*.html` | The three written packages, at their original addresses. |
 | `package-details.html` | Shows any package published from admin, by `?slug=`. |
 | `vagamon.html`, `vagamon-varkala.html`, `munnar-kochi-wonderla.html`, `blisspoint_holidays_homepage.html` | Old duplicate addresses. Each sends visitors to the main page and names it as canonical. Keep them. |
@@ -71,6 +71,8 @@ The Ooty guide also covers Coonoor, in its own section (`ooty.html#coonoor`). Co
 Ooty facts come from the [Nilgiris district](https://nilgiris.nic.in/?p=22791), [Udhagamandalam Municipality](https://www.tnurbantree.tn.gov.in/uthagamandalam/places-of-interest/), [Tamil Nadu Tourism](https://tamilnadutourism.tn.gov.in/destinations/the-nilgiris-district) and Wikipedia for [history and monthly weather averages](https://en.wikipedia.org/wiki/Ooty), the [railway](https://en.wikipedia.org/wiki/Nilgiri_Mountain_Railway), the [Todas](https://en.wikipedia.org/wiki/Toda_people) and [Coonoor](https://en.wikipedia.org/wiki/Coonoor). Sources give different years for the Botanical Garden, so the page says the 1840s. The "Bus routes now" note describes December 2026 after the October landslides: update it when the Coonoor road fully reopens. The extra trains end on 1 March 2027.
 
 Kanyakumari facts come from [Kanniyakumari district](https://kanniyakumari.nic.in/?p=48509) and its pages on the [glass bridge](https://kanniyakumari.nic.in/glass-bridge/) and the [palace](https://kanniyakumari.nic.in/tourist-place/padmanabapuram-palace/), [Nagercoil Corporation](https://www.tnurbantree.tn.gov.in/nagercoil/places-of-interest/), [Vivekananda Kendra](https://vrmvk.org/vivekananda-rock-memorial) and Wikipedia for the [town and monthly weather averages](https://en.wikipedia.org/wiki/Kanyakumari), [Suchindram](https://en.wikipedia.org/wiki/Thanumalayan_Temple) and [Vattakottai](https://en.wikipedia.org/wiki/Vattakottai_Fort). Sources disagree on the height of the Suchindram Hanuman and on ferry prices, so the page gives neither.
+
+Wayanad facts come from [Kerala Tourism](https://www.keralatourism.org/faq/how-far-wayanad-from-kozhikode-and-what-are-the-attractions), Onmanorama on the [Edakkal rules](https://www.onmanorama.com/travel/kerala/2026/01/03/daily-limit-kerala-edakkal-caves-rules.html) and the [ghat road](https://www.onmanorama.com/news/kerala/2026/12/26/thamarassery-ghat-road-traffic-disrupts-wayanad-tourism.html), and Wikipedia for the [district](https://en.wikipedia.org/wiki/Wayanad_district), [Kalpetta and its monthly weather averages](https://en.wikipedia.org/wiki/Kalpetta), [Edakkal](https://en.wikipedia.org/wiki/Edakkal_caves), [Banasura Sagar](https://en.wikipedia.org/wiki/Banasura_Sagar_Dam), the [Pazhassi Raja](https://en.wikipedia.org/wiki/Pazhassi_Raja), [Thirunelli](https://en.wikipedia.org/wiki/Thirunelli_Temple) and the [Jain temple](https://en.wikipedia.org/wiki/Sultan_Bathery_Jain_Temple). Daily limits at Chembra, Soochipara, Kuruva and Muthanga change often and sources disagree, so the page gives no numbers for them.
 
 Vagamon facts come from Kerala Tourism ([place](https://www.keralatourism.org/destination/vagamon-idukki/324/), [history](https://www.keralatourism.org/periyar/history-vagamon.php), [Murugan hill](https://www.keralatourism.org/destination/muruganmala-a-spiritual-retreat-in-vagamon-idukki/717/)). The 1958 founding of the ashram is from [Wikipedia](https://en.wikipedia.org/wiki/Kurisumala_Ashram).
 
@@ -144,6 +146,11 @@ All other destination photos are from Unsplash under the [Unsplash License](http
 | `kanyakumari-sunrise` | Kanyakumari | [Raimond Klavins](https://unsplash.com/photos/silhouette-of-building-on-rock-formation-near-body-of-water-during-sunset-dtMxmra_jao) |
 | `kanyakumari-ferry` | Kanyakumari | [Muhil Mohan](https://unsplash.com/photos/a-small-boat-traveling-across-a-large-body-of-water-8szCgCzNERk) |
 | `kanyakumari-boats` | Kanyakumari | [Raimond Klavins](https://unsplash.com/photos/blue-and-white-boat-on-sea-dock-during-daytime-2DXkfBWWYRo) |
+| `wayanad-hills` | 900 Kandi, Wayanad | [Lakshya Thakur](https://unsplash.com/photos/Acuzp194aZQ) |
+| `wayanad-forest` | Wayanad | [Firosnv](https://unsplash.com/photos/2yOg072piVI) |
+| `wayanad-tea` | Wayanad | [Melech Charly](https://unsplash.com/photos/nO7dcpGmdIw) |
+| `wayanad-banasura` | Banasura Sagar Dam, Wayanad | [Firosnv](https://unsplash.com/photos/luMDvpazO_Y) |
+| `wayanad-chembra` | Chembra Peak, Wayanad | [Asim Z Kodappana](https://unsplash.com/photos/FuMYt72YAfg) |
 | `kochi-walk` | Fort Kochi | [Ankur Khanna](https://unsplash.com/photos/black-metal-poles-Zv1VFG5IJt8) |
 | `kochi-mural` | Fort Kochi | [Sai Sumith](https://unsplash.com/photos/a-building-with-a-mural-on-the-side-of-it-KhpZJF-TofM) |
 | `varkala-palms` | Varkala | [Faraz Ghori](https://unsplash.com/photos/palm-trees-line-the-shoreline-of-a-tropical-beach-05fviXJJM0s) |
