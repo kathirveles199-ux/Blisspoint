@@ -23,6 +23,8 @@ HOME_PAGES = {"index.html"}
 FORM_PAGES = {"college-tours.html"}
 # Pages that sit under a menu item without being in its folder.
 MENU_PARENT = {"college-tours.html": "group-tours.html"}
+# Folders whose menu item has a different name.
+FOLDER_PARENT = {"trips": "experiences"}
 
 # How each page opens (see "Page openings" in site.css). Pages in a folder share one.
 OPENINGS = {
@@ -37,6 +39,7 @@ OPENINGS = {
     "package-details.html": "road",
     "destinations/": "slope",
     "packages/": "road",
+    "trips/": "lens",
 }
 
 
@@ -68,7 +71,8 @@ def render(name, page):
             parent = f'<a href="{root}{MENU_PARENT[address]}"'
             html = html.replace(parent + ">", parent + ' aria-current="true">')
         if depth:  # packages/vagamon.html belongs to the Packages menu item
-            section = f'<a href="{root}{page.parent.name}.html"'
+            parent = FOLDER_PARENT.get(page.parent.name, page.parent.name)
+            section = f'<a href="{root}{parent}.html"'
             html = html.replace(section + ">", section + ' aria-current="true">')
     return html.strip()
 
