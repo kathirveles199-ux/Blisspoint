@@ -10,9 +10,9 @@
 <title>Enquiries | Blisspoint Holidays</title>
 <link rel="icon" type="image/png" href="assets/images/icon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/images/icon-180.png">
-<link rel="stylesheet" href="assets/css/crm.css?v=1">
+<link rel="stylesheet" href="assets/css/crm.css?v=2">
 <script src="assets/js/vendor/supabase-2.121.0.js" defer></script>
-<script src="assets/js/crm.js?v=1" defer></script>
+<script src="assets/js/crm.js?v=2" defer></script>
 </head>
 <body>
 <noscript><p class="gate">This page needs JavaScript.</p></noscript>
@@ -35,45 +35,120 @@
 </main>
 
 <div id="app" hidden>
-  <header class="bar">
-    <div class="wrap">
-      <h1>Enquiries</h1>
-      <button class="btn on-dark" type="button" data-sign-out>Sign out</button>
-    </div>
+  <header class="side">
+    <p class="brand">Blisspoint</p>
+    <nav aria-label="Pages">
+      <a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Today <span id="due-count"></span></a>
+      <a href="#pipeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z"/></svg>Pipeline</a>
+      <a href="#calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Calendar</a>
+      <a href="#list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>List</a>
+    </nav>
+    <button class="side-btn sign-out" type="button" data-sign-out>Sign out</button>
   </header>
-  <main class="wrap">
-    <div class="tools">
-      <div class="views" role="group" aria-label="Show">
-        <button type="button" data-view="due">To follow up <span></span></button>
-        <button type="button" data-view="replied">Replied <span></span></button>
-        <button type="button" data-view="waiting">No reply <span></span></button>
-        <button type="button" data-view="open">Open <span></span></button>
-        <button type="button" data-view="past">Past customers <span></span></button>
-        <button type="button" data-view="all">All <span></span></button>
-      </div>
-      <div class="find">
-        <label class="visually-hidden" for="search">Search enquiries</label>
-        <input id="search" type="search" placeholder="Search name, phone or place">
-        <button class="btn" type="button" id="add">Add enquiry</button>
-      </div>
+
+  <div class="work">
+    <div class="top">
+      <label class="visually-hidden" for="search">Search enquiries</label>
+      <input id="search" type="search" placeholder="Search name, phone or place">
+      <button class="btn quiet" type="button" id="import-open">Paste Justdial leads</button>
+      <button class="btn quiet" type="button" id="send-open">Send WhatsApp</button>
+      <button class="btn" type="button" id="add">Add enquiry</button>
     </div>
-    <div class="jobs">
-      <button class="text-btn" type="button" id="import-open">Paste in Justdial leads</button>
-      <button class="text-btn" type="button" id="send-open">Send WhatsApp messages</button>
-    </div>
-    <p class="message" id="message" role="status" hidden></p>
-    <ul id="list"></ul>
-    <p class="empty soft" id="empty" hidden></p>
-  </main>
+
+    <main>
+      <section id="page-today" hidden>
+        <h1 id="today-title"></h1>
+        <div class="split">
+          <div>
+            <h2>Follow up now</h2>
+            <ul class="rows" id="today-due"></ul>
+            <p class="empty" id="today-due-empty" hidden>Nothing is due. Follow-ups appear here on their date.</p>
+          </div>
+          <div>
+            <h2>New leads</h2>
+            <p id="today-new"></p>
+            <h2>Next trips</h2>
+            <ul class="agenda" id="today-trips"></ul>
+            <p class="empty" id="today-trips-empty" hidden>No confirmed trips with a travel date yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-pipeline" hidden>
+        <h1>Pipeline</h1>
+        <p class="soft hint">Open a card to change its stage, or drag it across with a mouse.</p>
+        <div class="board" id="board" tabindex="0" role="group" aria-label="Pipeline stages"></div>
+      </section>
+
+      <section id="page-calendar" hidden>
+        <div class="cal-head">
+          <h1 id="cal-title" aria-live="polite"></h1>
+          <div class="row">
+            <button class="btn quiet" type="button" id="cal-prev" aria-label="Previous month">&#8249;</button>
+            <button class="btn quiet" type="button" id="cal-today">Today</button>
+            <button class="btn quiet" type="button" id="cal-next" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+        <div class="keys">
+          <label class="check"><input type="checkbox" id="show-follow" checked> <i class="dot follow"></i>Follow-ups</label>
+          <label class="check"><input type="checkbox" id="show-trip" checked> <i class="dot trip"></i>Trips</label>
+        </div>
+        <div class="cal-split">
+          <div>
+            <div class="week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <ul class="month" id="month"></ul>
+          </div>
+          <div class="day-panel">
+            <h2 id="day-title" aria-live="polite"></h2>
+            <ul class="agenda" id="day-list"></ul>
+            <p class="empty" id="day-empty" hidden>Nothing on this day.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-list" hidden>
+        <h1 id="list-title">All enquiries</h1>
+        <div class="views" role="group" aria-label="Show">
+          <button type="button" data-view="open">Open <span></span></button>
+          <button type="button" data-view="replied">Replied <span></span></button>
+          <button type="button" data-view="waiting">No reply <span></span></button>
+          <button type="button" data-view="past">Past customers <span></span></button>
+          <button type="button" data-view="all">All <span></span></button>
+        </div>
+        <ul class="rows" id="list"></ul>
+        <p class="empty" id="empty" hidden></p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" hidden><p id="message"></p><button type="button" id="undo" hidden>Undo</button><button type="button" id="toast-close" aria-label="Dismiss">&#215;</button></div>
 </div>
 
-<dialog id="editor" aria-labelledby="editor-title">
+<dialog id="editor" class="drawer" aria-labelledby="editor-title">
   <form id="lead-form">
-    <h2 id="editor-title">Add enquiry</h2>
+    <div class="drawer-head">
+      <h2 id="editor-title">Add enquiry</h2>
+      <button class="close" type="button" id="cancel" aria-label="Close">&#215;</button>
+      <p class="soft" id="editor-meta"></p>
+      <div class="contact" id="editor-contact"></div>
+    </div>
+    <fieldset class="path">
+      <legend>Stage</legend>
+      <label><input type="radio" name="status" value="New" checked><span>New</span></label>
+      <label><input type="radio" name="status" value="Contacted"><span>Contacted</span></label>
+      <label><input type="radio" name="status" value="Quote sent"><span>Quote sent</span></label>
+      <label><input type="radio" name="status" value="Confirmed"><span>Confirmed</span></label>
+      <label><input type="radio" name="status" value="Travelled"><span>Travelled</span></label>
+      <label><input type="radio" name="status" value="Lost"><span>Lost</span></label>
+    </fieldset>
     <div class="grid">
+      <div class="field wide"><label for="next_follow_up">Next follow-up</label>
+        <div class="follow-row"><input id="next_follow_up" name="next_follow_up" type="date">
+          <button type="button" data-in="1">Tomorrow</button><button type="button" data-in="3">3 days</button><button type="button" data-in="7">1 week</button></div></div>
       <div class="field"><label for="name">Name</label><input id="name" name="name" maxlength="120" autocomplete="off" required></div>
       <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" minlength="5" maxlength="30" autocomplete="off" required></div>
-      <div class="field"><label for="organisation">College, school or company</label><input id="organisation" name="organisation" maxlength="160" autocomplete="off"></div>
+      <div class="field wide"><label for="organisation">College, school or company</label><input id="organisation" name="organisation" maxlength="160" autocomplete="off"></div>
+      <div class="field"><label for="destination">Destination</label><input id="destination" name="destination" maxlength="160" autocomplete="off"></div>
+      <div class="field"><label for="travel_date">Travel date</label><input id="travel_date" name="travel_date" type="date"></div>
       <div class="field"><label for="trip_type">Trip type</label>
         <select id="trip_type" name="trip_type">
           <option value="">Not sure yet</option>
@@ -83,27 +158,21 @@
           <option>Corporate outing</option>
           <option>Family or friends</option>
         </select></div>
-      <div class="field"><label for="destination">Destination</label><input id="destination" name="destination" maxlength="160" autocomplete="off"></div>
       <div class="field"><label for="group_size">Group size</label><input id="group_size" name="group_size" type="number" inputmode="numeric" min="1" max="10000"></div>
-      <div class="field"><label for="travel_date">Travel date</label><input id="travel_date" name="travel_date" type="date"></div>
-      <div class="field"><label for="status">Status</label>
-        <select id="status" name="status">
-          <option>New</option><option>Contacted</option><option>Quote sent</option><option>Confirmed</option><option>Travelled</option><option>Lost</option>
-        </select></div>
       <div class="field"><label for="source">Came from</label>
         <select id="source" name="source">
           <option value="">Not noted</option>
           <option>Justdial</option><option>Website</option><option>WhatsApp</option><option>Phone call</option><option>Referral</option><option>Other</option>
         </select></div>
-      <div class="field"><label for="next_follow_up">Next follow-up</label><input id="next_follow_up" name="next_follow_up" type="date"></div>
       <div class="field wide"><label for="notes">Notes</label><textarea id="notes" name="notes" rows="4" maxlength="4000"></textarea></div>
       <label class="check wide"><input id="offers_ok" name="offers_ok" type="checkbox"> Agreed to receive offers from Blisspoint Holidays on WhatsApp</label>
     </div>
-    <p class="message error" id="editor-message" role="alert" hidden></p>
-    <div class="row">
-      <button class="btn" type="submit">Save</button>
-      <button class="btn quiet" type="button" id="cancel">Cancel</button>
-      <button class="btn danger" type="button" id="delete">Delete</button>
+    <div class="drawer-foot">
+      <p class="message error" id="editor-message" role="alert" hidden></p>
+      <div class="row">
+        <button class="btn" type="submit">Save</button>
+        <button class="btn danger" type="button" id="delete">Delete</button>
+      </div>
     </div>
   </form>
 </dialog>
