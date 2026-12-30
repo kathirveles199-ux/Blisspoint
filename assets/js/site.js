@@ -9,6 +9,9 @@
   const SUPABASE_URL = "https://zqpqdlaeifktfdwajaou.supabase.co";
   const SUPABASE_KEY = "sb_publishable_jKd0t6fRhdHPgzYM_C2BQg_1Ij39Gph";
 
+  // Resolved now, because document.currentScript is empty once the page has loaded.
+  const PLACES_URL = new URL("../data/places.json", document.currentScript.src);
+
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
@@ -248,6 +251,123 @@
     tripSearch.elements.date.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   }
 
+  let placesRequest;
+  const loadPlaces = () => placesRequest ||= fetch(PLACES_URL)
+    .then(response => {
+      if (!response.ok) throw new Error(`Places request failed: ${response.status}`);
+      return response.json();
+    })
+    .catch(error => { placesRequest = null; throw error; });
+
+  // "From" takes any town. The larger ones are offered while typing.
+  $$('input[name="from"]').forEach(input => input.addEventListener("focus", () => {
+    loadPlaces().then(places => {
+      if (!$("#towns")) {
+        const list = document.createElement("datalist");
+        list.id = "towns";
+        const names = [...places.towns.map(town => town[0]), ...Object.keys(places.otherNames)];
+        list.append(...names.sort().map(name => new Option(name, name)));
+        document.body.append(list);
+      }
+      input.setAttribute("list", "towns");
+    }).catch(error => console.warn(error.message));
+  }, { once: true }));
+
+  // Town names have many English spellings: Virudhunagar and Virudunagar,
+  // Aruppukottai and Aruppukkottai. This makes them the same.
+  const sound = text => key(text).replace(/h/g, "").replace(/ee/g, "i").replace(/oo/g, "u").replace(/(.)\1+/g, "$1");
+
+  function findTown(places, text) {
+    const towns = [...places.towns, ...places.smaller];
+    const names = [text, text.split(",")[0]];
+    for (const spell of [key, sound]) {
+      for (const name of names) {
+        const wanted = spell(name);
+        if (!wanted) continue;
+        const other = Object.keys(places.otherNames).find(o => spell(o) === wanted);
+        const town = towns.find(([n]) => spell(n) === wanted) || (other && towns.find(([n]) => n === places.otherNames[other]));
+        if (town) return { name: town[0], at: town.slice(2) };
+      }
+    }
+  }
+
+  // Straight-line distance in km between two [latitude, longitude] points.
+  function distance([lat1, lon1], [lat2, lon2]) {
+    const rad = Math.PI / 180;
+    const h = Math.sin((lat2 - lat1) * rad / 2) ** 2
+      + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin((lon2 - lon1) * rad / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+
+  // Practical places to start from: Madurai or Coimbatore when they are not
+  // too far off the way, then larger cities near the customer.
+  function startingPlaces(places, home, place) {
+    const to = places.destinations[place];
+    const HERE = 12;
+    const direct = to ? distance(home, to) : 0;
+    const measure = base => name => {
+      const at = places.towns.find(town => town[0] === name).slice(2);
+      const near = distance(home, at);
+      return { name, base, near, onward: to ? distance(at, to) : Infinity, detour: to ? near + distance(at, to) - direct : 0 };
+    };
+    const byEffort = (a, b) => a.near + a.detour - b.near - b.detour;
+    const bases = places.bases.map(measure(true)).sort(byEffort);
+    const cities = places.cities.map(measure(false)).sort(byEffort);
+    const atHome = [...bases, ...cities].find(start => start.near < HERE);
+    const useful = start => start.near >= HERE && start.onward > 25;
+    return {
+      atHome,
+      arrived: to && direct < 20,
+      starts: atHome?.base ? [] : [
+        ...bases.filter(start => useful(start) && (to ? start.detour <= Math.max(100, direct * 0.4) : start.near <= 300)),
+        ...(atHome || !to ? [] : cities.filter(start => useful(start) && start.near <= 120 && start.detour <= start.near * 0.6 + 10))
+      ].slice(0, 3)
+    };
+  }
+
+  // Fills "Where to start" on the results page.
+  async function showStarts(results, from, place, enquire) {
+    const part = name => $(`[data-trip="${name}"]`, results);
+    const places = await loadPlaces();
+    const town = findTown(places, from);
+    let text;
+    let starts = [];
+    if (!town) {
+      text = `We could not find ${from} on our map, but you can still ask about this trip. We operate from Madurai and Coimbatore, and the pick-up point can be customised to suit your group.`;
+      starts = places.bases.map(name => ({ name, base: true }));
+    } else {
+      const found = startingPlaces(places, town.at, place);
+      starts = found.starts;
+      if (found.arrived) {
+        text = `You are already close to ${place}. The pick-up point can be customised, so tell us where to meet your group.`;
+        starts = [];
+      } else if (found.atHome?.base) {
+        text = `We operate from ${found.atHome.name}, so your trip can start there. The pick-up point can be customised to suit your group.`;
+      } else if (starts.length) {
+        text = `Your pick-up point can be customised. Choose a practical place below, or ask for pick-up in ${from} or anywhere that suits your group.`;
+      } else {
+        text = `Your pick-up point can be customised. Ask for pick-up in ${from} or anywhere that suits your group.`;
+      }
+    }
+    part("starts-text").textContent = text;
+    part("starts-note").hidden = !starts.some(start => start.near);
+    $("ul", part("starts")).replaceChildren(...starts.map(start => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "link";
+      link.textContent = `Start from ${start.name}`;
+      link.href = enquire(`${start.name}, coming from ${from}`);
+      const about = document.createElement("span");
+      about.textContent = [
+        start.near && `About ${Math.round(start.near / 5) * 5} km from ${from}.`,
+        start.base ? "We operate from here." : "Ask us for pick-up here."
+      ].filter(Boolean).join(" ");
+      item.append(link, about);
+      return item;
+    }));
+    part("starts").hidden = false;
+  }
+
   // Shows the itineraries that go to the chosen place, and passes the
   // choice on to the enquiry form.
   function showTrip(results, published = []) {
@@ -258,9 +378,10 @@
       const known = fields[name].options ? [...fields[name].options].some(o => o.value === wanted) : true;
       if (wanted && known) fields[name].value = wanted;
     }
-    if (!params.get("to") || !fields.to.value) return;
+    const typed = fields.from.value.trim().slice(0, 60);
+    const from = typed === typed.toLowerCase() ? typed.replace(/(^|\s)\S/g, letter => letter.toUpperCase()) : typed;
+    if (!params.get("to") || !fields.to.value || !from) return;
 
-    const from = fields.from.value;
     const undecided = fields.to.value === "Not decided yet";
     const place = undecided ? "" : fields.to.value;
     const group = fields.group.selectedIndex ? fields.group.value : "";
@@ -288,20 +409,25 @@
     part("facts").textContent = [date, group && `${group} people`].filter(Boolean).join(", ");
     part("facts").hidden = !part("facts").textContent;
     part("text").textContent = !rows.length
-      ? `We plan ${place} trips around your group. Send us your details and we will work out the route, stay and price from ${from} with you.`
-      : `${rows.length === 1 ? "This itinerary is" : "These itineraries are"} a starting point. We confirm the pick-up in ${from}, timings and final price with you.`;
-    const enquiryParams = new URLSearchParams({ from });
-    if (place) enquiryParams.set("place", place);
-    if (group) enquiryParams.set("group", group);
-    if (date) enquiryParams.set("dates", date);
-    part("enquire").href = `contact?${enquiryParams}`;
+      ? `We plan ${place} trips around your group. Send us your details and we will work out the starting place, route, stay and price with you.`
+      : `You can change ${rows.length === 1 ? "this itinerary" : "these itineraries"} to suit your group. We confirm the starting place, timings and final price with you.`;
+    const form = part("enquire").getAttribute("href").split("?")[0];
+    const enquire = start => {
+      const enquiryParams = new URLSearchParams({ from: start });
+      if (place) enquiryParams.set("place", place);
+      if (group) enquiryParams.set("group", group);
+      if (date) enquiryParams.set("dates", date);
+      return `${form}?${enquiryParams}`;
+    };
+    part("enquire").href = enquire(from);
+    showStarts(results, from, place, enquire).catch(error => console.warn(error.message));
     const guide = fields.to.selectedOptions[0].dataset.guide;
     part("guide").hidden = !guide;
     if (guide) {
       part("guide").href = guide;
       part("guide").textContent = `Read about ${place}`;
     }
-    $("ul", results).replaceChildren(...rows);
+    $(".new-packs ul", results).replaceChildren(...rows);
     $(".new-packs", results).hidden = !rows.length;
     results.hidden = false;
   }

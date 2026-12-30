@@ -1,9 +1,6 @@
 <form class="trip-search" action="{{root}}packages.html" method="get" role="search" aria-label="Find a trip">
   <div class="field"><label for="ts-from">From</label>
-    <select id="ts-from" name="from">
-      <option>Madurai</option>
-      <option>Coimbatore</option>
-    </select></div>
+    <input id="ts-from" name="from" required maxlength="60" autocomplete="off" placeholder="Your town"></div>
   <div class="field"><label for="ts-to">To</label>
     <select id="ts-to" name="to" required>
       <option value="">Select</option>

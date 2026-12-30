@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Morning mist over tea slopes in the Kerala hills">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=b32c2da4">
+<link rel="stylesheet" href="assets/css/site.css?v=4210eff7">
 <!-- head:start -->
 <script>
 // Old links and Google results may still open /about.html. Show the short address, /about.
@@ -148,10 +148,7 @@ if (location.hostname === "blisspointholidays.co.in" && /\.html$|\/index$/.test(
 <!-- search:start -->
 <form class="trip-search" action="packages" method="get" role="search" aria-label="Find a trip">
   <div class="field"><label for="ts-from">From</label>
-    <select id="ts-from" name="from">
-      <option>Madurai</option>
-      <option>Coimbatore</option>
-    </select></div>
+    <input id="ts-from" name="from" required maxlength="60" autocomplete="off" placeholder="Your town"></div>
   <div class="field"><label for="ts-to">To</label>
     <select id="ts-to" name="to" required>
       <option value="">Select</option>
@@ -209,6 +206,12 @@ if (location.hostname === "blisspointholidays.co.in" && /\.html$|\/index$/.test(
         <a class="btn" data-trip="enquire" href="contact">Ask about this trip</a>
         <a class="link" data-trip="guide" hidden></a>
       </div>
+    </div>
+    <div class="starts" data-trip="starts" hidden>
+      <h3>Where to start</h3>
+      <p data-trip="starts-text"></p>
+      <ul class="plain-list"></ul>
+      <p class="note" data-trip="starts-note">Distances are in a straight line, so the road is longer.</p>
     </div>
     <div class="new-packs"><ul></ul></div>
   </section>
@@ -297,6 +300,7 @@ if (location.hostname === "blisspointholidays.co.in" && /\.html$|\/index$/.test(
     <details>
       <summary>Photo credits</summary>
       <p>Photographs and video under “From our camera roll” on the Experiences page, and the ones marked as ours on the trip pages, are Blisspoint’s own. Other destination photographs are from Unsplash. Vagamon: Shibupavizha George, Akash Kannan, Nakkeeran Raveendran, Abhinand Venugopal and Avin CP. Munnar: Anjith Paul, Gigin Krishnan, Navi, Omkar Shedsale and Nandhu Kumar. Kodaikanal: Priya Singh, Manish Tulaskar, Abhishek Prasad, Poornesh Shiva and Balaji Malliswamy. Ooty: mugi jo, Harshal More, Sahal Fidhu Sajeeb, Arpan Sharma and Vivek Doshi. Coonoor: Vinod Parambeth and Abhishek Bikkad. Kanyakumari: Kiran Jerome, Raimond Klavins, Muhil Mohan and Chandratop Chakraborty. Wayanad: Lakshya Thakur, Firosnv, Melech Charly and Asim Z Kodappana. Alleppey: Abhishek Prasad, Sarthak Veggalam, Jay Shah, Swastik Arora and Kunal Kalra. Mysore: Chaitanya Rayampally, Romeio Paul, Aishwarya MV, Sanjeev Nagaraj and Ashim D’Silva. Kanthalloor and Marayoor: Avin CP, Anil Jose Xavier, Matheenulla Khan, Tony Sebastian and Sunil sks. Coorg: Aamir, Anoop Bhaskar, Priyanka Neve, Ravigopal Kesari and Danish Prakash. Yercaud: Chandan Chaurasia, Aravind Chandrasekar, Shiyan Shirani, mugi jo and Sathish Ganesh. Valparai: Anjana Raghunandanan, Kanishk K U, Prasath G, Rengan Visweswaran and Rohit Varma. Kolli Hills: karthegan Padmanaban, Arun Benz and Chinchu.c (Wikimedia Commons, CC BY 4.0). Chikkamagaluru: Abrar Ahamed, Rahul, Madhav, Kailash Reddy KU and Keval Rathod. Gokarna: Tirth Jivani, Karthik B K, Raman Choudhary, Avin CP and Darshan Gajara. Dandeli: Sujit Bangarshettar, Sheshagiri KM, Harsha Teja Dommeti and Prashant Patare. Murudeshwar: Suriya Narayanan, Photogitthi and Tharun Kumar. U. Udupi: Hemendra Ahuja, jayathir Ayachit, Godwyn Fernandes, Kushal Pradhan and ANVESHA K. Bangalore: Letian Zhang, Meriç Dağlı, Pavan Praneeth, Gayatri Malhotra and Fabio Sasso. Fort Kochi: Gaurav Kumar, Ankur Khanna, Sai Sumith, Ananthu Baburaj and Sathyaraj Natarajan. Varkala: Faraz Ghori, Anand S and Raimond Klavins. Kerala hills: Nandhu Kumar.</p>
+      <p>Town positions in the trip search are from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0).</p>
     </details>
   </div>
 </footer>
@@ -315,7 +319,7 @@ if (location.hostname === "blisspointholidays.co.in" && /\.html$|\/index$/.test(
   </a>
   <a class="q-plan" href="contact">Plan a trip</a>
 </nav>
-<script src="assets/js/site.js?v=a853226d" defer></script>
+<script src="assets/js/site.js?v=1d3b1707" defer></script>
 <!-- footer:end -->
 </body>
 </html>
