@@ -299,7 +299,7 @@
     return 12742 * Math.asin(Math.sqrt(h));
   }
 
-  // Practical places to start from: our operating locations when they are not
+  // Practical places to start from: Madurai or Coimbatore when they are not
   // too far off the way, then larger cities near the customer.
   function startingPlaces(places, home, place) {
     const to = places.destinations[place];
@@ -333,7 +333,7 @@
     let text;
     let starts = [];
     if (!town) {
-      text = `We could not find ${from} on our map, but you can still ask about this trip. We arrange trips from all over Tamil Nadu, and the pick-up point can be customised to suit your group.`;
+      text = `We could not find ${from} on our map, but you can still ask about this trip. We operate from Madurai and Coimbatore, and the pick-up point can be customised to suit your group.`;
       starts = places.bases.map(name => ({ name, base: true }));
     } else {
       const found = startingPlaces(places, town.at, place);

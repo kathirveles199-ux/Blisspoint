@@ -144,7 +144,7 @@ The From and To search is on the homepage and `packages.html`. Its one copy is `
 - When you add a destination, add it to the To list. When it has its own page, put the address in `data-guide`.
 - A written package matches through `data-covers` on its heading in the `packages.html` table. A package published in admin matches when its title or destination names the place.
 - From accepts any text. `assets/data/places.json` holds about 2,400 towns in South India (from [GeoNames](https://www.geonames.org/), CC BY 4.0, via the `cities.json` package), other names such as Trichy, and the position of each destination. Add a missing town to `towns` as `[name, state number, latitude, longitude]`. Add a new destination to `destinations`.
-- "Where to start" on the results page comes from `startingPlaces` in `site.js`. It offers the `bases` (Madurai, Rasipuram and Coimbatore, the operating locations) when they are not too far off the way, then nearby places from `cities`, a list of larger cities chosen by us. Distances are in a straight line.
+- "Where to start" on the results page comes from `startingPlaces` in `site.js`. It offers the `bases` (Madurai and Coimbatore, where Blisspoint operates) when they are not too far off the way, then nearby places from `cities`, a list of larger cities chosen by us. Distances are in a straight line.
 
 ## Search engines
 

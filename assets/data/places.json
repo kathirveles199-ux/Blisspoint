@@ -1,7 +1,7 @@
 {
 "source": "Town positions: GeoNames (geonames.org), CC BY 4.0, via the cities.json package. Names adapted.",
 "states": ["Kerala","Karnataka","Puducherry","Tamil Nadu","Telangana","Andhra Pradesh"],
-"bases": ["Madurai", "Rasipuram", "Coimbatore"],
+"bases": ["Madurai", "Coimbatore"],
 "cities": ["Chennai","Erode","Nagercoil","Puducherry","Salem","Thanjavur","Tiruchirappalli","Tirunelveli","Vellore","Villupuram","Kannur","Kochi","Kottayam","Kozhikode","Palakkad","Thiruvananthapuram","Thrissur","Bangalore","Belagavi","Davangere","Hubballi","Mangalore","Mysore","Shivamogga","Hyderabad","Kurnool","Nellore","Rajahmundry","Tirupati","Vijayawada","Visakhapatnam","Warangal"],
 "destinations": {
 "Alleppey": [9.4981,76.3388],
