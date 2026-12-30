@@ -160,7 +160,6 @@ Sunset Clay and Mountain Sage are too light for small text on Paper. Use them fo
 ## After the launch
 
 - Submit `https://blisspointholidays.co.in/sitemap.xml` in Google Search Console.
-- `supabase_publish_packages.js` was used only by the old homepage. Nothing loads it now.
 
 ## Photo sources
 
