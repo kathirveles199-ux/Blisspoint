@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /admin
+Disallow: /crm
 
 Sitemap: https://blisspointholidays.co.in/sitemap.xml

@@ -405,7 +405,26 @@
       .map(pkg => packageRow(pkg, ""));
     const rows = [...written, ...others];
 
-    part("title").textContent = undecided ? `Trips from ${from}` : `${from} to ${place}`;
+    const promoteToH1 = (el, className) => {
+      if (!el || el.tagName === "H1") return el;
+      const h1 = document.createElement("h1");
+      for (const attr of el.attributes) h1.setAttribute(attr.name, attr.value);
+      if (className) h1.classList.add(className);
+      h1.append(...el.childNodes);
+      el.replaceWith(h1);
+      return h1;
+    };
+    const demoteToH2 = el => {
+      if (!el || el.tagName === "H2") return el;
+      const h2 = document.createElement("h2");
+      for (const attr of el.attributes) h2.setAttribute(attr.name, attr.value);
+      h2.append(...el.childNodes);
+      el.replaceWith(h2);
+      return h2;
+    };
+    demoteToH2($(".page-title"));
+    const tripTitle = promoteToH1(part("title"), "trip-results-title");
+    tripTitle.textContent = undecided ? `Trips from ${from}` : `${from} to ${place}`;
     part("facts").textContent = [date, group && `${group} people`].filter(Boolean).join(", ");
     part("facts").hidden = !part("facts").textContent;
     part("text").textContent = !rows.length
