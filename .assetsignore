@@ -1,0 +1,9 @@
+# Files in the repository that visitors should not be able to open.
+.*
+*.md
+CNAME
+docs
+tools
+node_modules
+wrangler.jsonc
+supabase_publish_packages.js
