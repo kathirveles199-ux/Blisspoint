@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Copy the shared head block, header, trip search and footer into every page that has the markers,
-and version the links to site.css and site.js.
+version the links to site.css and site.js, and take ".html" out of the links to our own pages.
 
 Usage, from the repository root:
     python3 tools/sync_partials.py          update the pages
@@ -22,7 +22,7 @@ HOME_PAGES = {"index.html"}
 # Pages, besides the homepage, with their own enquiry form.
 FORM_PAGES = {"college-tours.html"}
 # Pages that sit under a menu item without being in its folder.
-MENU_PARENT = {"college-tours.html": "group-tours.html"}
+MENU_PARENT = {"college-tours.html": "group-tours"}
 # Folders whose menu item has a different name.
 FOLDER_PARENT = {"trips": "experiences"}
 
@@ -59,20 +59,21 @@ def render(name, page):
     is_home = address in HOME_PAGES
     values = {
         "root": root,
-        "home": "#top" if is_home else f"{root}index.html",
-        "contact": "#contact" if is_home or address in FORM_PAGES else f"{root}contact.html",
+        "home": "#top" if is_home else root or "./",
+        "contact": "#contact" if is_home or address in FORM_PAGES else f"{root}contact",
     }
     html = (ROOT / "tools" / "partials" / f"{name}.html").read_text(encoding="utf-8")
     for key, value in values.items():
         html = html.replace("{{" + key + "}}", value)
+    html = clean_addresses(html)
     if name == "header":  # mark the current page in the menu
-        html = html.replace(f'<a href="{page.name}">', f'<a href="{page.name}" aria-current="page">')
+        html = html.replace(f'<a href="{page.stem}">', f'<a href="{page.stem}" aria-current="page">')
         if address in MENU_PARENT:
             parent = f'<a href="{root}{MENU_PARENT[address]}"'
             html = html.replace(parent + ">", parent + ' aria-current="true">')
         if depth:  # packages/vagamon.html belongs to the Packages menu item
             parent = FOLDER_PARENT.get(page.parent.name, page.parent.name)
-            section = f'<a href="{root}{parent}.html"'
+            section = f'<a href="{root}{parent}"'
             html = html.replace(section + ">", section + ' aria-current="true">')
     return html.strip()
 
@@ -89,6 +90,23 @@ def version_assets(html):
     return html
 
 
+def clean_addresses(text):
+    """Take ".html" out of the addresses of our own pages: about.html becomes about.
+
+    GitHub Pages opens about.html at both /about and /about.html. The site links
+    only to the first. Links to other websites and to admin.html and crm.html stay.
+    """
+    def clean(match):
+        folder, name = match.groups()
+        if name in ("admin", "crm"):
+            return match[0]
+        return (folder or "./") if name == "index" else folder + name
+
+    return re.sub(
+        r'(?<=["=>])((?:https://blisspointholidays\.co\.in)?[\w./-]*/|)([\w-]+)\.html(?=["#?<])',
+        clean, text)
+
+
 def main():
     check = "--check" in sys.argv
     stale = []
@@ -102,10 +120,19 @@ def main():
             new = re.sub(pattern, lambda m: f"{m[1]}\n{block}\n{m[2]}", new, flags=re.S)
         if "<!-- header:start -->" in new:
             new = set_opening(version_assets(new), page)
+        if page.name not in ("admin.html", "crm.html"):
+            new = clean_addresses(new)
         if new != old:
             stale.append(page.relative_to(ROOT))
             if not check:
                 page.write_text(new, encoding="utf-8")
+    sitemap = ROOT / "sitemap.xml"
+    old = sitemap.read_text(encoding="utf-8")
+    new = clean_addresses(old)
+    if new != old:
+        stale.append(sitemap.relative_to(ROOT))
+        if not check:
+            sitemap.write_text(new, encoding="utf-8")
     for page in stale:
         print(("out of date: " if check else "updated: ") + str(page))
     return 1 if check and stale else 0

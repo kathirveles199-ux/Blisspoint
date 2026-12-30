@@ -25,6 +25,15 @@ Plain HTML, CSS and JavaScript, published by GitHub Pages from `main`. There is 
 | `admin.html` | Package manager. Not part of the redesign. |
 | `crm.html` | Private enquiry list for the team. See [CRM.md](CRM.md). |
 
+## Page addresses
+
+Visitors never see `.html`. The file `about.html` opens at `/about`, `destinations/munnar.html` at `/destinations/munnar`, and the homepage at `/`. GitHub Pages does this by itself, and `/packages` works next to the `packages/` folder. Do not add a slash at the end: `/packages/` is a 404.
+
+- Keep the files named `.html`, and never delete or rename a published one. Old links and Google results still open `/about.html`. A small script in `tools/partials/head.html` then shows the short address, and the canonical link tells Google which one to list.
+- Write new links, canonical addresses and sitemap lines without `.html`. If you forget, `tools/sync_partials.py` takes it out of the pages and `sitemap.xml`. It does not change `site.js`.
+- A server on your own computer, such as `python3 -m http.server`, does not open `/about`. Use `npx serve` instead.
+- A new host must open `/about` directly, and must not send `/about` to `/about.html`. Pull request 7 (Cloudflare) was written before this change and does the opposite, so change its `html_handling` and `_redirects` before using it.
+
 ## Page openings and click effects
 
 - Each page opens in its own way: the Destinations page rises as a ridge, Packages arrives as three days, Experiences opens like a lens. The name is `data-opening` on `<html>`. Set it in `OPENINGS` in `tools/sync_partials.py` and draw it in "Page openings" in `site.css`.
@@ -120,17 +129,17 @@ To add a trip:
 
 A stock photo on a trip page needs a caption that says it shows the place, not the group. A page with only a few facts keeps `noindex` and stays out of the sitemap until it has photos or a review: `trips/vagamon-student-trip.html` is one.
 
-"Share your experience" links to `experiences.html?trip=...#feedback`, which opens the form with the trip filled in.
+"Share your experience" links to `experiences?trip=...#feedback`, which opens the form with the trip filled in.
 
 The two-day plan on the school trip page repeats the one in the Vagamon guide, so change both together. The ManthraSri review is also on the homepage and `experiences.html`.
 
 ## Enquiries
 
-The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form on the same page. From another page, use `contact.html?place=Ooty&type=School+trip`. `from`, `group` and `dates` work the same way.
+The forms build a message and open WhatsApp. Nothing is stored on the website. A link with `data-place` or `data-type` fills in the matching field of the enquiry form on the same page. From another page, use `contact?place=Ooty&type=School+trip`. `from`, `group` and `dates` work the same way.
 
 ## Trip search
 
-The From and To search is on the homepage and `packages.html`. Its one copy is `tools/partials/search.html`: edit it there and run the sync script. The form opens `packages.html?from=...&to=...`, where `site.js` lists the matching itineraries and links to the enquiry form with the choices filled in. It does not check seats or dates.
+The From and To search is on the homepage and `packages.html`. Its one copy is `tools/partials/search.html`: edit it there and run the sync script. The form opens `packages?from=...&to=...`, where `site.js` lists the matching itineraries and links to the enquiry form with the choices filled in. It does not check seats or dates.
 
 - When you add a destination, add it to the To list. When it has its own page, put the address in `data-guide`.
 - A written package matches through `data-covers` on its heading in the `packages.html` table. A package published in admin matches when its title or destination names the place.
