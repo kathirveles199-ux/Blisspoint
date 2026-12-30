@@ -333,20 +333,20 @@
     let text;
     let starts = [];
     if (!town) {
-      text = `We could not find ${from} on our map, but you can still ask about this trip. Our trips start from Madurai and Coimbatore, and we will tell you which suits you.`;
+      text = `We could not find ${from} on our map, but you can still ask about this trip. We operate from Madurai and Coimbatore, and the pick-up point can be customised to suit your group.`;
       starts = places.bases.map(name => ({ name, base: true }));
     } else {
       const found = startingPlaces(places, town.at, place);
       starts = found.starts;
       if (found.arrived) {
-        text = `You are already close to ${place}. Tell us where to meet your group.`;
+        text = `You are already close to ${place}. The pick-up point can be customised, so tell us where to meet your group.`;
         starts = [];
       } else if (found.atHome?.base) {
-        text = `We operate from ${found.atHome.name}, so your trip can start there.`;
+        text = `We operate from ${found.atHome.name}, so your trip can start there. The pick-up point can be customised to suit your group.`;
       } else if (starts.length) {
-        text = `These are practical places to start from ${from}. For a whole group, ask us about pick-up in ${from} too.`;
+        text = `Your pick-up point can be customised. Choose a practical place below, or ask for pick-up in ${from} or anywhere that suits your group.`;
       } else {
-        text = `Ask us about pick-up in ${from}. We will confirm where your group can start.`;
+        text = `Your pick-up point can be customised. Ask for pick-up in ${from} or anywhere that suits your group.`;
       }
     }
     part("starts-text").textContent = text;
@@ -360,7 +360,7 @@
       const about = document.createElement("span");
       about.textContent = [
         start.near && `About ${Math.round(start.near / 5) * 5} km from ${from}.`,
-        start.base ? "We operate from here." : "We confirm if we can meet you here."
+        start.base ? "We operate from here." : "Ask us for pick-up here."
       ].filter(Boolean).join(" ");
       item.append(link, about);
       return item;
