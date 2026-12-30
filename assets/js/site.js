@@ -409,8 +409,8 @@
     part("facts").textContent = [date, group && `${group} people`].filter(Boolean).join(", ");
     part("facts").hidden = !part("facts").textContent;
     part("text").textContent = !rows.length
-      ? `We plan ${place} trips around your group. Send us your details and we will work out the starting point, route, stay and price with you.`
-      : `${rows.length === 1 ? "This itinerary is" : "These itineraries are"} a starting point. We confirm the starting point, timings and final price with you.`;
+      ? `We plan ${place} trips around your group. Send us your details and we will work out the starting place, route, stay and price with you.`
+      : `You can change ${rows.length === 1 ? "this itinerary" : "these itineraries"} to suit your group. We confirm the starting place, timings and final price with you.`;
     const form = part("enquire").getAttribute("href").split("?")[0];
     const enquire = start => {
       const enquiryParams = new URLSearchParams({ from: start });
