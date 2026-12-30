@@ -16,11 +16,26 @@
   const views = [...document.querySelectorAll("[data-view]")];
 
   let leads = [];
-  let view = "due";
+  let view = "open"; // the filter on the List page
+  let month = new Date(); // any date in the month the calendar shows
+  let picked = null; // the calendar day whose entries are listed, YYYY-MM-DD
   let editing = null; // the enquiry open in the editor, or null for a new one
 
   /* Small helpers ---------------------------------------------------- */
   const show = id => ["login", "blocked", "app"].forEach(x => { $(x).hidden = x !== id; });
+
+  // The bar at the bottom. "undo" is an optional function that reverses the change.
+  let toastTimer;
+  function toast(text, { isError = false, undo = null } = {}) {
+    clearTimeout(toastTimer);
+    $("message").textContent = text;
+    $("toast").hidden = !text;
+    $("toast").classList.toggle("error", isError);
+    $("undo").hidden = !undo;
+    $("undo").onclick = undo;
+    if (text && !isError) toastTimer = setTimeout(() => toast(""), 8000);
+  }
+  $("toast-close").addEventListener("click", () => toast(""));
 
   function say(id, text, isError = false) {
     $(id).textContent = text;
@@ -32,12 +47,23 @@
   function day(offset = 0) {
     const d = new Date();
     d.setDate(d.getDate() + offset);
+    return iso(d);
+  }
+
+  function iso(d) {
     return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
   }
 
-  function niceDate(value) {
+  function toDate(value) {
     const [y, m, d] = value.split("-").map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    return new Date(y, m - 1, d);
+  }
+
+  // The year is left out when it is this year.
+  function niceDate(value, options = { day: "numeric", month: "short" }) {
+    const d = toDate(value);
+    const year = d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" };
+    return d.toLocaleDateString("en-IN", { ...options, ...year });
   }
 
   // wa.me needs the country code. A plain 10-digit number is Indian.
@@ -104,7 +130,8 @@
   db.auth.onAuthStateChange(event => {
     if (event !== "SIGNED_OUT") return;
     leads = [];
-    $("list").replaceChildren();
+    toast("");
+    ["list", "today-due", "today-trips", "board", "month", "day-list", "editor-contact"].forEach(id => $(id).replaceChildren());
     form.reset();
     $("send-list").replaceChildren();
     resetImport();
@@ -114,14 +141,14 @@
 
   $("retry").addEventListener("click", open);
 
-  /* List ------------------------------------------------------------- */
+  /* Enquiries -------------------------------------------------------- */
   async function load() {
     const rows = [];
     for (let from = 0; ; from += PAGE_SIZE) {
       const { data, error } = await db.from("crm_leads").select("*")
         .order("created_at", { ascending: false }).order("id")
         .range(from, from + PAGE_SIZE - 1);
-      if (error) { say("message", explain(error), true); return false; }
+      if (error) { toast(explain(error), { isError: true }); return false; }
       rows.push(...data);
       if (data.length < PAGE_SIZE) break;
     }
@@ -130,79 +157,37 @@
     return true;
   }
 
+  const STAGES = ["New", "Contacted", "Quote sent", "Confirmed", "Travelled", "Lost"];
+  const CARDS_PER_STAGE = 40; // finished trips build up, so long columns are cut
+
+  // Past customers count too: they may travel again next year.
+  const isDue = l => l.status !== "Lost" && !!l.next_follow_up && l.next_follow_up <= day();
+  const isNew = l => l.status === "New" && !l.messaged_on;
+
   const inView = {
-    // Past customers count too: they may travel again next year.
-    due: l => l.status !== "Lost" && !!l.next_follow_up && l.next_follow_up <= day(),
+    open: l => !["Travelled", "Lost"].includes(l.status),
     replied: l => l.status !== "Lost" && !!l.replied_on,
     waiting: l => l.status !== "Lost" && !!l.messaged_on && !l.replied_on,
-    open: l => !["Travelled", "Lost"].includes(l.status),
     past: l => l.status === "Travelled",
     all: () => true,
   };
 
   const emptyText = {
-    due: "No follow-ups due today.",
+    open: "No open enquiries. Add one when someone calls or messages.",
     replied: "Nobody is marked as replied. When someone answers on WhatsApp, press Replied beside their name.",
     waiting: "Nobody is waiting to reply.",
-    open: "No open enquiries. Add one when someone calls or messages.",
     past: "No past customers yet. Add colleges and companies you have already taken on a trip.",
     all: "No enquiries yet.",
   };
 
+  // Earliest follow-up first; enquiries without one come last.
+  const byFollowUp = (a, b) => (a.next_follow_up || "9999").localeCompare(b.next_follow_up || "9999");
+  const byTravel = (a, b) => a.travel_date.localeCompare(b.travel_date);
+
   function matches(lead, query) {
-    if (!query) return true;
     const text = [lead.name, lead.organisation, lead.phone, lead.destination, lead.trip_type, lead.notes].join(" ").toLowerCase();
     const digits = query.replace(/\D/g, "");
     return text.includes(query) || (digits.length > 3 && lead.phone.replace(/\D/g, "").includes(digits));
-  }
-
-  function row(lead) {
-    const item = el("li", "lead");
-
-    const who = el("div");
-    const heading = el("h3");
-    const edit = el("button", "", lead.name);
-    edit.type = "button";
-    edit.addEventListener("click", () => openEditor(lead));
-    heading.append(edit);
-    who.append(heading, el("p", "soft", [lead.organisation, lead.phone].filter(Boolean).join(", ")));
-
-    const trip = el("div", "trip");
-    trip.append(
-      el("p", "", [lead.destination || "Destination not set", lead.group_size && `${lead.group_size} people`].filter(Boolean).join(", ")),
-      el("p", "soft", [lead.trip_type, lead.source && `from ${lead.source}`, lead.travel_date && `travels ${niceDate(lead.travel_date)}`].filter(Boolean).join(", ")),
-    );
-
-    const progress = el("div", "progress");
-    progress.append(el("p", "status", lead.status));
-    if (lead.next_follow_up && lead.status !== "Lost") {
-      const today = day();
-      const late = lead.next_follow_up < today;
-      const text = lead.next_follow_up === today ? "Follow up today" : `${late ? "Was due" : "Follow up"} ${niceDate(lead.next_follow_up)}`;
-      progress.append(el("p", lead.next_follow_up <= today ? "late" : "soft", text));
-    }
-
-    const contact = el("div", "contact");
-    const call = el("a", "", "Call");
-    call.href = `tel:${lead.phone.replace(/[^\d+]/g, "")}`;
-    call.setAttribute("aria-label", `Call ${lead.name}`);
-    const chat = el("a", "", "WhatsApp");
-    chat.href = `https://wa.me/${whatsappNumber(lead.phone)}`;
-    chat.target = "_blank";
-    chat.rel = "noopener noreferrer";
-    chat.setAttribute("aria-label", `WhatsApp ${lead.name}`);
-    contact.append(call, chat);
-    if (lead.messaged_on) {
-      const replied = el("button", "", "Replied");
-      replied.type = "button";
-      replied.setAttribute("aria-pressed", String(!!lead.replied_on));
-      replied.setAttribute("aria-label", `${lead.name} replied`);
-      replied.addEventListener("click", () => setReplied(lead, !lead.replied_on));
-      contact.append(replied);
-    }
-
-    item.append(who, trip, progress, contact);
-    return item;
   }
 
   // Saves a small change to one enquiry. Returns an error text, or "".
@@ -214,25 +199,275 @@
     return "";
   }
 
-  async function setReplied(lead, yes) {
+  // Saves a change made without opening the enquiry, and offers to undo it.
+  async function change(lead, values, done) {
+    const before = Object.fromEntries(Object.keys(values).map(k => [k, lead[k]]));
+    const problem = await patch(lead, values);
+    render();
+    if (problem) { toast(problem, { isError: true }); return; }
+    toast(done, { undo: async () => {
+      const failed = await patch(lead, before);
+      render();
+      toast(failed || "Change undone.", { isError: !!failed });
+    } });
+  }
+
+  function setReplied(lead, yes) {
     const values = { replied_on: yes ? day() : null };
     // Someone who answered should come up for follow-up today.
     if (yes && (!lead.next_follow_up || lead.next_follow_up > day())) values.next_follow_up = day();
-    const problem = await patch(lead, values);
-    render();
-    say("message", problem || (yes ? `${lead.name} replied. Added to today's follow-ups.` : `${lead.name} is back under No reply.`), !!problem);
+    return change(lead, values, yes ? `${lead.name} replied. Added to today's follow-ups.` : `${lead.name} is back under No reply.`);
   }
 
-  function render() {
+  /* Pieces shared by the pages --------------------------------------- */
+  function nameButton(lead) {
+    const button = el("button", "name", lead.name);
+    button.type = "button";
+    button.addEventListener("click", () => openEditor(lead));
+    return button;
+  }
+
+  const stageClass = status => `s-${status.toLowerCase().replace(" ", "-")}`;
+
+  const tripText = l => [l.destination || "Destination not set", l.group_size && `${l.group_size} people`].filter(Boolean).join(", ");
+
+  function followText(lead) {
+    if (!lead.next_follow_up || lead.status === "Lost") return null;
+    const today = day();
+    const text = lead.next_follow_up === today ? "Follow up today"
+      : `${lead.next_follow_up < today ? "Was due" : "Follow up"} ${niceDate(lead.next_follow_up)}`;
+    return el("p", lead.next_follow_up <= today ? "late" : "soft", text);
+  }
+
+  function contactLinks(lead, onReplied) {
+    const call = el("a", "", "Call");
+    call.href = `tel:${lead.phone.replace(/[^\d+]/g, "")}`;
+    call.setAttribute("aria-label", `Call ${lead.name}`);
+    const chat = el("a", "", "WhatsApp");
+    chat.href = `https://wa.me/${whatsappNumber(lead.phone)}`;
+    chat.target = "_blank";
+    chat.rel = "noopener noreferrer";
+    chat.setAttribute("aria-label", `WhatsApp ${lead.name}`);
+    const nodes = [call, chat];
+    if (lead.messaged_on) {
+      const replied = el("button", "", "Replied");
+      replied.type = "button";
+      replied.setAttribute("aria-pressed", String(!!lead.replied_on));
+      replied.setAttribute("aria-label", `${lead.name} replied`);
+      replied.addEventListener("click", async () => {
+        await setReplied(lead, !lead.replied_on);
+        onReplied?.();
+      });
+      nodes.push(replied);
+    }
+    return nodes;
+  }
+
+  function row(lead) {
+    const item = el("li", "lead");
+    const who = el("div");
+    const heading = el("h3");
+    heading.append(nameButton(lead));
+    who.append(heading, el("p", "soft", [lead.organisation, lead.phone].filter(Boolean).join(", ")));
+    const trip = el("div", "trip");
+    trip.append(
+      el("p", "", tripText(lead)),
+      el("p", "soft", [lead.trip_type, lead.source && `from ${lead.source}`, lead.travel_date && `travels ${niceDate(lead.travel_date)}`].filter(Boolean).join(", ")),
+    );
+    const progress = el("div", "progress");
+    progress.append(el("p", `stage ${stageClass(lead.status)}`, lead.status));
+    const follow = followText(lead);
+    if (follow) progress.append(follow);
+    const contact = el("div", "contact");
+    contact.append(...contactLinks(lead));
+    item.append(who, trip, progress, contact);
+    return item;
+  }
+
+  function agendaItem(lead, kind, label) {
+    const item = el("li", kind);
+    item.append(el("p", "when", label), nameButton(lead),
+      el("p", "soft", [lead.organisation, tripText(lead)].filter(Boolean).join(", ")));
+    return item;
+  }
+
+  function fill(id, nodes) {
+    $(id).replaceChildren(...nodes);
+    $(id).hidden = !nodes.length;
+    $(`${id}-empty`).hidden = !!nodes.length;
+  }
+
+  /* Today ------------------------------------------------------------ */
+  function renderToday() {
+    $("today-title").textContent = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+    fill("today-due", leads.filter(isDue).sort(byFollowUp).map(row));
+
+    const fresh = leads.filter(isNew).length;
+    $("today-new").textContent = fresh
+      ? `${fresh} ${fresh === 1 ? "lead has" : "leads have"} not been messaged. Press Send WhatsApp to write to ${fresh === 1 ? "them" : "them all"}.`
+      : "Every new lead has been messaged.";
+
+    fill("today-trips", leads.filter(l => l.status === "Confirmed" && l.travel_date >= day())
+      .sort(byTravel).slice(0, 6).map(l => agendaItem(l, "trip", niceDate(l.travel_date, { weekday: "short", day: "numeric", month: "short" }))));
+  }
+
+  /* Pipeline --------------------------------------------------------- */
+  const DRAG = "text/plain";
+
+  // Lets a box accept a dragged enquiry.
+  function dropTarget(box, onDrop) {
+    box.addEventListener("dragover", e => { e.preventDefault(); box.classList.add("over"); });
+    box.addEventListener("dragleave", e => { if (!box.contains(e.relatedTarget)) box.classList.remove("over"); });
+    box.addEventListener("drop", e => {
+      e.preventDefault();
+      box.classList.remove("over");
+      const lead = leads.find(l => l.id === e.dataTransfer.getData(DRAG));
+      if (lead) onDrop(lead);
+    });
+  }
+
+  function makeDraggable(node, lead) {
+    node.draggable = true;
+    node.addEventListener("dragstart", e => {
+      e.dataTransfer.setData(DRAG, lead.id);
+      e.dataTransfer.effectAllowed = "move";
+      node.classList.add("dragging");
+    });
+    node.addEventListener("dragend", () => node.classList.remove("dragging"));
+  }
+
+  function card(lead) {
+    const item = el("li", "card");
+    makeDraggable(item, lead);
+    item.append(nameButton(lead));
+    if (lead.organisation) item.append(el("p", "", lead.organisation));
+    item.append(el("p", "soft", tripText(lead)));
+    const travels = lead.travel_date && el("p", "soft", `Travels ${niceDate(lead.travel_date)}`);
+    if (travels) item.append(travels);
+    const follow = followText(lead);
+    if (follow) item.append(follow);
+    if (lead.messaged_on && inView.open(lead)) item.append(el("p", lead.replied_on ? "answered" : "soft", lead.replied_on ? "Replied" : "No reply yet"));
+    return item;
+  }
+
+  function renderPipeline() {
+    const scrolled = $("board").scrollLeft;
+    $("board").replaceChildren(...STAGES.map(status => {
+      const here = leads.filter(l => l.status === status).sort(byFollowUp);
+      const people = here.reduce((sum, l) => sum + (l.group_size || 0), 0);
+      const column = el("section", `column ${stageClass(status)}`);
+      const head = el("h2", "", `${status} `);
+      head.append(el("span", "", String(here.length)));
+      const cards = el("ul");
+      cards.append(...here.slice(0, CARDS_PER_STAGE).map(card));
+      column.append(head, el("p", "soft people", people ? `${people.toLocaleString("en-IN")} people` : "\u00a0"), cards);
+      if (here.length > CARDS_PER_STAGE) column.append(el("p", "soft", `${here.length - CARDS_PER_STAGE} more under List`));
+      dropTarget(column, lead => {
+        if (lead.status !== status) change(lead, { status }, `${lead.name} moved to ${status}.`);
+      });
+      return column;
+    }));
+    $("board").scrollLeft = scrolled;
+  }
+
+  /* Calendar --------------------------------------------------------- */
+  function entriesByDay() {
+    const days = new Map();
+    const add = (date, lead, kind) => {
+      if (!date) return;
+      if (!days.has(date)) days.set(date, []);
+      days.get(date).push({ lead, kind });
+    };
+    for (const lead of leads) {
+      if (lead.status === "Lost") continue;
+      if ($("show-trip").checked) add(lead.travel_date, lead, "trip");
+      if ($("show-follow").checked) add(lead.next_follow_up, lead, "follow");
+    }
+    return days;
+  }
+
+  function dayCell(date, entries) {
+    const value = iso(date);
+    const cell = el("li");
+    cell.classList.toggle("outside", date.getMonth() !== month.getMonth());
+    cell.classList.toggle("now", value === day());
+    cell.classList.toggle("picked", value === picked);
+
+    const count = kind => entries.filter(e => e.kind === kind).length;
+    const number = el("button", "number", String(date.getDate()));
+    number.type = "button";
+    number.setAttribute("aria-pressed", String(value === picked));
+    number.setAttribute("aria-label", [date.toLocaleDateString("en-IN", { day: "numeric", month: "long" }),
+      count("trip") && `${count("trip")} trips`, count("follow") && `${count("follow")} follow-ups`].filter(Boolean).join(", "));
+    const pick = () => { picked = value; renderCalendar(); $("month").querySelector(".picked .number")?.focus(); };
+    number.addEventListener("click", pick);
+    cell.append(number);
+
+    // Phones show dots, and list the names below the month.
+    const dots = el("span", "dots");
+    dots.append(...entries.slice(0, 4).map(e => el("i", `dot ${e.kind}`)));
+    cell.append(dots);
+
+    for (const { lead, kind } of entries.length > 3 ? entries.slice(0, 2) : entries) {
+      const chip = el("button", `chip ${kind}`, lead.name);
+      chip.type = "button";
+      chip.setAttribute("aria-label", `${kind === "trip" ? "Trip" : "Follow-up"}: ${lead.name}`);
+      chip.addEventListener("click", () => openEditor(lead));
+      if (kind === "follow") makeDraggable(chip, lead);
+      cell.append(chip);
+    }
+    if (entries.length > 3) {
+      const more = el("button", "more", `${entries.length - 2} more`);
+      more.type = "button";
+      more.addEventListener("click", pick);
+      cell.append(more);
+    }
+    // Only follow-ups can be dragged. A travel date is agreed with the customer.
+    dropTarget(cell, lead => {
+      if (lead.next_follow_up !== value) change(lead, { next_follow_up: value }, `${lead.name}: follow up ${niceDate(value)}.`);
+    });
+    return cell;
+  }
+
+  function renderCalendar() {
+    picked ??= day();
+    $("cal-title").textContent = month.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+    const days = entriesByDay();
+    const first = new Date(month.getFullYear(), month.getMonth(), 1);
+    const lead = (first.getDay() + 6) % 7; // weeks start on Monday
+    const length = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < Math.ceil((lead + length) / 7) * 7; i++) {
+      const date = new Date(first.getFullYear(), first.getMonth(), 1 - lead + i);
+      cells.push(dayCell(date, days.get(iso(date)) || []));
+    }
+    $("month").replaceChildren(...cells);
+
+    $("day-title").textContent = niceDate(picked, { weekday: "long", day: "numeric", month: "long" });
+    const entries = days.get(picked) || [];
+    $("day-list").replaceChildren(...entries.map(e => agendaItem(e.lead, e.kind, e.kind === "trip" ? "Trip" : "Follow-up")));
+    $("day-empty").hidden = !!entries.length;
+  }
+
+  function showMonth(date, pick) {
+    month = date;
+    picked = pick;
+    renderCalendar();
+  }
+  const firstOf = step => new Date(month.getFullYear(), month.getMonth() + step, 1);
+  $("cal-prev").addEventListener("click", () => showMonth(firstOf(-1), iso(firstOf(-1))));
+  $("cal-next").addEventListener("click", () => showMonth(firstOf(1), iso(firstOf(1))));
+  $("cal-today").addEventListener("click", () => showMonth(new Date(), day()));
+  ["show-follow", "show-trip"].forEach(id => $(id).addEventListener("change", renderCalendar));
+
+  /* List and search -------------------------------------------------- */
+  function renderList(query) {
     for (const button of views) {
-      button.setAttribute("aria-pressed", String(button.dataset.view === view));
+      button.setAttribute("aria-pressed", String(!query && button.dataset.view === view));
       button.querySelector("span").textContent = leads.filter(inView[button.dataset.view]).length;
     }
-    const query = $("search").value.trim().toLowerCase();
-    // A search looks through everything, so nobody is missed in another view.
-    const shown = leads.filter(l => (query ? matches(l, query) : inView[view](l)));
-    // Earliest follow-up first; enquiries without one come last, newest first.
-    shown.sort((a, b) => (a.next_follow_up || "9999").localeCompare(b.next_follow_up || "9999"));
+    $("list-title").textContent = query ? "Search results" : "Enquiries";
+    const shown = leads.filter(l => (query ? matches(l, query) : inView[view](l))).sort(byFollowUp);
     $("list").replaceChildren(...shown.map(row));
     $("list").hidden = !shown.length;
     $("empty").hidden = !!shown.length;
@@ -244,15 +479,51 @@
     $("search").value = "";
     render();
   }));
+
+  /* Pages ------------------------------------------------------------ */
+  const pages = { today: renderToday, pipeline: renderPipeline, calendar: renderCalendar, list: renderList };
+
+  function render() {
+    // A search looks through everything, so it shows its results on any page.
+    const query = $("search").value.trim().toLowerCase();
+    const chosen = location.hash.slice(1);
+    const page = query ? "list" : chosen in pages ? chosen : "today";
+    for (const name of Object.keys(pages)) $(`page-${name}`).hidden = name !== page;
+    document.querySelectorAll(".side nav a").forEach(a => {
+      if (!query && a.hash === `#${page}`) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    $("due-count").textContent = leads.filter(isDue).length || "";
+    pages[page](query);
+  }
+
   $("search").addEventListener("input", render);
+  window.addEventListener("hashchange", () => {
+    $("search").value = "";
+    render();
+    window.scrollTo(0, 0);
+  });
 
   /* Editor ----------------------------------------------------------- */
+  function showContact() {
+    $("editor-contact").replaceChildren(...(editing ? contactLinks(editing, () => {
+      // Marking a reply can bring the follow-up forward; keep the form in step.
+      form.elements.next_follow_up.value = editing.next_follow_up ?? "";
+      showContact();
+    }) : []));
+  }
+
   function openEditor(lead) {
     editing = lead;
     form.reset();
     say("editor-message", "");
-    say("message", "");
-    $("editor-title").textContent = lead ? "Edit enquiry" : "Add enquiry";
+    toast("");
+    $("editor-title").textContent = lead ? lead.name : "Add enquiry";
+    $("editor-meta").textContent = lead ? [
+      `Added ${niceDate(iso(new Date(lead.created_at)))}`,
+      lead.messaged_on && `messaged ${niceDate(lead.messaged_on)}`,
+      lead.replied_on && `replied ${niceDate(lead.replied_on)}`,
+    ].filter(Boolean).join(", ") : "";
     $("delete").hidden = !lead;
     if (lead) {
       for (const f of FIELDS) form.elements[f].value = lead[f] ?? "";
@@ -260,11 +531,16 @@
     } else {
       form.elements.next_follow_up.value = day(1);
     }
+    showContact();
     $("editor").showModal();
+    $("editor").scrollTop = 0;
   }
 
   $("add").addEventListener("click", () => openEditor(null));
   $("cancel").addEventListener("click", () => $("editor").close());
+  form.querySelectorAll("[data-in]").forEach(b => b.addEventListener("click", () => {
+    form.elements.next_follow_up.value = day(Number(b.dataset.in));
+  }));
 
   function busy(on) {
     form.querySelectorAll("button").forEach(b => { b.disabled = on; });
@@ -275,12 +551,12 @@
     busy(false);
     if (error) { say("editor-message", explain(error), true); return; }
     if (!data.length) {
-      say("editor-message", "This enquiry was changed or removed on another device. Copy anything you need, cancel, and open it again.", true);
+      say("editor-message", "This enquiry was changed or removed on another device. Copy anything you need, close this, and open it again.", true);
       await load();
       return;
     }
     $("editor").close();
-    if (await load()) say("message", done);
+    if (await load()) toast(done);
   }
 
   form.addEventListener("submit", async e => {
@@ -309,7 +585,7 @@
   // Sending without a person needs Meta's WhatsApp Business Platform.
   const audiences = {
     leads: {
-      includes: l => l.status === "New" && !l.messaged_on,
+      includes: isNew,
       empty: "Every new lead has been messaged.",
       text: "Hi {name}, this is Blisspoint Holidays. Thank you for your travel enquiry. Where would you like to go, how many people are travelling, and on which dates? We will send you a plan and a quote here. Reply STOP if you do not want messages from us.",
     },
@@ -482,8 +758,7 @@
     $("import-save").disabled = false;
     if (error) { say("import-message", explain(error), true); return; }
     $("import").close();
-    view = "open";
-    if (await load()) say("message", `${chosen.length} ${chosen.length === 1 ? "lead" : "leads"} saved. Press "Send WhatsApp messages" to write to them.`);
+    if (await load()) toast(`${chosen.length} ${chosen.length === 1 ? "lead" : "leads"} saved. Press Send WhatsApp to write to them.`);
   });
 
   /* Start ------------------------------------------------------------ */

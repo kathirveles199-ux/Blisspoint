@@ -15,6 +15,15 @@ To add a colleague, create their account under **Authentication > Users**, then 
 
 The page is public, but the data is not. The database gives enquiries only to accounts listed in `crm_team`. An account that can sign in but is not listed sees nothing. The website cannot read or change `crm_team`.
 
+## The pages
+
+- **Today**: follow-ups that are due, new leads not messaged yet, and the next confirmed trips.
+- **Pipeline**: one column per stage. Drag a card, or open it and choose the stage.
+- **Calendar**: follow-ups and travel dates by month. A follow-up can be dragged to another day. A travel date cannot, because it is agreed with the customer.
+- **List**: every enquiry, with filters for replied, no reply and past customers.
+
+Changes made by dragging, and the Replied button, can be undone from the bar at the bottom.
+
 ## Working through leads
 
 1. **Paste in Justdial leads** reads names and mobile numbers from copied text, and skips numbers already in the list. The rest of the text is kept in the notes.
