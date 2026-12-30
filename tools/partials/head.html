@@ -1,3 +1,9 @@
+<script>
+// Old links and Google results may still open /about.html. Show the short address, /about.
+if (location.hostname === "blisspointholidays.co.in" && /\.html$|\/index$/.test(location.pathname)) {
+  history.replaceState(history.state, "", location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") + location.search + location.hash);
+}
+</script>
 <link rel="expect" href="#main" blocking="render">
 <script>
 // How this page opens. Runs before the first paint; see "Page openings" in docs/ARCHITECTURE.md.
@@ -40,5 +46,5 @@
 })();
 </script>
 <script type="speculationrules">
-{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin.html*","/crm.html*"]}}]},"eagerness":"moderate"}]}
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin*","/crm*"]}}]},"eagerness":"moderate"}]}
 </script>

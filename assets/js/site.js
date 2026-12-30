@@ -118,7 +118,7 @@
     ].join("\n"));
   });
 
-  // Trip pages link to experiences.html?trip=Vagamon#feedback: open the form and name the trip.
+  // Trip pages link to experiences?trip=Vagamon#feedback: open the form and name the trip.
   if (feedback && location.hash === "#feedback") {
     const box = feedback.closest("details");
     box.open = true;
@@ -141,7 +141,7 @@
     }
   });
 
-  // The same fill-in from another page: contact.html?place=Ooty&type=School+trip&from=Madurai
+  // The same fill-in from another page: contact?place=Ooty&type=School+trip&from=Madurai
   if (enquiry) {
     const params = new URLSearchParams(location.search);
     for (const name of ["place", "type", "from", "group", "dates"]) {
@@ -211,8 +211,8 @@
   function packageRow(pkg, root) {
     const link = document.createElement("a");
     link.href = OWN_PAGE.has(pkg.slug)
-      ? `${root}packages/${pkg.slug}.html`
-      : `${root}package-details.html?slug=${encodeURIComponent(pkg.slug)}`;
+      ? `${root}packages/${pkg.slug}`
+      : `${root}package-details?slug=${encodeURIComponent(pkg.slug)}`;
 
     const shot = document.createElement("div");
     shot.className = "shot";
@@ -243,7 +243,7 @@
     return item;
   }
 
-  /* Trip search: packages.html?from=Madurai&to=Munnar&date=2027-03-12&group=12+to+25 */
+  /* Trip search: packages?from=Madurai&to=Munnar&date=2027-03-12&group=12+to+25 */
   const tripSearch = $(".trip-search");
   if (tripSearch) {
     const now = new Date();
@@ -497,7 +497,7 @@
     }).catch(error => console.warn(error.message));
   }
 
-  /* One published package: package-details.html?slug=... --------------- */
+  /* One published package: package-details?slug=... --------------- */
   // Admin saves the itinerary as text, a list or an object.
   function itineraryText(itinerary) {
     if (!itinerary) return "";
@@ -518,8 +518,8 @@
     const canonical = document.createElement("link");
     canonical.rel = "canonical";
     canonical.href = OWN_PAGE.has(pkg.slug)
-      ? `https://blisspointholidays.co.in/packages/${pkg.slug}.html`
-      : `https://blisspointholidays.co.in/package-details.html?slug=${encodeURIComponent(pkg.slug)}`;
+      ? `https://blisspointholidays.co.in/packages/${pkg.slug}`
+      : `https://blisspointholidays.co.in/package-details?slug=${encodeURIComponent(pkg.slug)}`;
     document.head.append(canonical);
 
     if (pkg.description) {
@@ -551,7 +551,7 @@
 
     const message = `Hi BLISSPOINT Holidays! I'm interested in the ${title} package. Please share more details.`;
     part("whatsapp").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
-    part("contact").href = `contact.html?place=${encodeURIComponent(title)}`;
+    part("contact").href = `contact?place=${encodeURIComponent(title)}`;
     if (/^https?:\/\//i.test(pkg.brochure_url || "")) {
       part("brochure").replaceChildren(brochureLink(pkg.brochure_url));
       part("brochure").hidden = false;

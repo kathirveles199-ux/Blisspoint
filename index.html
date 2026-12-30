@@ -20,8 +20,14 @@
 <meta property="og:image:alt" content="Morning mist over tea slopes in the Kerala hills">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=522f0af0">
+<link rel="stylesheet" href="assets/css/site.css?v=4210eff7">
 <!-- head:start -->
+<script>
+// Old links and Google results may still open /about.html. Show the short address, /about.
+if (location.hostname === "blisspointholidays.co.in" && /\.html$|\/index$/.test(location.pathname)) {
+  history.replaceState(history.state, "", location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") + location.search + location.hash);
+}
+</script>
 <link rel="expect" href="#main" blocking="render">
 <script>
 // How this page opens. Runs before the first paint; see "Page openings" in docs/ARCHITECTURE.md.
@@ -64,7 +70,7 @@
 })();
 </script>
 <script type="speculationrules">
-{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin.html*","/crm.html*"]}}]},"eagerness":"moderate"}]}
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin*","/crm*"]}}]},"eagerness":"moderate"}]}
 </script>
 <!-- head:end -->
 <script type="application/ld+json">
@@ -108,11 +114,11 @@
   <div class="bar">
     <a class="logo" href="#top"><img src="assets/images/logo.webp" width="240" height="193" alt="Blisspoint Holidays, home"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="destinations.html">Destinations</a>
-      <a href="group-tours.html">Group tours</a>
-      <a href="packages.html">Packages</a>
-      <a href="experiences.html">Experiences</a>
-      <a href="about.html">About</a>
+      <a href="destinations">Destinations</a>
+      <a href="group-tours">Group tours</a>
+      <a href="packages">Packages</a>
+      <a href="experiences">Experiences</a>
+      <a href="about">About</a>
       <a class="nav-phone" href="tel:+917639968597">Call +91 76399 68597</a>
     </nav>
     <a class="btn" href="#contact">Plan a trip</a>
@@ -134,7 +140,7 @@
         <p>Group journeys from Madurai and Coimbatore across South India for colleges, schools, companies and families, planned with you from the first message.</p>
       </div>
 <!-- search:start -->
-<form class="trip-search" action="packages.html" method="get" role="search" aria-label="Find a trip">
+<form class="trip-search" action="packages" method="get" role="search" aria-label="Find a trip">
   <div class="field"><label for="ts-from">From</label>
     <input id="ts-from" name="from" required maxlength="60" autocomplete="off" placeholder="Your town"></div>
   <div class="field"><label for="ts-to">To</label>
@@ -142,33 +148,33 @@
       <option value="">Select</option>
       <option>Not decided yet</option>
       <optgroup label="Kerala">
-        <option data-guide="destinations/munnar.html">Munnar</option>
-        <option data-guide="destinations/vagamon-kerala-history-nature-travel-guide.html">Vagamon</option>
-        <option data-guide="destinations/kochi.html">Kochi</option>
-        <option data-guide="destinations/varkala.html">Varkala</option>
-        <option data-guide="destinations/alleppey.html">Alleppey</option>
-        <option data-guide="destinations/kanthalloor.html">Kanthalloor</option>
-        <option data-guide="destinations/kanthalloor.html#marayoor">Marayoor</option>
-        <option data-guide="destinations/wayanad.html">Wayanad</option>
+        <option data-guide="destinations/munnar">Munnar</option>
+        <option data-guide="destinations/vagamon-kerala-history-nature-travel-guide">Vagamon</option>
+        <option data-guide="destinations/kochi">Kochi</option>
+        <option data-guide="destinations/varkala">Varkala</option>
+        <option data-guide="destinations/alleppey">Alleppey</option>
+        <option data-guide="destinations/kanthalloor">Kanthalloor</option>
+        <option data-guide="destinations/kanthalloor#marayoor">Marayoor</option>
+        <option data-guide="destinations/wayanad">Wayanad</option>
       </optgroup>
       <optgroup label="Tamil Nadu">
-        <option data-guide="destinations/ooty.html#coonoor">Coonoor</option>
-        <option data-guide="destinations/kanyakumari.html">Kanyakumari</option>
-        <option data-guide="destinations/kodaikanal.html">Kodaikanal</option>
-        <option data-guide="destinations/kolli-hills.html">Kolli Hills</option>
-        <option data-guide="destinations/ooty.html">Ooty</option>
-        <option data-guide="destinations/valparai.html">Valparai</option>
-        <option data-guide="destinations/yercaud.html">Yercaud</option>
+        <option data-guide="destinations/ooty#coonoor">Coonoor</option>
+        <option data-guide="destinations/kanyakumari">Kanyakumari</option>
+        <option data-guide="destinations/kodaikanal">Kodaikanal</option>
+        <option data-guide="destinations/kolli-hills">Kolli Hills</option>
+        <option data-guide="destinations/ooty">Ooty</option>
+        <option data-guide="destinations/valparai">Valparai</option>
+        <option data-guide="destinations/yercaud">Yercaud</option>
       </optgroup>
       <optgroup label="Karnataka">
-        <option data-guide="destinations/bangalore.html">Bangalore</option>
-        <option data-guide="destinations/chikkamagaluru.html">Chikkamagaluru</option>
-        <option data-guide="destinations/coorg.html">Coorg</option>
-        <option data-guide="destinations/dandeli.html">Dandeli</option>
-        <option data-guide="destinations/gokarna.html">Gokarna</option>
-        <option data-guide="destinations/murudeshwar.html">Murudeshwar</option>
-        <option data-guide="destinations/mysore.html">Mysore</option>
-        <option data-guide="destinations/udupi.html">Udupi</option>
+        <option data-guide="destinations/bangalore">Bangalore</option>
+        <option data-guide="destinations/chikkamagaluru">Chikkamagaluru</option>
+        <option data-guide="destinations/coorg">Coorg</option>
+        <option data-guide="destinations/dandeli">Dandeli</option>
+        <option data-guide="destinations/gokarna">Gokarna</option>
+        <option data-guide="destinations/murudeshwar">Murudeshwar</option>
+        <option data-guide="destinations/mysore">Mysore</option>
+        <option data-guide="destinations/udupi">Udupi</option>
       </optgroup>
     </select></div>
   <div class="field"><label for="ts-date">Travel date</label><input id="ts-date" name="date" type="date"></div>
@@ -190,7 +196,7 @@
     <p class="say">Some trips are about the place. Ours are also about who is on the bus: a department, a classroom, a team, three generations of one family.</p>
     <div class="aside">
       <p>Our trips start from Madurai and Coimbatore, and group enquiries generally start at 12 people. Bring us a destination, a date or only a rough idea, and we will shape the route around your group.</p>
-      <a class="link" href="about.html">More about Blisspoint</a>
+      <a class="link" href="about">More about Blisspoint</a>
     </div>
   </section>
 
@@ -199,55 +205,55 @@
       <h2>Start in the clouds, finish at the tide line</h2>
       <p class="lede">Kerala drops from tea country to the Arabian Sea in a single journey. These four places are already on our itineraries.</p>
     </div>
-    <a class="place p-munnar" href="destinations/munnar.html">
+    <a class="place p-munnar" href="destinations/munnar">
       <div class="shot"><img src="assets/images/munnar-tea-1200.webp" srcset="assets/images/munnar-tea-640.webp 640w, assets/images/munnar-tea-1200.webp 1200w" sizes="(max-width:54rem) 80vw, 34rem" width="1200" height="734" alt="Stream running between tea-covered slopes in Munnar" loading="lazy" decoding="async"></div>
       <span class="alt">About 1,600 m</span>
       <h3>Munnar</h3>
       <p>Tea slopes, Mattupetty Dam, Echo Point and Kundala Lake.</p>
     </a>
-    <a class="place p-vagamon" href="destinations/vagamon-kerala-history-nature-travel-guide.html">
+    <a class="place p-vagamon" href="destinations/vagamon-kerala-history-nature-travel-guide">
       <div class="shot"><img src="assets/images/vagamon-slopes-1200.webp" srcset="assets/images/vagamon-slopes-640.webp 640w, assets/images/vagamon-slopes-1200.webp 1200w" sizes="(max-width:54rem) 46vw, 20rem" width="1200" height="1500" alt="Green mountain slopes under low cloud in Vagamon" loading="lazy" decoding="async"></div>
       <span class="alt">About 1,100 m</span>
       <h3>Vagamon</h3>
       <p>Jeep tracks, pine forest, open meadows and a campfire at night.</p>
     </a>
-    <a class="place p-kochi" href="destinations/kochi.html">
+    <a class="place p-kochi" href="destinations/kochi">
       <div class="shot"><img src="assets/images/kochi-nets-1200.webp" srcset="assets/images/kochi-nets-640.webp 640w, assets/images/kochi-nets-1200.webp 1200w" sizes="(max-width:54rem) 80vw, 34rem" width="1200" height="768" alt="Chinese fishing net at dusk in Fort Kochi" loading="lazy" decoding="async"></div>
       <span class="alt">Sea level</span>
       <h3>Kochi</h3>
       <p>Fort Kochi, Mattancherry Palace and a boat ride on the water.</p>
     </a>
-    <a class="place p-varkala" href="destinations/varkala.html">
+    <a class="place p-varkala" href="destinations/varkala">
       <div class="shot"><img src="assets/images/varkala-cliff-1200.webp" srcset="assets/images/varkala-cliff-640.webp 640w, assets/images/varkala-cliff-1200.webp 1200w" sizes="(max-width:54rem) 80vw, 34rem" width="1200" height="800" alt="Waves breaking below the red cliffs of Varkala" loading="lazy" decoding="async"></div>
       <span class="alt">Sea level, below the cliffs</span>
       <h3>Varkala</h3>
       <p>Cliff walks, Kappil Beach and kayaking at Mangrove Island.</p>
     </a>
     <div class="more-places">
-      <p><strong>Somewhere else in mind?</strong><br>Pick a place to read about it or start an enquiry, or <a href="destinations.html">see all destinations</a>.</p>
+      <p><strong>Somewhere else in mind?</strong><br>Pick a place to read about it or start an enquiry, or <a href="destinations">see all destinations</a>.</p>
       <dl>
         <div><dt>Tamil Nadu</dt><dd>
-            <a href="destinations/ooty.html">Ooty</a>
-            <a href="destinations/ooty.html#coonoor">Coonoor</a>
-            <a href="destinations/kodaikanal.html">Kodaikanal</a>
-            <a href="destinations/yercaud.html">Yercaud</a>
-            <a href="destinations/valparai.html">Valparai</a>
-            <a href="destinations/kolli-hills.html">Kolli Hills</a>
-            <a href="destinations/kanyakumari.html">Kanyakumari</a></dd></div>
+            <a href="destinations/ooty">Ooty</a>
+            <a href="destinations/ooty#coonoor">Coonoor</a>
+            <a href="destinations/kodaikanal">Kodaikanal</a>
+            <a href="destinations/yercaud">Yercaud</a>
+            <a href="destinations/valparai">Valparai</a>
+            <a href="destinations/kolli-hills">Kolli Hills</a>
+            <a href="destinations/kanyakumari">Kanyakumari</a></dd></div>
         <div><dt>Kerala</dt><dd>
-            <a href="destinations/kanthalloor.html#marayoor">Marayoor</a>
-            <a href="destinations/kanthalloor.html">Kanthalloor</a>
-            <a href="destinations/wayanad.html">Wayanad</a>
-            <a href="destinations/alleppey.html">Alleppey</a></dd></div>
+            <a href="destinations/kanthalloor#marayoor">Marayoor</a>
+            <a href="destinations/kanthalloor">Kanthalloor</a>
+            <a href="destinations/wayanad">Wayanad</a>
+            <a href="destinations/alleppey">Alleppey</a></dd></div>
         <div><dt>Karnataka</dt><dd>
-            <a href="destinations/mysore.html">Mysore</a>
-            <a href="destinations/coorg.html">Coorg</a>
-            <a href="destinations/chikkamagaluru.html">Chikkamagaluru</a>
-            <a href="destinations/gokarna.html">Gokarna</a>
-            <a href="destinations/dandeli.html">Dandeli</a>
-            <a href="destinations/murudeshwar.html">Murudeshwar</a>
-            <a href="destinations/udupi.html">Udupi</a>
-            <a href="destinations/bangalore.html">Bangalore</a></dd></div>
+            <a href="destinations/mysore">Mysore</a>
+            <a href="destinations/coorg">Coorg</a>
+            <a href="destinations/chikkamagaluru">Chikkamagaluru</a>
+            <a href="destinations/gokarna">Gokarna</a>
+            <a href="destinations/dandeli">Dandeli</a>
+            <a href="destinations/murudeshwar">Murudeshwar</a>
+            <a href="destinations/udupi">Udupi</a>
+            <a href="destinations/bangalore">Bangalore</a></dd></div>
       </dl>
     </div>
   </section>
@@ -255,12 +261,12 @@
   <section class="band groups dark" id="group-tours">
     <div class="groups-top">
       <h2>Somebody has to organise it. We make that easier.</h2>
-      <p class="lede">Every group has one person collecting names, money and opinions. If that is you, send us the details below and we will start on the route. <a href="group-tours.html">Read the organiser’s guide</a>.</p>
+      <p class="lede">Every group has one person collecting names, money and opinions. If that is you, send us the details below and we will start on the route. <a href="group-tours">Read the organiser’s guide</a>.</p>
     </div>
     <ul class="group-list">
       <li>
         <h3>College tours</h3>
-        <p>Department trips, industrial visits, student excursions and group holidays. <a href="college-tours.html">Read the college guide</a>.</p>
+        <p>Department trips, industrial visits, student excursions and group holidays. <a href="college-tours">Read the college guide</a>.</p>
         <p><strong>Good to have ready</strong>Student and staff numbers, exam-free dates, and any visit your department needs.</p>
         <a class="link" href="#contact" data-type="College tour">Plan a college tour</a>
       </li>
@@ -288,20 +294,20 @@
   <section class="band" id="packages">
     <div class="packs-head">
       <h2>Three routes to begin with</h2>
-      <p class="lede">Take one as it is, or use it as a first draft for your own. Ask us for dates, availability and the final price. <a href="packages.html">Compare all three</a>.</p>
+      <p class="lede">Take one as it is, or use it as a first draft for your own. Ask us for dates, availability and the final price. <a href="packages">Compare all three</a>.</p>
     </div>
 
     <article class="pack pack-lead" data-package="vagamon-varkala">
       <div class="shot"><img src="assets/images/varkala-morning-1600.webp" srcset="assets/images/varkala-morning-800.webp 800w, assets/images/varkala-morning-1600.webp 1600w" sizes="(max-width:54rem) 92vw, 46rem" width="1600" height="1219" alt="Morning light over the beach and cliffs at Varkala" loading="lazy" decoding="async"></div>
       <div>
-        <h3><a href="packages/vagamon-varkala.html">Vagamon to Varkala</a></h3>
+        <h3><a href="packages/vagamon-varkala">Vagamon to Varkala</a></h3>
         <p class="facts">3 days, 2 nights, from Madurai</p>
         <ol class="days">
           <li><b>Day 1</b><span>Vagamon by jeep, Uluppuni Falls, pine forest and a campfire</span></li>
           <li><b>Day 2</b><span>Thangalpara trek, then down to Varkala Cliff and beach</span></li>
           <li><b>Day 3</b><span>Kappil Beach, Anjuthengu Fort and kayaking at Mangrove Island</span></li>
         </ol>
-        <a class="link" href="packages/vagamon-varkala.html">See the full Varkala itinerary</a>
+        <a class="link" href="packages/vagamon-varkala">See the full Varkala itinerary</a>
       </div>
     </article>
 
@@ -309,26 +315,26 @@
       <article class="pack" data-package="vagamon">
         <div class="shot"><img src="assets/images/vagamon-jeep-1200.webp" srcset="assets/images/vagamon-jeep-640.webp 640w, assets/images/vagamon-jeep-1200.webp 1200w" sizes="(max-width:54rem) 92vw, 34rem" width="1200" height="795" alt="White jeep on a red earth track below green hills in Vagamon" loading="lazy" decoding="async"></div>
         <div>
-          <h3><a href="packages/vagamon.html">Vagamon Adventure</a></h3>
+          <h3><a href="packages/vagamon">Vagamon Adventure</a></h3>
           <p class="facts">2 days, from Madurai</p>
           <ol class="days">
             <li><b>Day 1</b><span>Jeep ride, waterfalls, Idukki Dam viewpoint, zip line and a campfire</span></li>
             <li><b>Day 2</b><span>Thangalpara trek, Adventure Park and the meadows</span></li>
           </ol>
-          <a class="link" href="packages/vagamon.html">See the full Vagamon itinerary</a>
+          <a class="link" href="packages/vagamon">See the full Vagamon itinerary</a>
         </div>
       </article>
       <article class="pack" data-package="munnar-kochi-wonderla">
         <div class="shot"><img src="assets/images/munnar-lake-1200.webp" srcset="assets/images/munnar-lake-640.webp 640w, assets/images/munnar-lake-1200.webp 1200w" sizes="(max-width:54rem) 92vw, 40rem" width="1200" height="798" alt="Sunrise over a lake and tea slopes in Munnar" loading="lazy" decoding="async"></div>
         <div>
-          <h3><a href="packages/munnar-kochi-wonderla.html">Munnar, Kochi and Wonderla</a></h3>
+          <h3><a href="packages/munnar-kochi-wonderla">Munnar, Kochi and Wonderla</a></h3>
           <p class="facts">3 days, 2 nights</p>
           <ol class="days">
             <li><b>Day 1</b><span>Munnar by jeep, Mattupetty Dam, Echo Point and Kundala Lake</span></li>
             <li><b>Day 2</b><span>Valara Falls, Mattancherry Palace, Fort Kochi and DJ boating</span></li>
             <li><b>Day 3</b><span>A day of rides at Wonderla, then Lulu Mall</span></li>
           </ol>
-          <a class="link" href="packages/munnar-kochi-wonderla.html">See the full Munnar itinerary</a>
+          <a class="link" href="packages/munnar-kochi-wonderla">See the full Munnar itinerary</a>
         </div>
       </article>
     </div>
@@ -345,7 +351,7 @@
       <span class="sixty" aria-hidden="true">120</span>
       <h2>120 students, one school trip</h2>
       <p class="lede">In December 2026 we took 120 school students, girls and boys together, to Wonderla and Vagamon. In November we took a group of 60 students to Vagamon. If you are organising for several classes or a full department, start with the same route and make the plan your own.</p>
-      <a class="link" href="trips/wonderla-vagamon-school-trip.html">See the trip and its photos</a>
+      <a class="link" href="trips/wonderla-vagamon-school-trip">See the trip and its photos</a>
       <p class="note">Pictured: the pine forest at Vagamon.</p>
     </div>
   </section>
@@ -446,14 +452,14 @@
     <nav aria-label="Footer">
       <h2>Explore</h2>
       <ul>
-        <li><a href="destinations.html">Destinations</a></li>
-        <li><a href="group-tours.html">Group tours</a></li>
-        <li><a href="college-tours.html">College tours</a></li>
-        <li><a href="packages.html">Tour packages</a></li>
-        <li><a href="experiences.html">Experiences</a></li>
-        <li><a href="experiences.html#trips">Trips we have run</a></li>
-        <li><a href="about.html">About Blisspoint</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="destinations">Destinations</a></li>
+        <li><a href="group-tours">Group tours</a></li>
+        <li><a href="college-tours">College tours</a></li>
+        <li><a href="packages">Tour packages</a></li>
+        <li><a href="experiences">Experiences</a></li>
+        <li><a href="experiences#trips">Trips we have run</a></li>
+        <li><a href="about">About Blisspoint</a></li>
+        <li><a href="contact">Contact</a></li>
       </ul>
     </nav>
     <address>
@@ -490,7 +496,7 @@
   </a>
   <a class="q-plan" href="#contact">Plan a trip</a>
 </nav>
-<script src="assets/js/site.js?v=c06c59f2" defer></script>
+<script src="assets/js/site.js?v=393e94d1" defer></script>
 <!-- footer:end -->
 </body>
 </html>
